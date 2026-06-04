@@ -1,0 +1,20 @@
+{
+  "name": "DENEO.AI — Systems Builder",
+  "short_name": "DENEO.AI",
+  "description": "Deneo designs and builds intelligent software systems.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#050A14",
+  "theme_color": "#050A14",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "https://base44.com/logo_v2.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["productivity", "business"],
+  "lang": "en"
+}

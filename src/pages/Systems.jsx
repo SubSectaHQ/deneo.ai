@@ -7,6 +7,24 @@ import CommandButton from '../components/ui/CommandButton';
 
 const SEED_PROJECTS = [
   {
+    id: 'seed-7', title: 'Subsecta Arts', slug: 'subsecta-arts', status: 'live',
+    category: 'automation', shortDesc: 'Creative brand and social management platform.',
+    techStack: ['React', 'Node.js', 'PostgreSQL'],
+    metrics: [], tags: ['Creative', 'Brand', 'Social', 'Platform'], order: 5,
+    fullDesc: 'A platform for managing a creative brand and social presence — content planning, publication management, and audience engagement tooling.',
+    flowNodes: [{ id: '1', label: 'Content', type: 'input' }, { id: '2', label: 'Planning', type: 'process' }, { id: '3', label: 'Publish', type: 'process' }, { id: '4', label: 'Audience', type: 'output' }],
+    flowEdges: [{ from: '1', to: '2' }, { from: '2', to: '3' }, { from: '3', to: '4' }],
+  },
+  {
+    id: 'seed-8', title: 'Chookshed Studios', slug: 'chookshed-studios', status: 'live',
+    category: 'portfolio', shortDesc: 'Photography showcase and studio management platform.',
+    techStack: ['React', 'Node.js', 'PostgreSQL'],
+    metrics: [], tags: ['Photography', 'Studio', 'Showcase', 'Platform'], order: 6,
+    fullDesc: 'A showcase and management platform for a photography studio — portfolio display, booking management, and client communication.',
+    flowNodes: [{ id: '1', label: 'Client', type: 'input' }, { id: '2', label: 'Portfolio', type: 'process' }, { id: '3', label: 'Booking', type: 'process' }, { id: '4', label: 'Delivery', type: 'output' }],
+    flowEdges: [{ from: '1', to: '2' }, { from: '2', to: '3' }, { from: '3', to: '4' }],
+  },
+  {
     id: 'seed-1', title: 'Can I Ticket', slug: 'ticketing-os', status: 'live',
     category: 'ticketing', shortDesc: 'A ticketing platform for live events — handling seat selection, payments, and order management.',
     techStack: ['Next.js', 'PostgreSQL', 'Stripe'],
@@ -68,7 +86,7 @@ const SEED_PROJECTS = [
   },
 ];
 
-const FILTERS = ['ALL', 'LIVE', 'CONCEPT'];
+const FILTERS = ['ALL', 'LIVE', 'CONCEPT', 'ACTIVE'];
 
 export default function Systems() {
   const [projects, setProjects] = useState(SEED_PROJECTS);

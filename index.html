@@ -2,10 +2,39 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+
+    <!-- PWA & iOS native -->
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="DENEO.AI" />
+    <meta name="theme-color" content="#050A14" />
+
+    <!-- Favicon / icons -->
     <link rel="icon" type="image/svg+xml" href="https://base44.com/logo_v2.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="manifest" href="/manifest.json" />
-    <title>Base44 APP</title>
+
+    <!-- SEO -->
+    <title>DENEO.AI — Systems Builder</title>
+    <meta name="description" content="Deneo designs and builds intelligent software systems — event infrastructure, ticketing platforms, automation workflows, and AI-powered operational tools." />
+    <meta name="robots" content="index, follow" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="DENEO.AI — Systems Builder" />
+    <meta property="og:description" content="Real systems. Real users. Built from first principles." />
+    <meta property="og:site_name" content="DENEO.AI" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="DENEO.AI — Systems Builder" />
+    <meta name="twitter:description" content="Real systems. Real users. Built from first principles." />
+
+    <!-- Prevent flash of light background -->
+    <style>
+      html, body { background-color: #050A14; }
+    </style>
   </head>
   <body>
     <div id="root"></div>
