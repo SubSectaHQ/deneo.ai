@@ -51,20 +51,20 @@ export default function MsgainsRichMockup() {
             </div>
           </div>
 
-          {/* Stats grid */}
-          <div className="grid grid-cols-2 gap-2">
-            {[
-              { label: 'Workouts', value: '32' },
-              { label: 'Days Trained', value: '28' },
-              { label: 'Avg. Duration', value: '58m' },
-              { label: 'Compliance', value: '93%' },
-            ].map((stat, i) => (
+          {/* Program areas */}
+           <div className="grid grid-cols-2 gap-2">
+             {[
+               { label: 'Coaching', area: 'Active' },
+               { label: 'Check-ins', area: 'Live' },
+               { label: 'Progress', area: 'Tracking' },
+               { label: 'Products', area: 'Available' },
+             ].map((area, i) => (
               <div key={i} className="border border-blue-500/25 rounded px-2 py-2 bg-[#070B18]/50">
-                <p className="text-[7px] font-mono text-[#475569] tracking-wider">{stat.label}</p>
-                <p className="text-[11px] font-black text-blue-300 mt-1">{stat.value}</p>
+                <p className="text-[7px] font-mono text-[#475569] tracking-wider">{area.label}</p>
+                <p className="text-[11px] font-black text-blue-300 mt-1">{area.area}</p>
               </div>
-            ))}
-          </div>
+              ))}
+              </div>
 
           {/* Upcoming */}
           <div className="text-[8px] space-y-1">

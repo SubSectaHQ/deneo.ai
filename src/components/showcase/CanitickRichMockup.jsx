@@ -38,35 +38,35 @@ export default function CanitickRichMockup() {
 
         {/* Main panel */}
         <div className="flex-1 p-4 space-y-4 overflow-hidden">
-          {/* Title and metrics row */}
+          {/* Title and key areas row */}
           <div className="space-y-2">
-            <h3 className="text-sm font-black text-white">Event Dashboard</h3>
+            <h3 className="text-sm font-black text-white">Event Operations</h3>
             <div className="grid grid-cols-3 gap-2">
               {[
-                { label: 'Attendees', value: '1,247', color: 'emerald' },
-                { label: 'Tickets Sold', value: '892', color: 'cyan' },
-                { label: 'Check-ins', value: '523', color: 'blue' },
-              ].map((stat, i) => (
+                { label: 'Ticket Tiers', status: 'Active', color: 'emerald' },
+                { label: 'Check-in Tools', status: 'Ready', color: 'cyan' },
+                { label: 'Access Control', status: 'Live', color: 'blue' },
+              ].map((area, i) => (
                 <div
                   key={i}
                   className={`px-2 py-2 rounded border bg-opacity-5 text-[9px] ${
-                    stat.color === 'emerald'
+                    area.color === 'emerald'
                       ? 'border-emerald-500/30 bg-emerald-500'
-                      : stat.color === 'cyan'
+                      : area.color === 'cyan'
                       ? 'border-cyan-500/30 bg-cyan-500'
                       : 'border-blue-500/30 bg-blue-500'
                   }`}
                 >
                   <p className={`font-mono tracking-wider ${
-                    stat.color === 'emerald'
+                    area.color === 'emerald'
                       ? 'text-emerald-300'
-                      : stat.color === 'cyan'
+                      : area.color === 'cyan'
                       ? 'text-cyan-300'
                       : 'text-blue-300'
                   }`}>
-                    {stat.label}
+                    {area.label}
                   </p>
-                  <p className="font-black mt-1 text-white text-xs">{stat.value}</p>
+                  <p className="font-black mt-1 text-white text-xs">{area.status}</p>
                 </div>
               ))}
             </div>

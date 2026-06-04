@@ -56,15 +56,15 @@ export default function SubsectaRichMockup() {
             ))}
           </div>
 
-          {/* Stats */}
+          {/* Platform Status */}
           <div className="grid grid-cols-2 gap-2 text-[8px]">
             <div className="border border-violet-500/20 rounded px-2 py-2 bg-[#0D1526]/50">
               <p className="text-[#475569] font-mono">Events</p>
-              <p className="font-black text-violet-300 mt-1">8</p>
+              <p className="font-black text-violet-300 mt-1">Active</p>
             </div>
             <div className="border border-violet-500/20 rounded px-2 py-2 bg-[#0D1526]/50">
-              <p className="text-[#475569] font-mono">Members</p>
-              <p className="font-black text-violet-300 mt-1">243</p>
+              <p className="text-[#475569] font-mono">Community</p>
+              <p className="font-black text-violet-300 mt-1">Live</p>
             </div>
           </div>
         </div>

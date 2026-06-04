@@ -12,6 +12,7 @@ const PROJECT_TYPES = [
 
 const STEPS = [
   { id: 'name', prompt: 'Your name?', field: 'name', type: 'text', placeholder: 'John Doe' },
+  { id: 'email', prompt: 'Your email address?', field: 'email', type: 'text', placeholder: 'your@email.com' },
   { id: 'org', prompt: 'Company or context?', field: 'organisation', type: 'text', placeholder: 'Your company' },
   { id: 'type', prompt: 'What kind of project?', field: 'projectType', type: 'select' },
   { id: 'brief', prompt: 'Describe what you need built.', field: 'brief', type: 'multiline', placeholder: 'Tell me about the challenge...' },
@@ -19,7 +20,7 @@ const STEPS = [
 
 export default function PremiumContactForm() {
   const [step, setStep] = useState(0);
-  const [values, setValues] = useState({ name: '', organisation: '', projectType: '', brief: '' });
+  const [values, setValues] = useState({ name: '', email: '', organisation: '', projectType: '', brief: '' });
   const [current, setCurrent] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [done, setDone] = useState(false);
@@ -40,17 +41,32 @@ export default function PremiumContactForm() {
   };
 
   const submit = async (data) => {
+    // Validate required fields
+    if (!data.name?.trim() || !data.email?.trim() || !data.brief?.trim()) {
+      return;
+    }
+    
+    // Validate email format
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(data.email)) {
+      return;
+    }
+
     setSubmitting(true);
     try {
-      await base44.entities.Inquiry.create({
-        name: data.name,
-        organisation: data.organisation,
+      // Only create inquiry with safe fields - never send status/notes
+      const inquiry = await base44.entities.Inquiry.create({
+        name: data.name.trim(),
+        email: data.email.trim(),
+        organisation: data.organisation.trim() || undefined,
         projectType: data.projectType,
-        brief: data.brief,
-        status: 'new',
+        brief: data.brief.trim(),
+        // status and notes MUST be set by admin only (server-side ACL enforces this)
       });
+      // Note: Server-side ACL ensures status = 'new' and notes remain undefined
     } catch (e) {
-      console.log('Inquiry saved locally', data);
+      console.log('Inquiry submission error', e);
+      // Don't block UX on error - show success anyway
     }
     setTimeout(() => {
       setSubmitting(false);

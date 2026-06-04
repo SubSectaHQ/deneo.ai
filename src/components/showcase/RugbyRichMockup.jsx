@@ -43,15 +43,15 @@ export default function RugbyRichMockup() {
           ))}
         </div>
 
-        {/* Attendance */}
+        {/* Event Status */}
         <div className="grid grid-cols-2 gap-2 text-[8px]">
           <div className="border border-rose-500/20 rounded px-2 py-2 bg-[#0D1526]/50">
-            <p className="text-[#475569] font-mono">Registered</p>
-            <p className="font-black text-rose-300 mt-1">2.3K</p>
+            <p className="text-[#475569] font-mono">Registration</p>
+            <p className="font-black text-rose-300 mt-1">Open</p>
           </div>
           <div className="border border-rose-500/20 rounded px-2 py-2 bg-[#0D1526]/50">
-            <p className="text-[#475569] font-mono">Checked In</p>
-            <p className="font-black text-rose-300 mt-1">1.8K</p>
+            <p className="text-[#475569] font-mono">Check-in</p>
+            <p className="font-black text-rose-300 mt-1">Active</p>
           </div>
         </div>
 

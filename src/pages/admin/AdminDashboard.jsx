@@ -5,6 +5,7 @@ import AdminLayout from '@/components/admin/AdminLayout';
 import AdminMetrics from '@/components/admin/AdminMetrics';
 import RecentInquiries from '@/components/admin/RecentInquiries';
 import UpcomingInvoices from '@/components/admin/UpcomingInvoices';
+import AdminSecurityBanner from '@/components/admin/AdminSecurityBanner';
 import { Loader2 } from 'lucide-react';
 
 export default function AdminDashboard() {
@@ -75,6 +76,9 @@ export default function AdminDashboard() {
   return (
     <AdminLayout>
       <div className="space-y-8">
+        {/* Security banner */}
+        <AdminSecurityBanner />
+
         {/* Page header */}
         <div>
           <h1 className="text-4xl font-black text-white tracking-tight mb-2">Dashboard</h1>
