@@ -9,10 +9,10 @@ import { Loader2 } from 'lucide-react';
 
 export default function AdminDashboard() {
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
   const [metrics, setMetrics] = useState(null);
   const [inquiries, setInquiries] = useState([]);
   const [invoices, setInvoices] = useState([]);
-  const navigate = useNavigate();
 
   useEffect(() => {
     const loadDashboard = async () => {
@@ -38,6 +38,7 @@ export default function AdminDashboard() {
         });
       } catch (e) {
         console.error('Error loading dashboard:', e);
+        setError('Failed to load dashboard data');
       } finally {
         setLoading(false);
       }
@@ -51,6 +52,21 @@ export default function AdminDashboard() {
       <AdminLayout>
         <div className="flex items-center justify-center h-96">
           <Loader2 className="w-8 h-8 animate-spin text-cyan-400" />
+        </div>
+      </AdminLayout>
+    );
+  }
+
+  if (error) {
+    return (
+      <AdminLayout>
+        <div className="flex items-center justify-center h-96">
+          <div className="text-center">
+            <p className="text-[#94A3B8] mb-4">{error}</p>
+            <button onClick={() => window.location.reload()} className="text-cyan-400 hover:text-cyan-300">
+              Try again
+            </button>
+          </div>
         </div>
       </AdminLayout>
     );

@@ -19,6 +19,7 @@ import AdminInquiries from './pages/admin/AdminInquiries';
 import AdminInvoices from './pages/admin/AdminInvoices';
 import AdminClients from './pages/admin/AdminClients';
 import AdminAnalytics from './pages/admin/AdminAnalytics';
+import AdminProtectedRoute from './components/AdminProtectedRoute';
 
 const AuthenticatedApp = () => {
   const { isLoadingAuth, isLoadingPublicSettings, authError, navigateToLogin } = useAuth();
@@ -54,11 +55,13 @@ const AuthenticatedApp = () => {
       <Route path="/systems/:slug" element={<SystemDetail />} />
       <Route path="/about" element={<About />} />
       <Route path="/contact" element={<Contact />} />
-      <Route path="/admin" element={<AdminDashboard />} />
-      <Route path="/admin/inquiries" element={<AdminInquiries />} />
-      <Route path="/admin/invoices" element={<AdminInvoices />} />
-      <Route path="/admin/clients" element={<AdminClients />} />
-      <Route path="/admin/analytics" element={<AdminAnalytics />} />
+      <Route element={<AdminProtectedRoute />}>
+        <Route path="/admin" element={<AdminDashboard />} />
+        <Route path="/admin/inquiries" element={<AdminInquiries />} />
+        <Route path="/admin/invoices" element={<AdminInvoices />} />
+        <Route path="/admin/clients" element={<AdminClients />} />
+        <Route path="/admin/analytics" element={<AdminAnalytics />} />
+      </Route>
       <Route path="*" element={<PageNotFound />} />
     </Routes>
   );

@@ -6,6 +6,11 @@
       "type": "string",
       "description": "Contact name"
     },
+    "email": {
+      "type": "string",
+      "format": "email",
+      "description": "Contact email address"
+    },
     "organisation": {
       "type": "string",
       "description": "Company or context"
@@ -29,14 +34,23 @@
       "enum": [
         "new",
         "read",
-        "responded"
+        "responded",
+        "qualified",
+        "won",
+        "lost",
+        "archived"
       ],
       "default": "new",
-      "description": "Inquiry read status"
+      "description": "Inquiry workflow status"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Internal notes for admin"
     }
   },
   "required": [
     "name",
-    "brief"
+    "brief",
+    "email"
   ]
 }

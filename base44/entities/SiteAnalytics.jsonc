@@ -6,15 +6,16 @@
       "type": "string",
       "enum": [
         "page_view",
-        "cta_click",
-        "inquiry_submit",
-        "project_view"
+        "project_view",
+        "contact_start",
+        "contact_submit",
+        "outbound_click"
       ],
       "description": "Type of event tracked"
     },
     "page": {
       "type": "string",
-      "description": "Page URL or section (e.g., /systems, /contact)"
+      "description": "Page URL or route (e.g., /systems, /contact)"
     },
     "referrer": {
       "type": "string",
@@ -22,20 +23,28 @@
     },
     "projectSlug": {
       "type": "string",
-      "description": "Project slug if applicable"
+      "description": "Project slug if event is project-related"
     },
     "timestamp": {
       "type": "string",
       "format": "date-time",
-      "description": "Event timestamp"
+      "description": "When the event occurred"
     },
     "metadata": {
       "type": "object",
-      "description": "Additional event metadata"
+      "additionalProperties": false,
+      "properties": {
+        "target": {
+          "type": "string",
+          "description": "CTA target for click events"
+        }
+      },
+      "description": "Restricted metadata - only allowed fields"
     }
   },
   "required": [
     "eventType",
-    "page"
+    "page",
+    "timestamp"
   ]
 }
