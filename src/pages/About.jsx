@@ -5,34 +5,24 @@ import CommandButton from '../components/ui/CommandButton';
 const PHILOSOPHY_POINTS = [
   {
     number: '01',
-    title: 'Systems over solutions',
-    desc: 'A solution solves a problem once. A system solves a class of problems forever. Every build starts with architecture, not code.',
+    title: 'Design the data model first',
+    desc: 'The database schema is the most important decision in any project. Get it wrong and every feature that follows is harder. Get it right and the rest tends to fall into place.',
   },
   {
     number: '02',
-    title: 'Reliability is a product feature',
-    desc: '99.98% uptime is not an accident — it is an engineering decision made at the architecture level, before a line of code is written.',
+    title: 'Reliability is a constraint, not a feature',
+    desc: 'Systems that break under pressure are not systems — they\'re prototypes. I design for failure from the start, not as an afterthought.',
   },
   {
     number: '03',
-    title: 'Intelligence must be observable',
-    desc: 'AI systems that cannot be audited, traced, or overridden are liabilities. Every agent network I build has full observability built in.',
+    title: 'AI needs guardrails, not just capability',
+    desc: 'An LLM that can\'t be audited or overridden is a liability. I build AI workflows with logging, error handling, and clear human control points.',
   },
   {
     number: '04',
-    title: 'Speed is a design constraint',
-    desc: 'Sub-200ms response times at enterprise scale require trade-offs. Understanding those trade-offs is the difference between a developer and a systems architect.',
+    title: 'The best abstraction is one you don\'t think about',
+    desc: 'Good architecture is invisible. The right cache layer, the right queue, the right index — they make the system work without the team having to work around them.',
   },
-];
-
-const TIMELINE = [
-  { year: '2019', event: 'First production API — 50k daily users' },
-  { year: '2020', event: 'Built real-time event infrastructure for 100+ events' },
-  { year: '2021', event: 'Ticketing OS: 180k+ tickets processed / day' },
-  { year: '2022', event: 'Scanner system deployed at scale, offline-first architecture' },
-  { year: '2023', event: 'AI agent frameworks — first multi-agent production system' },
-  { year: '2024', event: 'Enterprise AI systems — autonomous workflow orchestration' },
-  { year: '2025', event: 'DENEO.AI — Developer Brand OS + full systems portfolio' },
 ];
 
 export default function About() {
@@ -42,42 +32,40 @@ export default function About() {
         <div className="absolute inset-0 grid-bg opacity-25 pointer-events-none" />
 
         <div className="max-w-5xl mx-auto px-6 relative">
-          {/* Founder identity */}
+          {/* Identity */}
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
             className="mb-24"
           >
-            <span className="font-mono text-[11px] text-[#475569] tracking-widest uppercase">Identity System</span>
+            <span className="font-mono text-[11px] text-[#475569] tracking-widest uppercase">About</span>
             <div className="mt-8 grid md:grid-cols-2 gap-16 items-start">
               <div>
                 <h1 className="text-4xl md:text-6xl font-black text-white mb-6 tracking-tight leading-tight">
-                  Denis.<br />
-                  <span className="text-gradient">AI Systems</span><br />
-                  Architect.
+                  Deneo.<br />
+                  <span className="text-gradient">Systems</span><br />
+                  Builder.
                 </h1>
                 <p className="text-[#94A3B8] leading-relaxed mb-6">
-                  I build the infrastructure that powers events, enterprises, and intelligent systems.
-                  Not features — systems. The kind of architecture that processes 180k+ tickets/day
-                  without breaking a sweat, scans 2k+ barcodes/second in a stadium, and routes
-                  decisions through AI agents that can explain every step.
+                  I build practical AI-powered systems, automation tools, and digital platforms
+                  for real operational problems. My work focuses on reliability, clarity, and
+                  turning complex workflows into systems people can actually use.
                 </p>
                 <p className="text-[#94A3B8] leading-relaxed">
-                  My work sits at the intersection of real-time infrastructure, AI orchestration,
-                  and product engineering. I work with enterprises and ambitious founders who need
-                  systems built right — not just built fast.
+                  I'm particularly interested in event technology, internal tooling, and AI workflows
+                  that are transparent and auditable. If you have a problem that needs a proper system
+                  built around it — not just a quick fix — I'd like to hear about it.
                 </p>
               </div>
 
               {/* Identity panel */}
               <div className="system-panel p-6 space-y-4">
                 {[
-                  { label: 'Role', value: 'AI Systems Architect' },
-                  { label: 'Focus', value: 'Enterprise + Scale' },
-                  { label: 'Mode', value: 'Available for Projects' },
-                  { label: 'Location', value: 'Remote-first / Global' },
-                  { label: 'Response', value: '< 24 hours' },
+                  { label: 'Focus', value: 'AI · Automation · Event Tech' },
+                  { label: 'Status', value: 'Taking New Projects' },
+                  { label: 'Approach', value: 'Practical, not hype-driven' },
+                  { label: 'Response Time', value: 'Within 24 hours' },
                 ].map((item) => (
                   <div key={item.label} className="flex items-center justify-between py-3 border-b border-[rgba(59,130,246,0.08)] last:border-0">
                     <span className="font-mono text-[11px] text-[#475569] tracking-widest uppercase">{item.label}</span>
@@ -88,7 +76,7 @@ export default function About() {
             </div>
           </motion.div>
 
-          {/* Systems philosophy */}
+          {/* How I think */}
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -98,7 +86,7 @@ export default function About() {
           >
             <div className="flex items-center gap-2 mb-12">
               <div className="w-1 h-4 bg-gradient-to-b from-electric-blue to-cyan-accent rounded-full" />
-              <span className="font-mono text-[11px] text-[#475569] tracking-widest uppercase">Systems Philosophy</span>
+              <span className="font-mono text-[11px] text-[#475569] tracking-widest uppercase">How I Think About Engineering</span>
             </div>
 
             <div className="grid md:grid-cols-2 gap-6">
@@ -119,44 +107,6 @@ export default function About() {
             </div>
           </motion.div>
 
-          {/* Builder timeline */}
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="mb-24"
-          >
-            <div className="flex items-center gap-2 mb-12">
-              <div className="w-1 h-4 bg-gradient-to-b from-cyan-accent to-electric-blue rounded-full" />
-              <span className="font-mono text-[11px] text-[#475569] tracking-widest uppercase">Builder Timeline</span>
-            </div>
-
-            <div className="relative">
-              <div className="absolute left-16 top-0 bottom-0 w-px bg-gradient-to-b from-electric-blue/30 via-cyan-accent/20 to-transparent" />
-              <div className="space-y-6">
-                {TIMELINE.map((item, i) => (
-                  <motion.div
-                    key={i}
-                    initial={{ opacity: 0, x: -12 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: i * 0.08, duration: 0.4 }}
-                    className="flex items-start gap-8"
-                  >
-                    <span className="font-mono text-[11px] text-electric-blue tracking-widest w-16 shrink-0 pt-0.5">
-                      {item.year}
-                    </span>
-                    <div className="flex items-start gap-4">
-                      <div className="w-2 h-2 rounded-full bg-electric-blue/60 border border-electric-blue/30 mt-1 shrink-0" />
-                      <p className="text-sm text-[#94A3B8] leading-relaxed">{item.event}</p>
-                    </div>
-                  </motion.div>
-                ))}
-              </div>
-            </div>
-          </motion.div>
-
           {/* CTA */}
           <motion.div
             initial={{ opacity: 0, y: 16 }}
@@ -166,10 +116,9 @@ export default function About() {
             className="text-center pt-8 border-t border-[rgba(59,130,246,0.08)]"
           >
             <p className="text-[#94A3B8] mb-8 leading-relaxed">
-              If you're building something that needs to work at scale, reliably, with intelligence —
-              let's talk.
+              If you have a system that needs to be designed properly — not just shipped — I'd like to hear about it.
             </p>
-            <CommandButton label="Start a Conversation" to="/contact" variant="primary" size="lg" />
+            <CommandButton label="Get in Touch" to="/contact" variant="primary" size="lg" />
           </motion.div>
         </div>
       </div>

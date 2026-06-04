@@ -61,30 +61,30 @@ export default function HeroSection() {
             >
               <motion.div variants={item} className="mb-4">
                 <span className="font-mono text-[11px] text-[#475569] tracking-widest uppercase border border-[rgba(59,130,246,0.2)] px-3 py-1 rounded-full">
-                  AI Systems Architecture
+                  Systems Builder · AI · Automation · Event Tech
                 </span>
               </motion.div>
 
               <motion.h1 variants={item} className="text-5xl md:text-7xl lg:text-8xl font-black leading-[1.02] tracking-[-0.04em] mb-6">
                 <span className="text-white block">Built for scale.</span>
-                <span className="text-gradient block">Designed for</span>
+                <span className="text-gradient block">Designed with</span>
                 <span className="text-white block">intelligence.</span>
               </motion.h1>
 
               <motion.p variants={item} className="text-lg md:text-xl text-[#94A3B8] max-w-2xl leading-relaxed mb-10 font-light">
-                End-to-end AI systems architecture — from real-time event infrastructure
-                to autonomous agent networks. This is how enterprise-grade intelligence gets built.
+                I design and build AI-powered systems, automation workflows, event platforms,
+                and operational tools that solve real-world business problems.
               </motion.p>
 
               <motion.div variants={item} className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
                 <CommandButton
-                  label="Initiate Project"
+                  label="Start a Conversation"
                   to="/contact"
                   variant="primary"
                   size="lg"
                 />
                 <CommandButton
-                  label="Explore Systems"
+                  label="View Projects"
                   to="/systems"
                   variant="ghost"
                   size="lg"
@@ -104,10 +104,10 @@ export default function HeroSection() {
               className="flex flex-wrap gap-6 mt-16 pt-8 border-t border-[rgba(59,130,246,0.08)]"
             >
               {[
-                { label: 'Production\nSystems', value: '3' },
-                { label: 'Daily Tickets\nProcessed', value: '180k+' },
-                { label: 'Events\nSupported', value: '500+' },
-                { label: 'Years\nBuilding', value: '7+' },
+                { label: 'Platforms\nBuilt', value: '—' },
+                { label: 'Automation\nWorkflows', value: '—' },
+                { label: 'Projects\nIn Progress', value: '—' },
+                { label: 'Real-world\nFocus', value: '✓' },
               ].map((stat) => (
                 <div key={stat.label} className="flex flex-col gap-1 min-w-0">
                   <span className="font-mono text-xl font-bold text-white">{stat.value}</span>

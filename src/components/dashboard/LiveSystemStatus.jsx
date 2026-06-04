@@ -3,11 +3,11 @@ import { motion } from 'framer-motion';
 import SystemTopology from './SystemTopology';
 
 const METRICS = [
-  { label: 'Systems Online', value: '3', unit: '/ 6', color: '#10B981' },
-  { label: 'Avg Latency', value: '143', unit: 'ms', color: '#3B82F6' },
-  { label: 'Events Processed', value: '2.4M', unit: '+', color: '#00D4FF' },
-  { label: 'Active Nodes', value: '47', unit: '', color: '#3B82F6' },
-  { label: 'Uptime', value: '99.98', unit: '%', color: '#10B981' },
+  { label: 'Platforms Built', value: '—', unit: '', color: '#10B981' },
+  { label: 'Automation Tools', value: '—', unit: '', color: '#3B82F6' },
+  { label: 'In Progress', value: '—', unit: '', color: '#00D4FF' },
+  { label: 'Concepts Designed', value: '—', unit: '', color: '#8B5CF6' },
+  { label: 'Real-world Focus', value: '✓', unit: '', color: '#10B981' },
 ];
 
 function MetricCounter({ metric, index }) {
@@ -70,8 +70,8 @@ export default function LiveSystemStatus() {
               </span>
             </div>
             <h2 className="text-3xl md:text-4xl font-black text-white tracking-tight leading-tight">
-              Infrastructure<br />
-              <span className="text-gradient">operations centre</span>
+              Projects &<br />
+              <span className="text-gradient">how they connect</span>
             </h2>
           </div>
 
@@ -82,9 +82,9 @@ export default function LiveSystemStatus() {
               animate={{ opacity: [1, 0.3, 1] }}
               transition={{ duration: 1.8, repeat: Infinity }}
             />
-            <span className="font-mono text-[11px] text-emerald-400 tracking-widest">MONITORING ACTIVE</span>
+            <span className="font-mono text-[11px] text-emerald-400 tracking-widest">SYSTEM MAP</span>
             <span className="font-mono text-[10px] text-[#475569]">
-              T+{String(tick * 4).padStart(4, '0')}s
+              hover to inspect
             </span>
           </div>
         </motion.div>
@@ -137,10 +137,10 @@ export default function LiveSystemStatus() {
           {/* Canvas footer */}
           <div className="px-5 py-2.5 border-t border-[rgba(59,130,246,0.06)] bg-[#0A1020] flex items-center justify-between">
             <span className="font-mono text-[9px] text-[#475569] tracking-widest">
-              HOVER NODES TO INSPECT SYSTEM ARCHITECTURE
+              Hover any node to see project details
             </span>
             <span className="font-mono text-[9px] text-[#475569]">
-              6 NODES · 8 CONNECTIONS · 3 ONLINE
+              6 projects shown
             </span>
           </div>
         </motion.div>

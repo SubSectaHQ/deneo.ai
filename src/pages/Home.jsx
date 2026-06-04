@@ -77,22 +77,22 @@ export default function Home() {
         <div className="max-w-7xl mx-auto">
           <div className="flex flex-col md:flex-row items-start md:items-end justify-between gap-8 mb-12">
             <div>
-              <span className="font-mono text-[11px] text-[#475569] tracking-widest uppercase">System Modules</span>
+              <span className="font-mono text-[11px] text-[#475569] tracking-widest uppercase">Projects</span>
               <h2 className="text-3xl font-black text-white mt-3 tracking-tight">
-                What gets built.
+                What I've built.
               </h2>
             </div>
-            <CommandButton label="View All Systems" to="/systems" variant="outline" />
+            <CommandButton label="View All Projects" to="/systems" variant="outline" />
           </div>
 
           <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
             {[
-              { name: 'Ticketing OS', status: 'LIVE', cat: 'Enterprise' },
-              { name: 'Event OS', status: 'LIVE', cat: 'Infrastructure' },
-              { name: 'Scanner System', status: 'LIVE', cat: 'Real-time' },
-              { name: 'Automation Engine', status: 'CONCEPT', cat: 'AI' },
-              { name: 'Agent Network', status: 'CONCEPT', cat: 'AI Agents' },
-              { name: 'Portfolio Engine', status: 'CONCEPT', cat: 'Platform' },
+              { name: 'Can I Ticket', status: 'LIVE', cat: 'Ticketing Platform' },
+              { name: 'CaniScan', status: 'LIVE', cat: 'Access Control' },
+              { name: 'MSGains', status: 'LIVE', cat: 'Fitness & Music' },
+              { name: 'Rugby League Takeover', status: 'LIVE', cat: 'Event & Community' },
+              { name: 'BOQ Workflow Tools', status: 'CONCEPT', cat: 'Internal Automation' },
+              { name: 'AI Agent Workflows', status: 'CONCEPT', cat: 'AI Planning' },
             ].map((sys, i) => (
               <motion.div
                 key={i}
@@ -135,16 +135,16 @@ export default function Home() {
             </div>
 
             <h2 className="text-4xl md:text-5xl font-black text-white mb-6 tracking-tight leading-tight">
-              Ready to build something<br />
-              <span className="text-gradient">extraordinary?</span>
+              Got a problem<br />
+              <span className="text-gradient">that needs solving?</span>
             </h2>
             <p className="text-lg text-[#94A3B8] mb-10 leading-relaxed">
-              Enterprise AI systems built from first principles. Reliable infrastructure,
-              intelligent automation, and architectures that scale.
+              I build practical systems — AI-powered tools, automation workflows, and operational platforms
+              that work reliably in the real world.
             </p>
 
             <CommandButton
-              label="Initiate Project Conversation"
+              label="Start a Conversation"
               to="/contact"
               variant="primary"
               size="lg"
