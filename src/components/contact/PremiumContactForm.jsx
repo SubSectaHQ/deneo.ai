@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { base44 } from '@/api/base44Client';
-import { Check, Send } from 'lucide-react';
+import { Check, Send, Terminal } from 'lucide-react';
 
 const PROJECT_TYPES = [
   { value: 'event_tech', label: 'Event Technology', icon: '🎟️' },
@@ -81,77 +81,76 @@ export default function PremiumContactForm() {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.2, duration: 0.6 }}
-        className="relative border-2 border-cyan-500/20 rounded-3xl overflow-hidden bg-gradient-to-br from-[#0A1B2E]/50 via-[#070B18]/40 to-[#050A14]/50 backdrop-blur-xl shadow-2xl"
+        className="relative rounded-xl overflow-hidden bg-[#020810] border border-[rgba(0,212,255,0.15)] shadow-2xl shadow-cyan-500/10"
       >
-        {/* Background glow */}
-        <div className="absolute inset-0 opacity-0 hover:opacity-100 transition-opacity duration-500 bg-gradient-to-br from-cyan-500/10 to-transparent pointer-events-none" />
+        {/* Terminal title bar */}
+        <div className="flex items-center gap-2 px-4 py-3 border-b border-[rgba(0,212,255,0.1)] bg-[#030C18]">
+          <div className="flex gap-1.5">
+            <div className="w-3 h-3 rounded-full bg-[#FF5F57]" />
+            <div className="w-3 h-3 rounded-full bg-[#FFBD2E]" />
+            <div className="w-3 h-3 rounded-full bg-[#28C840]" />
+          </div>
+          <div className="flex-1 flex items-center justify-center gap-2">
+            <Terminal className="w-3 h-3 text-[#475569]" />
+            <span className="font-mono text-[10px] text-[#475569] tracking-widest">deneo.ai — inquiry</span>
+          </div>
+        </div>
 
-        <div className="relative z-10 p-8 md:p-12 min-h-[480px] flex flex-col">
+        <div className="relative z-10 p-6 md:p-8 min-h-[480px] flex flex-col font-mono">
           <AnimatePresence mode="wait">
             {!done ? (
               <div key="form" className="flex-1 flex flex-col">
-                {/* Progress indicator */}
-                <div className="flex gap-1.5 mb-8">
-                  {STEPS.map((s, i) => (
-                    <motion.div
-                      key={s.id}
-                      initial={{ scaleX: 0 }}
-                      animate={{ scaleX: 1 }}
-                      transition={{ delay: i * 0.1, duration: 0.3 }}
-                      className={`h-1 flex-1 rounded-full origin-left transition-all ${
-                        i < step
-                          ? 'bg-emerald-500'
-                          : i === step
-                          ? 'bg-cyan-500'
-                          : 'bg-[#0D1526]'
-                      }`}
-                    />
-                  ))}
-                </div>
-
-                {/* Completed steps */}
-                <div className="space-y-4 mb-8">
+                {/* Completed steps as terminal output */}
+                <div className="space-y-3 mb-6">
                   {completedSteps.map((s) => (
                     <motion.div
                       key={s.id}
-                      initial={{ opacity: 0, x: -16 }}
+                      initial={{ opacity: 0, x: -8 }}
                       animate={{ opacity: 1, x: 0 }}
-                      className="flex items-center gap-3"
                     >
-                      <div className="w-5 h-5 rounded-full bg-emerald-500/20 border border-emerald-500/50 flex items-center justify-center flex-shrink-0">
-                        <Check className="w-3 h-3 text-emerald-400" />
+                      <div className="flex items-center gap-2">
+                        <span className="text-[#28C840] text-xs">✓</span>
+                        <span className="text-[10px] text-[#334155] tracking-widest uppercase">{s.prompt}</span>
                       </div>
-                      <div>
-                        <p className="text-[9px] font-mono text-[#475569] tracking-widest uppercase mb-0.5">{s.prompt}</p>
-                        <p className="text-sm text-[#94A3B8]">
+                      <div className="flex items-center gap-2 mt-0.5 ml-4">
+                        <span className="text-xs text-cyan-400">
                           {s.id === 'type'
                             ? PROJECT_TYPES.find(t => t.value === values[s.field])?.label
                             : values[s.field]}
-                        </p>
+                        </span>
                       </div>
                     </motion.div>
                   ))}
                 </div>
 
+                {/* Divider if there are completed steps */}
+                {completedSteps.length > 0 && (
+                  <div className="border-t border-[rgba(0,212,255,0.08)] mb-6" />
+                )}
+
                 {/* Current step */}
                 {!submitting && currentStep && (
                   <motion.div
                     key={currentStep.id}
-                    initial={{ opacity: 0, y: 12 }}
+                    initial={{ opacity: 0, y: 8 }}
                     animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -12 }}
+                    exit={{ opacity: 0 }}
                     className="flex-1 flex flex-col"
                   >
-                    <label className="text-sm font-black text-white tracking-tight mb-4">
-                      {currentStep.prompt}
-                    </label>
+                    {/* Prompt line */}
+                    <div className="flex items-center gap-2 mb-4">
+                      <span className="text-cyan-400 text-sm">$</span>
+                      <span className="text-white text-sm font-mono">{currentStep.prompt}</span>
+                    </div>
 
                     {currentStep.type === 'select' ? (
-                      <div className="grid grid-cols-2 gap-3 flex-1 mb-6">
-                        {PROJECT_TYPES.map((opt) => (
+                      <div className="space-y-2 mb-6">
+                        {PROJECT_TYPES.map((opt, i) => (
                           <motion.button
                             key={opt.value}
-                            whileHover={{ scale: 1.02 }}
+                            initial={{ opacity: 0, x: -8 }}
+                            animate={{ opacity: 1, x: 0 }}
+                            transition={{ delay: i * 0.06 }}
                             whileTap={{ scale: 0.98 }}
                             onClick={() => {
                               const updated = { ...values, projectType: opt.value };
@@ -159,52 +158,50 @@ export default function PremiumContactForm() {
                               setCurrent('');
                               setStep(step + 1);
                             }}
-                            className="px-4 py-4 rounded-lg border-2 border-cyan-500/20 bg-[#070B18]/50 hover:border-cyan-500/50 hover:bg-cyan-500/10 transition-all duration-200 text-left group"
+                            className="w-full flex items-center gap-3 px-4 py-3 rounded border border-[rgba(0,212,255,0.12)] bg-[#030C18] hover:border-cyan-500/40 hover:bg-cyan-500/5 transition-all duration-150 text-left group"
                           >
-                            <span className="text-lg mb-2 block">{opt.icon}</span>
-                            <span className="text-sm font-semibold text-white group-hover:text-cyan-300 transition-colors">{opt.label}</span>
+                            <span className="text-[#334155] text-xs font-mono">[{i + 1}]</span>
+                            <span className="text-sm font-mono text-[#94A3B8] group-hover:text-cyan-300 transition-colors">{opt.label}</span>
                           </motion.button>
                         ))}
                       </div>
                     ) : (
                       <div className="flex-1 flex flex-col">
-                        {currentStep.type === 'multiline' ? (
-                          <textarea
-                            value={current}
-                            onChange={(e) => setCurrent(e.target.value)}
-                            placeholder={currentStep.placeholder}
-                            autoFocus
-                            className="flex-1 px-4 py-3 rounded-lg border-2 border-cyan-500/20 bg-[#070B18]/50 text-white placeholder-[#475569] focus:border-cyan-500/50 focus:outline-none focus:bg-cyan-500/5 transition-all resize-none font-light"
-                          />
-                        ) : (
-                          <input
-                            type="text"
-                            value={current}
-                            onChange={(e) => setCurrent(e.target.value)}
-                            placeholder={currentStep.placeholder}
-                            autoFocus
-                            onKeyPress={(e) => e.key === 'Enter' && advance()}
-                            className="px-4 py-3 rounded-lg border-2 border-cyan-500/20 bg-[#070B18]/50 text-white placeholder-[#475569] focus:border-cyan-500/50 focus:outline-none focus:bg-cyan-500/5 transition-all font-light"
-                          />
-                        )}
+                        {/* Terminal input line */}
+                        <div className="flex items-start gap-2 border border-[rgba(0,212,255,0.2)] rounded bg-[#030C18] px-4 py-3 focus-within:border-cyan-400/50 transition-colors">
+                          <span className="text-cyan-400 text-sm mt-0.5 select-none">›</span>
+                          {currentStep.type === 'multiline' ? (
+                            <textarea
+                              value={current}
+                              onChange={(e) => setCurrent(e.target.value)}
+                              placeholder={currentStep.placeholder}
+                              autoFocus
+                              rows={4}
+                              className="flex-1 bg-transparent text-white placeholder-[#2A3A50] focus:outline-none resize-none text-sm font-mono leading-relaxed"
+                            />
+                          ) : (
+                            <input
+                              type="text"
+                              value={current}
+                              onChange={(e) => setCurrent(e.target.value)}
+                              placeholder={currentStep.placeholder}
+                              autoFocus
+                              onKeyDown={(e) => e.key === 'Enter' && advance()}
+                              className="flex-1 bg-transparent text-white placeholder-[#2A3A50] focus:outline-none text-sm font-mono"
+                            />
+                          )}
+                        </div>
 
                         <motion.button
-                          whileHover={{ scale: current.trim() ? 1.05 : 1 }}
-                          whileTap={{ scale: current.trim() ? 0.95 : 1 }}
+                          whileTap={{ scale: current.trim() ? 0.97 : 1 }}
                           onClick={advance}
                           disabled={!current.trim()}
-                          className="mt-6 px-6 py-3 rounded-lg bg-gradient-to-br from-white to-[#F0F4FF] text-[#050A14] text-sm font-black flex items-center justify-center gap-2 hover:shadow-lg hover:shadow-white/20 disabled:opacity-30 disabled:cursor-not-allowed transition-all duration-200"
+                          className="mt-4 px-5 py-2.5 rounded border border-[rgba(0,212,255,0.25)] bg-[#030C18] text-cyan-400 text-sm font-mono font-semibold flex items-center justify-center gap-2 hover:border-cyan-400/60 hover:bg-cyan-500/8 hover:text-cyan-300 disabled:opacity-25 disabled:cursor-not-allowed transition-all duration-150"
                         >
                           {step === STEPS.length - 1 ? (
-                            <>
-                              <Send className="w-4 h-4" />
-                              Send message
-                            </>
+                            <><Send className="w-3.5 h-3.5" /> transmit_inquiry.sh</>
                           ) : (
-                            <>
-                              Continue
-                              <span className="ml-2">→</span>
-                            </>
+                            <><span className="text-[#475569]">$</span> continue →</>
                           )}
                         </motion.button>
                       </div>
@@ -217,38 +214,30 @@ export default function PremiumContactForm() {
                   <motion.div
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
-                    className="flex-1 flex items-center justify-center gap-3"
+                    className="flex-1 flex items-center gap-3"
                   >
-                    <div className="w-3 h-3 rounded-full border-2 border-cyan-500/30 border-t-cyan-400 animate-spin" />
-                    <span className="font-mono text-[10px] text-cyan-400 tracking-widest uppercase font-black">Sending...</span>
+                    <div className="w-2 h-2 rounded-full border border-cyan-500/40 border-t-cyan-400 animate-spin" />
+                    <span className="font-mono text-xs text-cyan-400 tracking-widest">transmitting<span className="animate-pulse">...</span></span>
                   </motion.div>
                 )}
               </div>
             ) : (
               <motion.div
                 key="done"
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                className="flex-1 flex flex-col justify-center items-center text-center py-12"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                className="flex-1 flex flex-col justify-center py-12"
               >
-                <motion.div
-                  initial={{ scale: 0 }}
-                  animate={{ scale: 1 }}
-                  transition={{ type: 'spring', stiffness: 200, damping: 20 }}
-                  className="w-16 h-16 rounded-full bg-emerald-500/20 border-2 border-emerald-500/50 flex items-center justify-center mb-6"
-                >
-                  <Check className="w-8 h-8 text-emerald-400" />
-                </motion.div>
-
-                <h3 className="text-2xl font-black text-white mb-2">
-                  Message received
-                </h3>
-                <p className="text-[#94A3B8] text-base mb-4">
-                  Thanks for reaching out. I'll be in touch within 24 hours.
-                </p>
-                <p className="text-[#475569] text-sm font-mono">
-                  In the meantime, explore the work below.
-                </p>
+                <div className="space-y-2">
+                  <p className="font-mono text-xs text-[#334155]">$ transmit_inquiry.sh</p>
+                  <p className="font-mono text-xs text-[#28C840]">✓ connection established</p>
+                  <p className="font-mono text-xs text-[#28C840]">✓ inquiry received</p>
+                  <p className="font-mono text-xs text-[#28C840]">✓ confirmation queued</p>
+                  <div className="pt-4 border-t border-[rgba(0,212,255,0.08)] mt-4">
+                    <p className="font-mono text-sm text-white">Response within 24 hours.</p>
+                    <p className="font-mono text-xs text-[#475569] mt-1">// explore the work while you wait</p>
+                  </div>
+                </div>
               </motion.div>
             )}
           </AnimatePresence>
