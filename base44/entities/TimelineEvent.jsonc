@@ -1,0 +1,53 @@
+{
+  "name": "TimelineEvent",
+  "type": "object",
+  "properties": {
+    "year": {
+      "type": "string",
+      "description": "Year or date range (e.g. 2021, 2020\u20132022)"
+    },
+    "title": {
+      "type": "string",
+      "description": "Event headline"
+    },
+    "description": {
+      "type": "string",
+      "description": "Narrative detail about this milestone"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "project",
+        "role",
+        "milestone",
+        "education",
+        "publication"
+      ],
+      "description": "Event category"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Relevant tech or skill tags"
+    },
+    "link": {
+      "type": "string",
+      "description": "Optional URL for more detail"
+    },
+    "highlight": {
+      "type": "boolean",
+      "default": false,
+      "description": "Mark as a major milestone"
+    },
+    "order": {
+      "type": "number",
+      "description": "Chronological sort order (ascending)"
+    }
+  },
+  "required": [
+    "year",
+    "title"
+  ]
+}

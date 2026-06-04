@@ -6,6 +6,7 @@ import PageNotFound from './lib/PageNotFound';
 import { AuthProvider, useAuth } from '@/lib/AuthContext';
 import UserNotRegisteredError from '@/components/UserNotRegisteredError';
 import PWAUpdatePrompt from '@/components/ui/PWAUpdatePrompt';
+import CursorFX from '@/components/ui/CursorFX';
 
 // Page imports
 import Home from './pages/Home';
@@ -62,6 +63,7 @@ function App() {
         </Router>
         <Toaster />
         <PWAUpdatePrompt />
+        <CursorFX />
       </QueryClientProvider>
     </AuthProvider>
   )

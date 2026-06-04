@@ -1,0 +1,54 @@
+{
+  "name": "Metric",
+  "type": "object",
+  "properties": {
+    "label": {
+      "type": "string",
+      "description": "Short metric label (e.g. Systems Shipped)"
+    },
+    "value": {
+      "type": "string",
+      "description": "Display value (e.g. 40+, 99.9%)"
+    },
+    "sublabel": {
+      "type": "string",
+      "description": "Optional second line of context"
+    },
+    "trend": {
+      "type": "string",
+      "enum": [
+        "up",
+        "down",
+        "stable"
+      ],
+      "description": "Direction indicator"
+    },
+    "context": {
+      "type": "string",
+      "enum": [
+        "global",
+        "about",
+        "hero",
+        "project"
+      ],
+      "description": "Where this metric appears"
+    },
+    "projectSlug": {
+      "type": "string",
+      "description": "If context=project, which project"
+    },
+    "order": {
+      "type": "number",
+      "description": "Sort order within context"
+    },
+    "published": {
+      "type": "boolean",
+      "default": true,
+      "description": "Visible on site"
+    }
+  },
+  "required": [
+    "label",
+    "value"
+  ]
+}

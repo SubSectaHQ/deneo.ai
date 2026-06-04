@@ -1,0 +1,100 @@
+{
+  "name": "CaseStudy",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Case study headline"
+    },
+    "slug": {
+      "type": "string",
+      "description": "URL slug"
+    },
+    "client": {
+      "type": "string",
+      "description": "Client name or anonymous label"
+    },
+    "industry": {
+      "type": "string",
+      "enum": [
+        "events",
+        "hospitality",
+        "retail",
+        "logistics",
+        "finance",
+        "education",
+        "media",
+        "other"
+      ],
+      "description": "Client industry"
+    },
+    "summary": {
+      "type": "string",
+      "description": "One-paragraph executive summary"
+    },
+    "challenge": {
+      "type": "string",
+      "description": "The problem that needed solving"
+    },
+    "solution": {
+      "type": "string",
+      "description": "How the system addressed the challenge"
+    },
+    "outcome": {
+      "type": "string",
+      "description": "Measurable results and impact"
+    },
+    "metrics": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          },
+          "trend": {
+            "type": "string",
+            "enum": [
+              "up",
+              "down",
+              "stable"
+            ]
+          }
+        }
+      },
+      "description": "Key outcome metrics"
+    },
+    "techStack": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Technologies used"
+    },
+    "projectSlug": {
+      "type": "string",
+      "description": "Reference to related Project slug"
+    },
+    "duration": {
+      "type": "string",
+      "description": "e.g. 6 weeks, 3 months"
+    },
+    "published": {
+      "type": "boolean",
+      "default": false,
+      "description": "Visible on site"
+    },
+    "order": {
+      "type": "number",
+      "description": "Sort order"
+    }
+  },
+  "required": [
+    "title",
+    "slug",
+    "summary"
+  ]
+}

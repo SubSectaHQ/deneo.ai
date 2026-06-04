@@ -1,58 +1,11 @@
-import { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { useEffect } from 'react';
 
-const BOOT_STEPS = [
-  { text: 'DENEO.AI...', delay: 0 },
-  { text: 'LOADING...', delay: 600 },
-  { text: 'READY', delay: 1200, final: true },
-];
-
+// Immediately signals complete — no fake loading theatre
 export default function BootSequence({ onComplete }) {
-  const [currentStep, setCurrentStep] = useState(0);
-  const [done, setDone] = useState(false);
-
   useEffect(() => {
-    const timers = BOOT_STEPS.map((step, i) =>
-      setTimeout(() => {
-        setCurrentStep(i);
-        if (step.final) {
-          setTimeout(() => {
-            setDone(true);
-            onComplete?.();
-          }, 600);
-        }
-      }, step.delay)
-    );
-    return () => timers.forEach(clearTimeout);
+    const t = setTimeout(() => onComplete?.(), 80);
+    return () => clearTimeout(t);
   }, []);
 
-  return (
-    <div className="font-mono text-xs tracking-widest">
-      <div className="flex flex-col gap-1">
-        {BOOT_STEPS.slice(0, currentStep + 1).map((step, i) => (
-          <motion.div
-            key={i}
-            initial={{ opacity: 0, x: -8 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.3 }}
-            className={`flex items-center gap-2 ${
-              step.final
-                ? 'text-emerald-400'
-                : i === currentStep
-                ? 'text-[#94A3B8]'
-                : 'text-[#475569]'
-            }`}
-          >
-            <span className={step.final ? 'text-emerald-400' : 'text-electric-blue'}>
-              {step.final ? '✓' : '›'}
-            </span>
-            {step.text}
-            {i === currentStep && !done && (
-              <span className="w-1.5 h-3.5 bg-current cursor-blink inline-block ml-0.5" />
-            )}
-          </motion.div>
-        ))}
-      </div>
-    </div>
-  );
+  return null;
 }

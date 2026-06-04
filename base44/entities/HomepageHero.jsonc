@@ -1,0 +1,70 @@
+{
+  "name": "HomepageHero",
+  "type": "object",
+  "properties": {
+    "eyebrow": {
+      "type": "string",
+      "description": "Small label above headline (e.g. Systems Builder \u00b7 5+ Years)"
+    },
+    "headlineLine1": {
+      "type": "string",
+      "description": "First line of the hero headline"
+    },
+    "headlineLine2": {
+      "type": "string",
+      "description": "Second line \u2014 rendered with text-gradient"
+    },
+    "headlineLine3": {
+      "type": "string",
+      "description": "Third line of headline"
+    },
+    "subheadline": {
+      "type": "string",
+      "description": "Primary supporting paragraph"
+    },
+    "subtext": {
+      "type": "string",
+      "description": "Secondary supporting note below subheadline"
+    },
+    "primaryCTA": {
+      "type": "string",
+      "description": "Primary button label"
+    },
+    "primaryCTAUrl": {
+      "type": "string",
+      "description": "Primary button destination"
+    },
+    "secondaryCTA": {
+      "type": "string",
+      "description": "Secondary button label"
+    },
+    "secondaryCTAUrl": {
+      "type": "string",
+      "description": "Secondary button destination"
+    },
+    "availabilityText": {
+      "type": "string",
+      "description": "Availability pill copy (e.g. AVAILABLE FOR NEW PROJECTS)"
+    },
+    "availabilityVisible": {
+      "type": "boolean",
+      "default": true,
+      "description": "Show the availability pill"
+    },
+    "bootSequenceLines": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Lines shown in the terminal boot sequence animation"
+    },
+    "active": {
+      "type": "boolean",
+      "default": true,
+      "description": "Use this record as the live hero (only one should be active)"
+    }
+  },
+  "required": [
+    "headlineLine1"
+  ]
+}

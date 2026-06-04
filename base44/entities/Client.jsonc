@@ -1,0 +1,43 @@
+{
+  "name": "Client",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Client or brand name"
+    },
+    "logoUrl": {
+      "type": "string",
+      "description": "URL to client logo (SVG or PNG)"
+    },
+    "logoUrlDark": {
+      "type": "string",
+      "description": "Optional dark-mode variant of logo"
+    },
+    "industry": {
+      "type": "string",
+      "description": "Client industry"
+    },
+    "url": {
+      "type": "string",
+      "description": "Client website"
+    },
+    "anonymous": {
+      "type": "boolean",
+      "default": false,
+      "description": "Show as [Confidential] if true"
+    },
+    "featured": {
+      "type": "boolean",
+      "default": false,
+      "description": "Show in client logo strip"
+    },
+    "order": {
+      "type": "number",
+      "description": "Sort order in logo strip"
+    }
+  },
+  "required": [
+    "name"
+  ]
+}

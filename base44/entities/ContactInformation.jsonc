@@ -1,0 +1,53 @@
+{
+  "name": "ContactInformation",
+  "type": "object",
+  "properties": {
+    "email": {
+      "type": "string",
+      "description": "Primary contact email"
+    },
+    "location": {
+      "type": "string",
+      "description": "City / country display string (e.g. London, UK)"
+    },
+    "timezone": {
+      "type": "string",
+      "description": "Timezone display string (e.g. GMT+1)"
+    },
+    "availability": {
+      "type": "string",
+      "enum": [
+        "available",
+        "limited",
+        "unavailable"
+      ],
+      "default": "available",
+      "description": "Current availability status"
+    },
+    "availabilityNote": {
+      "type": "string",
+      "description": "Short human-readable note (e.g. Open to new projects from July)"
+    },
+    "responseTime": {
+      "type": "string",
+      "description": "Typical response SLA (e.g. Within 48 hours)"
+    },
+    "calendarUrl": {
+      "type": "string",
+      "description": "Calendly or booking link"
+    },
+    "preferredContact": {
+      "type": "string",
+      "enum": [
+        "email",
+        "form",
+        "calendar",
+        "linkedin"
+      ],
+      "description": "Preferred first-touch channel"
+    }
+  },
+  "required": [
+    "email"
+  ]
+}
