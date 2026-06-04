@@ -9,8 +9,8 @@ export default function InquiryTable({ inquiries, onSelectInquiry }) {
           <thead>
             <tr className="border-b border-[rgba(59,130,246,0.1)]">
               <th className="px-6 py-4 text-left text-xs font-black text-[#94A3B8] uppercase tracking-wider">Name</th>
-              <th className="px-6 py-4 text-left text-xs font-black text-[#94A3B8] uppercase tracking-wider">Organisation</th>
-              <th className="px-6 py-4 text-left text-xs font-black text-[#94A3B8] uppercase tracking-wider">Project Type</th>
+              <th className="px-6 py-4 text-left text-xs font-black text-[#94A3B8] uppercase tracking-wider hidden md:table-cell">Organisation</th>
+              <th className="px-6 py-4 text-left text-xs font-black text-[#94A3B8] uppercase tracking-wider hidden md:table-cell">Project Type</th>
               <th className="px-6 py-4 text-left text-xs font-black text-[#94A3B8] uppercase tracking-wider">Status</th>
               <th className="px-6 py-4 text-left text-xs font-black text-[#94A3B8] uppercase tracking-wider">Date</th>
               <th className="relative px-6 py-4 text-left text-xs font-black text-[#94A3B8] uppercase tracking-wider">Action</th>
@@ -23,9 +23,12 @@ export default function InquiryTable({ inquiries, onSelectInquiry }) {
                 className="hover:bg-[rgba(59,130,246,0.05)] transition-colors cursor-pointer"
                 onClick={() => onSelectInquiry(inquiry)}
               >
-                <td className="px-6 py-4 text-white font-semibold text-sm">{inquiry.name}</td>
-                <td className="px-6 py-4 text-[#94A3B8] text-sm">{inquiry.organisation || '-'}</td>
-                <td className="px-6 py-4 text-[#94A3B8] text-sm capitalize">{inquiry.projectType?.replace('_', ' ')}</td>
+                <td className="px-6 py-4">
+                  <p className="text-white font-semibold text-sm">{inquiry.name}</p>
+                  <p className="text-[#475569] text-xs mt-0.5">{inquiry.email}</p>
+                </td>
+                <td className="px-6 py-4 text-[#94A3B8] text-sm hidden md:table-cell">{inquiry.organisation || '-'}</td>
+                <td className="px-6 py-4 text-[#94A3B8] text-sm capitalize hidden md:table-cell">{inquiry.projectType?.replace('_', ' ')}</td>
                 <td className="px-6 py-4">
                   <span
                     className={`text-xs font-semibold px-3 py-1 rounded-full ${
@@ -40,7 +43,7 @@ export default function InquiryTable({ inquiries, onSelectInquiry }) {
                   </span>
                 </td>
                 <td className="px-6 py-4 text-[#94A3B8] text-sm">
-                  {formatDistanceToNow(new Date(inquiry.created_date), { addSuffix: true })}
+                  {formatDistanceToNow(new Date(inquiry.created_date.endsWith('Z') ? inquiry.created_date : inquiry.created_date + 'Z'), { addSuffix: true })}
                 </td>
                 <td className="px-6 py-4 text-right">
                   <ChevronRight className="w-4 h-4 text-cyan-400" />
