@@ -22,7 +22,12 @@ export default function PremiumFeaturedProject({ project, mockup: Mockup, accent
           <span className={`inline-block px-3 py-1.5 rounded-full text-xs font-black tracking-widest ${accentColor} opacity-90 border border-current border-opacity-30 bg-opacity-10`}>
             {project.status.toUpperCase()}
           </span>
-          {project.category && (
+          {project.url && (
+            <span className="text-xs font-mono text-[#475569] tracking-widest">
+              {project.url.replace('https://', '').replace('http://', '')}
+            </span>
+          )}
+          {!project.url && project.category && (
             <span className="text-xs font-mono text-[#475569] tracking-widest uppercase">
               {project.category.replace('_', ' ')}
             </span>
