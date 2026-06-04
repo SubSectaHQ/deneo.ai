@@ -268,6 +268,51 @@ export const SEED_PROJECTS = [
   },
 
   {
+    id: 'seed-aftermath',
+    slug: 'aftermath-events',
+    title: 'AFTERMATH EVENTS',
+    shortDesc: 'Festival infrastructure platform covering event management, ticketing, and promotion systems.',
+    status: 'active',
+    category: 'event',
+    url: null,
+    color: '#EC4899',
+    order: 7,
+    tags: ['Events', 'Ticketing', 'Festival'],
+    techStack: ['React', 'Node.js', 'PostgreSQL', 'Stripe'],
+
+    summary:
+      'Aftermath Events is an operational platform built for a festival and event promotion brand. It handles the full event lifecycle — from promotion and ticket sales through to on-the-door operations — in a single system.',
+
+    problem:
+      'The organisation was running events across multiple disconnected tools: a generic ticketing platform, separate promotion channels, and manual coordination for door staff. Each event required rebuilding the same setup with no continuity between them.',
+
+    solution:
+      'A purpose-built event management system with a promoter backend for creating and managing events, a public-facing event listing and ticket purchase flow, and door operations tooling that integrates directly with the ticketing data.',
+
+    architecture:
+      'React frontend for the public site and client portals. Promoter admin is a separate authenticated context. Stripe handles payments and ticket issuance. Check-in integrates with the CANISCAN scanner infrastructure.',
+
+    features: [
+      { title: 'Event management', desc: 'Create and manage events, lineups, schedules, and venue details from a central admin.' },
+      { title: 'Ticket sales', desc: 'Public ticket purchase flow with Stripe integration and QR ticket delivery.' },
+      { title: 'Promotion tooling', desc: 'Event listing pages, shareable assets, and promotional workflow management.' },
+      { title: 'Door operations', desc: 'Check-in infrastructure via CANISCAN with real-time attendance tracking.' },
+    ],
+
+    challenges: [
+      {
+        title: 'Event reusability',
+        desc: 'Each event shares the same operational structure. Built a template system so promoters can clone previous events rather than rebuilding from scratch.',
+      },
+    ],
+
+    gallery: [],
+    roadmap: [
+      { title: 'Lineup management', desc: 'Artist booking workflow with contracts and schedule management.', status: 'planned' },
+    ],
+  },
+
+  {
     id: 'seed-chookshed',
     slug: 'chookshed-studios',
     title: 'CHOOKSHED STUDIOS',

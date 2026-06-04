@@ -1,59 +1,65 @@
 import { motion } from 'framer-motion';
 import { ArrowLeft, ExternalLink } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import StatusBadge from '@/components/ds/StatusBadge';
+
+const STATUS_LABELS = {
+  live: { label: 'Live', color: 'text-emerald-400' },
+  active: { label: 'Active', color: 'text-emerald-400' },
+  concept: { label: 'Concept', color: 'text-amber-400' },
+  archived: { label: 'Archived', color: 'text-[#475569]' },
+};
 
 export default function CaseStudyHero({ project }) {
+  const status = STATUS_LABELS[project.status] || STATUS_LABELS.concept;
+
   return (
-    <div className="border-b border-[rgba(255,255,255,0.06)] px-6 pt-10 pb-16">
-      <div className="max-w-5xl mx-auto">
+    <div className="border-b border-[rgba(255,255,255,0.05)] px-6 md:px-12 pt-12 pb-20">
+      <div className="max-w-4xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.4 }}
+          transition={{ duration: 0.5 }}
         >
           <Link
             to="/systems"
-            className="inline-flex items-center gap-2 text-[#475569] hover:text-[#94A3B8] transition-colors text-sm mb-10"
+            className="inline-flex items-center gap-2 text-[#334155] hover:text-[#64748B] transition-colors text-xs font-mono tracking-widest uppercase mb-14"
           >
-            <ArrowLeft className="w-3.5 h-3.5" />
+            <ArrowLeft className="w-3 h-3" />
             All projects
           </Link>
 
-          <div className="flex flex-col gap-5">
-            <div className="flex items-center gap-3">
-              <StatusBadge status={project.status} />
-              {project.category && (
-                <span className="text-xs text-[#475569] capitalize">
-                  {project.category.replace('_', ' ')}
-                </span>
-              )}
-            </div>
-
-            <h1 className="text-4xl md:text-6xl font-black text-white tracking-tight leading-tight max-w-3xl">
-              {project.title}
-            </h1>
-
-            {project.summary && (
-              <p className="text-lg text-[#64748B] leading-relaxed max-w-2xl">
-                {project.summary}
-              </p>
+          <div className="flex items-center gap-3 mb-6">
+            <span className={`font-mono text-[10px] tracking-[0.2em] uppercase ${status.color}`}>
+              {status.label}
+            </span>
+            {project.category && (
+              <span className="font-mono text-[10px] text-[#334155] tracking-[0.2em] uppercase">
+                {project.category.replace('_', ' ')}
+              </span>
             )}
-
-            <div className="flex items-center gap-5 pt-2">
-              {project.url && (
-                <a
-                  href={project.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-sm text-[#3B82F6] hover:text-[#00D4FF] transition-colors"
-                >
-                  Visit site
-                  <ExternalLink className="w-3.5 h-3.5" />
-                </a>
-              )}
-            </div>
           </div>
+
+          <h1 className="text-[clamp(2.5rem,6vw,4.5rem)] font-black text-white tracking-tight leading-[1.05] mb-6">
+            {project.title}
+          </h1>
+
+          {project.summary && (
+            <p className="text-base text-[#64748B] leading-relaxed max-w-2xl mb-8">
+              {project.summary}
+            </p>
+          )}
+
+          {project.url && (
+            <a
+              href={project.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-xs font-mono text-[#475569] hover:text-[#94A3B8] transition-colors tracking-widest uppercase"
+            >
+              Visit site
+              <ExternalLink className="w-3 h-3" />
+            </a>
+          )}
         </motion.div>
       </div>
     </div>
