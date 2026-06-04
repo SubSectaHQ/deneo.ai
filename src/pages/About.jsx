@@ -83,9 +83,9 @@ export default function About() {
                 <div className="system-panel p-6 space-y-1">
                   {[
                     { label: 'Experience', value: '5+ Years' },
+                    { label: 'Based In', value: 'Australia · Remote' },
                     { label: 'Focus', value: 'Event Tech · Automation · AI' },
                     { label: 'Status', value: 'Available for Projects' },
-                    { label: 'Approach', value: 'Practical, not hype-driven' },
                     { label: 'Response Time', value: 'Within 24 hours' },
                   ].map((item) => (
                     <div
