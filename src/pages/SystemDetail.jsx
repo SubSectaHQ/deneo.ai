@@ -4,14 +4,14 @@ import { base44 } from '@/api/base44Client';
 import GlobalLayout from '@/components/layout/GlobalLayout';
 import { SEED_PROJECTS } from '@/lib/projectSeedData';
 
-import CaseStudyHero from '@/components/case-study/CaseStudyHero.jsx';
-import CaseStudySection from '@/components/case-study/CaseStudySection.jsx';
-import FeatureList from '@/components/case-study/FeatureList.jsx';
-import ChallengeList from '@/components/case-study/ChallengeList.jsx';
-import ProjectGallery from '@/components/case-study/ProjectGallery.jsx';
-import RoadmapList from '@/components/case-study/RoadmapList.jsx';
-import TechStack from '@/components/case-study/TechStack.jsx';
-import ProjectStatusBar from '@/components/case-study/ProjectStatusBar.jsx';
+import CaseStudyHero from '@/components/case-study/CaseStudyHero';
+import CaseStudySection from '@/components/case-study/CaseStudySection';
+import FeatureList from '@/components/case-study/FeatureList';
+import ChallengeList from '@/components/case-study/ChallengeList';
+import ProjectGallery from '@/components/case-study/ProjectGallery';
+import RoadmapList from '@/components/case-study/RoadmapList';
+import TechStack from '@/components/case-study/TechStack';
+import ProjectStatusBar from '@/components/case-study/ProjectStatusBar';
 import CTASection from '@/components/ds/CTASection';
 
 export default function SystemDetail() {
