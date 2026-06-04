@@ -8,8 +8,8 @@ export const SEED_PROJECTS = [
   {
     id: 'seed-canitick',
     slug: 'ticketing-os',
-    title: 'CAN I TICKET',
-    shortDesc: 'Modern event ticketing platform with real-time seat selection, Stripe payments, and organiser tooling.',
+    title: 'CANITICK.IT',
+    shortDesc: 'Ticketing, event management, QR access control, and live operations tools for promoters, venues, and event teams.',
     status: 'active',
     category: 'ticketing',
     url: 'https://canitick.it',
@@ -19,7 +19,7 @@ export const SEED_PROJECTS = [
     techStack: ['React', 'Node.js', 'PostgreSQL', 'Stripe', 'TypeScript'],
 
     summary:
-      'CAN I TICKET is a ticketing platform built specifically for live events in Australia. It handles the full purchase journey — seat selection, payment, and delivery — with an organiser backend for managing events, scanning, and reporting.',
+      'CANITICK.IT is a ticketing platform built for live events. It handles the full purchase journey — seat selection, payment, and delivery — with an organiser backend for managing events, QR access, and door operations.',
 
     problem:
       'Existing ticketing platforms either charge high fees to organisers, lock them into rigid product structures, or provide poor experiences for buyers on mobile. Small to mid-size event organisers needed a system that was affordable, fast, and simple to operate without a support team.',
@@ -35,7 +35,7 @@ export const SEED_PROJECTS = [
       { title: 'Stripe Payments', desc: 'Full payment processing via Stripe including card, Apple Pay, and Google Pay.' },
       { title: 'Organiser Portal', desc: 'Event creation, ticket tier management, discount codes, and attendee reporting.' },
       { title: 'Mobile-first Checkout', desc: 'Purchase flow designed specifically for mobile buyers with minimal friction.' },
-      { title: 'QR Ticket Delivery', desc: 'Ticket delivery via email with QR codes compatible with the CANISCAN scanner app.' },
+      { title: 'QR Ticket Delivery', desc: 'Instant ticket delivery via email with QR codes designed for the CANISCAN scanner.' },
       { title: 'Reporting', desc: 'Sales reports, attendee lists, and revenue breakdowns accessible to organisers.' },
     ],
 
@@ -77,7 +77,7 @@ export const SEED_PROJECTS = [
     techStack: ['React', 'Node.js', 'PostgreSQL', 'Service Workers', 'WebSockets'],
 
     summary:
-      'CANISCAN is the companion check-in application for CAN I TICKET. It gives door staff a fast, reliable QR scanner that works even without internet connectivity, syncing attendance records back to the main system when a connection is restored.',
+      'CANISCAN is a mobile-first QR scanning and check-in system. It gives door staff a fast, reliable scanner that works without internet connectivity, syncing attendance records back to the main system when a connection is restored.',
 
     problem:
       'Live events happen in venues with unreliable or overloaded WiFi. A scanner app that requires a live internet connection will fail at the worst possible moment. Organisers needed a tool that door staff could trust regardless of network conditions.',
@@ -209,7 +209,7 @@ export const SEED_PROJECTS = [
     gallery: [],
 
     roadmap: [
-      { title: 'Integrated ticketing', desc: 'Direct ticket purchasing for group allocations via CAN I TICKET integration.', status: 'planned' },
+      { title: 'Integrated ticketing', desc: 'Direct ticket purchasing for group allocations via CANITICK.IT integration.', status: 'planned' },
       { title: 'Member directory', desc: 'Opt-in member profiles for connecting fans travelling to the same events.', status: 'planned' },
     ],
   },
@@ -262,7 +262,7 @@ export const SEED_PROJECTS = [
 
     roadmap: [
       { title: 'Mix player', desc: 'Embedded audio player for mix files uploaded directly to the platform.', status: 'in_progress' },
-      { title: 'Ticketing integration', desc: 'Native ticket purchase for events via CAN I TICKET.', status: 'planned' },
+      { title: 'Ticketing integration', desc: 'Native ticket purchase for events via CANITICK.IT.', status: 'planned' },
       { title: 'Label and collective pages', desc: 'Group pages for record labels, collectives, and promoter crews.', status: 'planned' },
     ],
   },
