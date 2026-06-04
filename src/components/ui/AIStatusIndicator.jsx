@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 export default function AIStatusIndicator({ status = 'online', label, compact = false }) {
   const states = {
     loading: { color: 'bg-amber-400', text: label || 'LOADING SYSTEM', pulse: true },
-    online: { color: 'bg-emerald-400', text: label || 'DENIS.AI ONLINE', pulse: true },
+    online: { color: 'bg-emerald-400', text: label || 'DENEO.AI ONLINE', pulse: true },
     active: { color: 'bg-electric-blue', text: label || 'SYSTEM ACTIVE', pulse: true },
     idle: { color: 'bg-[#475569]', text: label || 'SYSTEM IDLE', pulse: false },
   };
