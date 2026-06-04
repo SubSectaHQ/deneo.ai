@@ -1,9 +1,9 @@
 import { useEffect } from 'react';
 import { trackPageView } from '@/lib/analytics';
 import GlobalLayout from '../components/layout/GlobalLayout';
-import HeroSection from '../components/hero/HeroSection';
-import WhatIBuild from '../components/home/WhatIBuild';
-import FeaturedSystems from '../components/home/FeaturedSystems';
+import HeroSectionNew from '../components/hero/HeroSectionNew';
+import WhatIBuildNew from '../components/home/WhatIBuildNew';
+import FeaturedSystemsNew from '../components/home/FeaturedSystemsNew';
 import CTASection from '@/components/ds/CTASection';
 
 export default function Home() {
@@ -13,9 +13,9 @@ export default function Home() {
 
   return (
     <GlobalLayout>
-      <HeroSection />
-      <WhatIBuild />
-      <FeaturedSystems />
+      <HeroSectionNew />
+      <WhatIBuildNew />
+      <FeaturedSystemsNew />
 
       <CTASection
         heading={<>Have a project<br /><span className="text-gradient">worth building?</span></>}
