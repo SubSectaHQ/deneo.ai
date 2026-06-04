@@ -4,6 +4,14 @@ import { base44 } from '@/api/base44Client';
 import GlobalLayout from '../components/layout/GlobalLayout';
 import TerminalInput from '../components/contact/TerminalInput';
 import AIStatusIndicator from '../components/ui/AIStatusIndicator';
+import AnimatedGrid from '@/components/ds/AnimatedGrid';
+import {
+  TerminalShell,
+  TerminalPrompt,
+  TerminalTextInput,
+  TerminalSelect,
+  TerminalSuccess,
+} from '@/components/ds/ContactForm';
 
 const PROJECT_TYPES = [
   { value: 'ai_system', label: 'AI System / Infrastructure' },
@@ -66,7 +74,7 @@ export default function Contact() {
   return (
     <GlobalLayout>
       <div className="min-h-screen px-6 pt-28 pb-24 relative">
-        <div className="absolute inset-0 grid-bg opacity-25 pointer-events-none" />
+        <AnimatedGrid variant="sparse" opacity={0.25} />
 
         <div className="max-w-3xl mx-auto relative">
           {/* Header */}

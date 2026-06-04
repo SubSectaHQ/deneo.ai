@@ -1,6 +1,8 @@
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
+import SectionHeader from '@/components/ds/SectionHeader';
+import StatusBadge from '@/components/ds/StatusBadge';
 
 const PROJECTS = [
   {
@@ -71,23 +73,11 @@ export default function ProjectEcosystem() {
       <div className="absolute inset-0 grid-bg-dense opacity-15 pointer-events-none" />
       <div className="max-w-7xl mx-auto relative">
 
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="mb-4"
-        >
-          <span className="font-mono text-[11px] text-[#475569] tracking-widest uppercase">
-            Project Ecosystem
-          </span>
-          <h2 className="text-3xl md:text-4xl font-black text-white mt-4 mb-3 leading-tight tracking-tight">
-            What I've built.
-          </h2>
-          <p className="text-[#64748B] text-base max-w-xl leading-relaxed">
-            Six platforms, built for real users. Honest status on each one.
-          </p>
-        </motion.div>
+        <SectionHeader
+          eyebrow="Project Ecosystem"
+          heading="What I've built."
+          sub="Six platforms, built for real users. Honest status on each one."
+        />
 
         {/* Connection lines (decorative SVG) */}
         <div className="relative mt-12">
@@ -136,14 +126,7 @@ export default function ProjectEcosystem() {
                     />
 
                     <div className="flex items-start justify-between mb-4">
-                      {/* Status badge */}
-                      <span
-                        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-mono tracking-wider"
-                        style={{ background: s.bg, border: `1px solid ${s.border}`, color: s.text }}
-                      >
-                        <span className="w-1.5 h-1.5 rounded-full" style={{ background: s.dot }} />
-                        {s.label}
-                      </span>
+                       <StatusBadge status={proj.status} label={s?.label} />
 
                       <ArrowUpRight
                         className="w-4 h-4 text-[#334155] group-hover:text-cyan-accent transition-colors duration-200"

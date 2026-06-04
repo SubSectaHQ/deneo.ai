@@ -1,7 +1,8 @@
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
-import StatusBadge from '../ui/StatusBadge';
+import StatusBadge from '@/components/ds/StatusBadge';
+import TechBadge from '@/components/ds/TechBadge';
 
 export default function SystemCard({ project }) {
   return (
@@ -56,12 +57,7 @@ export default function SystemCard({ project }) {
             {project.tags && project.tags.length > 0 && (
               <div className="flex flex-wrap gap-1.5 mb-6">
                 {project.tags.map((tag, i) => (
-                  <span
-                    key={i}
-                    className="px-2 py-0.5 rounded text-[10px] text-[#475569] bg-[rgba(255,255,255,0.04)] border border-[rgba(255,255,255,0.06)] tracking-wide"
-                  >
-                    {tag}
-                  </span>
+                  <TechBadge key={i} tech={tag} variant="mono" />
                 ))}
               </div>
             )}

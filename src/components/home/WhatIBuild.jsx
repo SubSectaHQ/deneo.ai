@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import { Ticket, Settings, Monitor } from 'lucide-react';
+import SectionHeader from '@/components/ds/SectionHeader';
 
 const PILLARS = [
   {
@@ -43,21 +44,10 @@ export default function WhatIBuild() {
       <div className="absolute inset-0 grid-bg opacity-25 pointer-events-none" />
       <div className="max-w-7xl mx-auto relative">
 
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="mb-16"
-        >
-          <span className="font-mono text-[11px] text-[#475569] tracking-widest uppercase">
-            What I Build
-          </span>
-          <h2 className="text-3xl md:text-4xl font-black text-white mt-4 leading-tight tracking-tight">
-            Practical systems<br />
-            <span className="text-gradient">for real operations.</span>
-          </h2>
-        </motion.div>
+        <SectionHeader
+          eyebrow="What I Build"
+          heading={<>Practical systems<br /><span className="text-gradient">for real operations.</span></>}
+        />
 
         <div className="grid md:grid-cols-3 gap-6">
           {PILLARS.map((pillar, i) => {

@@ -1,6 +1,8 @@
 import { motion } from 'framer-motion';
 import GlobalLayout from '../components/layout/GlobalLayout';
-import CommandButton from '../components/ui/CommandButton';
+import CTASection from '@/components/ds/CTASection';
+import TechBadge from '@/components/ds/TechBadge';
+import AnimatedGrid from '@/components/ds/AnimatedGrid';
 
 const APPROACH = [
   {
@@ -34,7 +36,7 @@ export default function About() {
   return (
     <GlobalLayout>
       <div className="min-h-screen pt-28 pb-32 relative">
-        <div className="absolute inset-0 grid-bg opacity-20 pointer-events-none" />
+        <AnimatedGrid variant="sparse" opacity={0.2} />
 
         <div className="max-w-5xl mx-auto px-6 relative">
 
@@ -102,13 +104,7 @@ export default function About() {
                   <span className="font-mono text-[10px] text-[#475569] tracking-widest uppercase block mb-4">Tech Stack</span>
                   <div className="flex flex-wrap gap-2">
                     {STACK.map((tech) => (
-                      <span
-                        key={tech}
-                        className="text-xs font-mono text-[#94A3B8] px-2.5 py-1 rounded-md
-                                   border border-[rgba(59,130,246,0.12)] bg-[rgba(59,130,246,0.04)]"
-                      >
-                        {tech}
-                      </span>
+                      <TechBadge key={tech} tech={tech} variant="mono" />
                     ))}
                   </div>
                 </div>
@@ -148,19 +144,13 @@ export default function About() {
             </div>
           </motion.div>
 
-          {/* CTA */}
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="text-center pt-8 border-t border-[rgba(59,130,246,0.08)]"
-          >
-            <p className="text-[#64748B] mb-8 leading-relaxed">
-              If you have a system that needs to be designed properly — not just shipped — I'd like to hear about it.
-            </p>
-            <CommandButton label="Get in Touch" to="/contact" variant="primary" size="lg" />
-          </motion.div>
+          <CTASection
+            heading={null}
+            sub="If you have a system that needs to be designed properly, not just shipped, I'd like to hear about it."
+            primaryLabel="Get in Touch"
+            primaryTo="/contact"
+            borderTop={true}
+          />
         </div>
       </div>
     </GlobalLayout>
