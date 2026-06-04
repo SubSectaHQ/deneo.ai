@@ -104,14 +104,14 @@ export default function HeroSection() {
               className="flex flex-wrap gap-6 mt-16 pt-8 border-t border-[rgba(59,130,246,0.08)]"
             >
               {[
-                { label: 'Systems Deployed', value: '6+' },
-                { label: 'Uptime', value: '99.98%' },
-                { label: 'Tickets Processed', value: '180k+' },
-                { label: 'Response Time', value: '<200ms' },
+                { label: 'Production\nSystems', value: '3' },
+                { label: 'Daily Tickets\nProcessed', value: '180k+' },
+                { label: 'Events\nSupported', value: '500+' },
+                { label: 'Years\nBuilding', value: '7+' },
               ].map((stat) => (
-                <div key={stat.label} className="flex flex-col gap-1">
+                <div key={stat.label} className="flex flex-col gap-1 min-w-0">
                   <span className="font-mono text-xl font-bold text-white">{stat.value}</span>
-                  <span className="text-[11px] text-[#475569] tracking-wider uppercase">{stat.label}</span>
+                  <span className="text-[10px] text-[#475569] tracking-wider uppercase whitespace-pre-line leading-tight">{stat.label}</span>
                 </div>
               ))}
             </motion.div>
