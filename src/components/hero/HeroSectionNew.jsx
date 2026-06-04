@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
-import HeroProductCollage from './HeroProductCollage';
+import EnhancedProductCollage from './EnhancedProductCollage';
 
 const container = {
   hidden: { opacity: 0 },
@@ -92,14 +92,14 @@ export default function HeroSectionNew() {
           </motion.div>
         </div>
 
-        {/* Right: Premium product collage */}
+        {/* Right: Enhanced product collage */}
         <motion.div
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.9, delay: 0.2, ease: [0.25, 0.46, 0.45, 0.94] }}
           className="hidden md:block h-[500px] relative"
         >
-          <HeroProductCollage />
+          <EnhancedProductCollage />
         </motion.div>
       </motion.div>
     </section>

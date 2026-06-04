@@ -5,90 +5,42 @@ import { ArrowUpRight } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 import { trackPageView, trackProjectView } from '@/lib/analytics';
 import GlobalLayout from '../components/layout/GlobalLayout';
-import CTASection from '@/components/ds/CTASection';
-import CanitickMockup from '@/components/showcase/CanitickMockup';
-import CaniscanMockup from '@/components/showcase/CaniscanMockup';
-import ChookshedMockup from '@/components/showcase/ChookshedMockup';
-import SubsectaMockup from '@/components/showcase/SubsectaMockup';
-import MsgainsMockup from '@/components/showcase/MsgainsMockup';
-import RugbyMockup from '@/components/showcase/RugbyMockup';
-import RichCanitickPreview from '@/components/showcase/RichCanitickPreview';
-import RichCaniscanPreview from '@/components/showcase/RichCaniscanPreview';
-import RichMsgainsPreview from '@/components/showcase/RichMsgainsPreview';
-import RichSubsectaPreview from '@/components/showcase/RichSubsectaPreview';
-import RichChookshedPreview from '@/components/showcase/RichChookshedPreview';
-import RichRugbyPreview from '@/components/showcase/RichRugbyPreview';
+import PremiumCTASection from '@/components/sections/PremiumCTASection';
+import CanitickRichMockup from '@/components/showcase/CanitickRichMockup';
+import CaniscanRichMockup from '@/components/showcase/CaniscanRichMockup';
+import MsgainsRichMockup from '@/components/showcase/MsgainsRichMockup';
+import SubsectaRichMockup from '@/components/showcase/SubsectaRichMockup';
+import ChookshedRichMockup from '@/components/showcase/ChookshedRichMockup';
+import RugbyRichMockup from '@/components/showcase/RugbyRichMockup';
+import PremiumFeaturedProject from '@/components/sections/PremiumFeaturedProject';
 import { SEED_PROJECTS } from '@/lib/projectSeedData';
 
 const MOCKUPS = {
-  'ticketing-os': RichCanitickPreview,
-  'caniscan': RichCaniscanPreview,
-  'chookshed-studios': RichChookshedPreview,
-  'subsecta-arts': RichSubsectaPreview,
-  'msgains': RichMsgainsPreview,
-  'rugby-league-takeover': RichRugbyPreview,
+  'ticketing-os': CanitickRichMockup,
+  'caniscan': CaniscanRichMockup,
+  'msgains': MsgainsRichMockup,
+  'subsecta-arts': SubsectaRichMockup,
+  'chookshed-studios': ChookshedRichMockup,
+  'rugby-league-takeover': RugbyRichMockup,
+};
+
+const PROJECT_COLORS = {
+  'ticketing-os': 'text-emerald-400',
+  'caniscan': 'text-cyan-400',
+  'msgains': 'text-blue-400',
+  'subsecta-arts': 'text-violet-400',
+  'chookshed-studios': 'text-amber-400',
+  'rugby-league-takeover': 'text-rose-400',
 };
 
 function FeaturedProject({ project, mockupComponent: MockupComponent }) {
+  const accentColor = PROJECT_COLORS[project.slug] || 'text-blue-400';
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 32 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-100px' }}
-      transition={{ duration: 0.6 }}
-      className="grid md:grid-cols-2 gap-16 items-center py-28 border-b border-[rgba(255,255,255,0.05)]"
-    >
-      {/* Left text */}
-      <div>
-        <div className="flex items-center gap-3 mb-6">
-          <span className={`font-mono text-[9px] tracking-[0.2em] uppercase px-2 py-1 rounded-full ${
-            project.status === 'live' 
-              ? 'bg-emerald-400/10 text-emerald-300' 
-              : 'bg-amber-400/10 text-amber-300'
-          }`}>
-            {project.status}
-          </span>
-          {project.category && (
-            <span className="font-mono text-[9px] text-[#475569] tracking-[0.15em] uppercase">
-              {project.category.replace('_', ' ')}
-            </span>
-          )}
-        </div>
-
-        <h2 className="text-4xl md:text-5xl font-black text-white tracking-tight mb-6 leading-tight">
-          {project.title}
-        </h2>
-
-        <p className="text-lg text-[#94A3B8] leading-relaxed mb-10 max-w-md font-light">
-          {project.shortDesc}
-        </p>
-
-        {project.features && project.features.length > 0 && (
-          <div className="space-y-3 mb-12">
-            {project.features.slice(0, 4).map((feature, i) => (
-              <div key={i} className="flex items-start gap-3">
-                <span className="text-cyan-400 mt-1 text-sm font-semibold">→</span>
-                <span className="text-base text-[#94A3B8]">{feature.title}</span>
-              </div>
-            ))}
-          </div>
-        )}
-
-        <Link
-          to={`/systems/${project.slug}`}
-          className="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-white text-[#050A14] text-sm font-semibold
-                     hover:bg-[#F0F4FF] transition-colors duration-200"
-        >
-          View project
-          <ArrowUpRight className="w-4 h-4" />
-        </Link>
-      </div>
-
-      {/* Right mockup */}
-      <div className="relative">
-        {MockupComponent ? <MockupComponent /> : <div className="aspect-video bg-[#070B18] rounded-2xl" />}
-      </div>
-    </motion.div>
+    <PremiumFeaturedProject
+      project={project}
+      mockup={MockupComponent}
+      accentColor={accentColor}
+    />
   );
 }
 
@@ -236,11 +188,9 @@ export default function Systems() {
         </div>
       </div>
 
-      <CTASection
+      <PremiumCTASection
         heading={<>Have a project<br /><span className="text-gradient">worth building?</span></>}
-        sub="I take on a small number of projects at a time. If you have something that needs to work properly, get in touch."
-        primaryLabel="Get in Touch"
-        primaryTo="/contact"
+        subtext="I take on a small number of projects at a time. If you have something that needs to work properly, let's talk."
       />
     </GlobalLayout>
   );

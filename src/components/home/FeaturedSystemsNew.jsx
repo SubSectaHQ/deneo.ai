@@ -2,20 +2,20 @@ import { useState, useEffect } from 'react';
 import { base44 } from '@/api/base44Client';
 import { SEED_PROJECTS } from '@/lib/projectSeedData';
 import PremiumProjectCard from './PremiumProjectCard';
-import RichCanitickPreview from '@/components/showcase/RichCanitickPreview';
-import RichCaniscanPreview from '@/components/showcase/RichCaniscanPreview';
-import RichMsgainsPreview from '@/components/showcase/RichMsgainsPreview';
-import RichSubsectaPreview from '@/components/showcase/RichSubsectaPreview';
-import RichChookshedPreview from '@/components/showcase/RichChookshedPreview';
-import RichRugbyPreview from '@/components/showcase/RichRugbyPreview';
+import CanitickRichMockup from '@/components/showcase/CanitickRichMockup';
+import CaniscanRichMockup from '@/components/showcase/CaniscanRichMockup';
+import MsgainsRichMockup from '@/components/showcase/MsgainsRichMockup';
+import SubsectaRichMockup from '@/components/showcase/SubsectaRichMockup';
+import ChookshedRichMockup from '@/components/showcase/ChookshedRichMockup';
+import RugbyRichMockup from '@/components/showcase/RugbyRichMockup';
 
 const MOCKUPS = {
-  'ticketing-os': RichCanitickPreview,
-  'caniscan': RichCaniscanPreview,
-  'msgains': RichMsgainsPreview,
-  'subsecta-arts': RichSubsectaPreview,
-  'chookshed-studios': RichChookshedPreview,
-  'rugby-league-takeover': RichRugbyPreview,
+  'ticketing-os': CanitickRichMockup,
+  'caniscan': CaniscanRichMockup,
+  'msgains': MsgainsRichMockup,
+  'subsecta-arts': SubsectaRichMockup,
+  'chookshed-studios': ChookshedRichMockup,
+  'rugby-league-takeover': RugbyRichMockup,
 };
 
 const PROJECT_COLORS = {
