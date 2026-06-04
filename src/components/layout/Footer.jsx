@@ -10,7 +10,7 @@ export default function Footer() {
             alt="DENEO.AI"
             className="h-5 w-auto object-contain brightness-0 invert opacity-40"
           />
-          <span className="text-xs text-[#334155]">© 2026 Deneo</span>
+          <span className="text-xs text-[#334155]">© 2026 DENEO.AI</span>
         </div>
 
         <div className="flex items-center gap-6">

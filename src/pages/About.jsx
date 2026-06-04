@@ -34,10 +34,14 @@ const STACK = [
 export default function About() {
   return (
     <GlobalLayout>
-      <div className="min-h-screen pt-32 pb-32">
-        <div className="max-w-4xl mx-auto px-6 md:px-12">
+      <div className="min-h-screen pt-32 pb-32 relative">
+        {/* Background elements */}
+        <div className="absolute top-20 right-0 w-96 h-96 bg-cyan-500/5 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute bottom-40 left-0 w-96 h-96 bg-blue-500/5 rounded-full blur-3xl pointer-events-none" />
 
-          {/* Identity */}
+        <div className="max-w-5xl mx-auto px-6 md:px-12 relative z-10">
+
+          {/* Hero section */}
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
@@ -48,12 +52,15 @@ export default function About() {
               About
             </span>
 
-            <h1 className="mt-8 text-[clamp(2.5rem,6vw,4.5rem)] font-black text-white tracking-tight leading-[1.05] mb-12">
-              Deneo.<br />Systems Builder.
+            <h1 className="mt-8 text-5xl md:text-6xl font-black text-white tracking-tight leading-tight mb-8">
+              Deneo.
             </h1>
+            <p className="text-2xl text-[#94A3B8] font-light mb-12">
+              Systems Builder.
+            </p>
 
-            <div className="grid md:grid-cols-[1fr_280px] gap-16 items-start">
-              <div className="space-y-6 text-[#64748B] leading-relaxed text-base">
+            <div className="grid md:grid-cols-[1fr_1fr] gap-16 items-start mb-20">
+              <div className="space-y-6 text-[#94A3B8] leading-relaxed text-base font-light">
                 <p>
                   I build software for people who actually need it to work.
                 </p>
@@ -72,63 +79,80 @@ export default function About() {
                 </p>
               </div>
 
-              {/* Facts panel */}
-              <div className="space-y-0">
-                {[
-                  { label: 'Experience', value: '5+ Years' },
-                  { label: 'Based in', value: 'Australia' },
-                  { label: 'Focus', value: 'Event Tech · Automation' },
-                  { label: 'Status', value: 'Available' },
-                ].map((item) => (
-                  <div
-                    key={item.label}
-                    className="flex items-start justify-between py-4 border-b border-[rgba(255,255,255,0.05)] last:border-0"
-                  >
-                    <span className="font-mono text-[10px] text-[#334155] tracking-widest uppercase">{item.label}</span>
-                    <span className="text-sm text-[#94A3B8] text-right">{item.value}</span>
-                  </div>
-                ))}
+              {/* Profile card */}
+               <motion.div 
+                 initial={{ opacity: 0, y: 24 }}
+                 animate={{ opacity: 1, y: 0 }}
+                 transition={{ duration: 0.6, delay: 0.2 }}
+                 className="glass-elevated rounded-2xl p-8 space-y-8"
+               >
+                 <div>
+                   <p className="font-mono text-[9px] text-[#334155] tracking-widest uppercase mb-6">Profile</p>
+                   <div className="space-y-4">
+                     {[
+                       { label: 'Experience', value: '5+ Years' },
+                       { label: 'Based in', value: 'Australia' },
+                       { label: 'Focus', value: 'Event Tech · Automation' },
+                       { label: 'Status', value: 'Available' },
+                     ].map((item) => (
+                       <div key={item.label} className="flex items-center justify-between">
+                         <span className="font-mono text-[10px] text-[#475569] tracking-widest uppercase">{item.label}</span>
+                         <span className="text-sm font-semibold text-white">{item.value}</span>
+                       </div>
+                     ))}
+                   </div>
+                 </div>
 
-                <div className="pt-6">
-                  <p className="font-mono text-[10px] text-[#334155] tracking-widest uppercase mb-4">Stack</p>
-                  <div className="flex flex-wrap gap-y-2 gap-x-3">
-                    {STACK.map((tech) => (
-                      <span key={tech} className="font-mono text-xs text-[#475569]">{tech}</span>
-                    ))}
-                  </div>
-                </div>
-              </div>
+                 <div className="pt-8 border-t border-[rgba(255,255,255,0.05)]">
+                   <p className="font-mono text-[9px] text-[#334155] tracking-widest uppercase mb-5">Tech Stack</p>
+                   <div className="flex flex-wrap gap-2">
+                     {STACK.map((tech) => (
+                       <span key={tech} className="px-3 py-1.5 rounded-full bg-[rgba(59,130,246,0.1)] text-xs text-[#60A5FA] font-semibold">
+                         {tech}
+                       </span>
+                     ))}
+                   </div>
+                 </div>
+               </motion.div>
             </div>
           </motion.div>
 
-          {/* How I approach things */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-          >
-            <p className="font-mono text-[10px] text-[#334155] tracking-[0.25em] uppercase mb-12">
-              How I approach engineering
-            </p>
+          {/* Engineering approach */}
+           <motion.div
+             initial={{ opacity: 0 }}
+             whileInView={{ opacity: 1 }}
+             viewport={{ once: true }}
+             transition={{ duration: 0.5 }}
+             className="mt-32"
+           >
+             <div className="mb-16">
+               <p className="font-mono text-[10px] text-[#334155] tracking-[0.25em] uppercase mb-4">
+                 How I approach engineering
+               </p>
+               <p className="text-lg text-[#94A3B8] font-light">
+                 Architecture that makes systems reliable and teams productive.
+               </p>
+             </div>
 
-            <div className="space-y-0">
-              {APPROACH.map((point, i) => (
-                <motion.div
-                  key={i}
-                  initial={{ opacity: 0 }}
-                  whileInView={{ opacity: 1 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: i * 0.07, duration: 0.4 }}
-                  className="grid md:grid-cols-[80px_180px_1fr] gap-8 py-8 border-b border-[rgba(255,255,255,0.05)] first:border-t"
-                >
-                  <span className="font-mono text-xs text-[#334155]">{point.number}</span>
-                  <h3 className="text-sm font-semibold text-white leading-snug">{point.title}</h3>
-                  <p className="text-sm text-[#475569] leading-relaxed">{point.desc}</p>
-                </motion.div>
-              ))}
-            </div>
-          </motion.div>
+             <div className="grid md:grid-cols-2 gap-8">
+               {APPROACH.map((point, i) => (
+                 <motion.div
+                   key={i}
+                   initial={{ opacity: 0, y: 16 }}
+                   whileInView={{ opacity: 1, y: 0 }}
+                   viewport={{ once: true }}
+                   transition={{ delay: i * 0.1, duration: 0.5 }}
+                   className="glass rounded-xl p-8"
+                 >
+                   <span className="inline-block px-3 py-1 rounded-full bg-[rgba(0,212,255,0.1)] text-[#00D4FF] font-mono text-[9px] tracking-widest uppercase mb-4">
+                     {point.number}
+                   </span>
+                   <h3 className="text-lg font-black text-white leading-snug mb-4">{point.title}</h3>
+                   <p className="text-[#94A3B8] leading-relaxed">{point.desc}</p>
+                 </motion.div>
+               ))}
+             </div>
+           </motion.div>
 
           {/* CTA */}
           <motion.div

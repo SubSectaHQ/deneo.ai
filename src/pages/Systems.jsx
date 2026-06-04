@@ -22,46 +22,46 @@ const MOCKUPS = {
   'rugby-league-takeover': RugbyMockup,
 };
 
-function ProjectCard({ project, direction = 'ltr', mockupComponent: MockupComponent }) {
+function FeaturedProject({ project, mockupComponent: MockupComponent }) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 24 }}
+      initial={{ opacity: 0, y: 32 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-100px' }}
       transition={{ duration: 0.6 }}
-      className={`grid gap-12 items-center py-16 border-t border-[rgba(255,255,255,0.05)] last:border-b ${
-        direction === 'rtl' ? 'md:grid-cols-[1fr_1fr] md:direction-rtl' : 'md:grid-cols-[1fr_1fr]'
-      }`}
+      className="grid md:grid-cols-2 gap-16 items-center py-28 border-b border-[rgba(255,255,255,0.05)]"
     >
-      {/* Text content */}
-      <div className={direction === 'rtl' ? 'md:order-2' : ''}>
-        <div className="flex items-center gap-2 mb-4">
-          <span className={`font-mono text-[9px] tracking-[0.2em] uppercase ${
-            project.status === 'live' ? 'text-emerald-400' : 'text-amber-400'
+      {/* Left text */}
+      <div>
+        <div className="flex items-center gap-3 mb-6">
+          <span className={`font-mono text-[9px] tracking-[0.2em] uppercase px-2 py-1 rounded-full ${
+            project.status === 'live' 
+              ? 'bg-emerald-400/10 text-emerald-300' 
+              : 'bg-amber-400/10 text-amber-300'
           }`}>
             {project.status}
           </span>
           {project.category && (
-            <span className="font-mono text-[9px] text-[#334155] tracking-[0.2em] uppercase">
+            <span className="font-mono text-[9px] text-[#475569] tracking-[0.15em] uppercase">
               {project.category.replace('_', ' ')}
             </span>
           )}
         </div>
 
-        <h2 className="text-3xl md:text-4xl font-black text-white tracking-tight mb-4">
+        <h2 className="text-4xl md:text-5xl font-black text-white tracking-tight mb-6 leading-tight">
           {project.title}
         </h2>
 
-        <p className="text-base text-[#64748B] leading-relaxed mb-6 max-w-lg">
+        <p className="text-lg text-[#94A3B8] leading-relaxed mb-10 max-w-md font-light">
           {project.shortDesc}
         </p>
 
         {project.features && project.features.length > 0 && (
-          <div className="space-y-2 mb-8">
-            {project.features.slice(0, 3).map((feature, i) => (
+          <div className="space-y-3 mb-12">
+            {project.features.slice(0, 4).map((feature, i) => (
               <div key={i} className="flex items-start gap-3">
-                <span className="text-[#334155] mt-1.5 text-xs">✓</span>
-                <span className="text-sm text-[#475569]">{feature.title}</span>
+                <span className="text-cyan-400 mt-1 text-sm font-semibold">→</span>
+                <span className="text-base text-[#94A3B8]">{feature.title}</span>
               </div>
             ))}
           </div>
@@ -69,73 +69,71 @@ function ProjectCard({ project, direction = 'ltr', mockupComponent: MockupCompon
 
         <Link
           to={`/systems/${project.slug}`}
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-white text-[#050A14] text-sm font-semibold hover:bg-[#F0F4FF] transition-colors duration-200"
+          className="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-white text-[#050A14] text-sm font-semibold
+                     hover:bg-[#F0F4FF] transition-colors duration-200"
         >
           View project
-          <ArrowUpRight className="w-3.5 h-3.5" />
+          <ArrowUpRight className="w-4 h-4" />
         </Link>
       </div>
 
-      {/* Mockup */}
-      <div className={direction === 'rtl' ? 'md:order-1' : ''}>
-        {MockupComponent ? <MockupComponent /> : <div className="aspect-video bg-[#070B18] rounded-xl" />}
+      {/* Right mockup */}
+      <div className="relative">
+        {MockupComponent ? <MockupComponent /> : <div className="aspect-video bg-[#070B18] rounded-2xl" />}
       </div>
     </motion.div>
   );
 }
 
-function TwoColumnGrid({ projects }) {
+function ProjectCard({ project, mockupComponent: MockupComponent }) {
   return (
     <motion.div
       initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-100px' }}
+      viewport={{ once: true, margin: '-80px' }}
       transition={{ duration: 0.6 }}
-      className="grid md:grid-cols-2 gap-12 border-t border-[rgba(255,255,255,0.05)] py-16"
+      className="group glass-elevated rounded-2xl overflow-hidden hover:border-[rgba(0,212,255,0.3)] transition-all duration-300"
     >
-      {projects.map((project) => {
-        const MockupComponent = MOCKUPS[project.slug];
-        return (
-          <div key={project.slug} className="flex flex-col h-full">
-            <div className="flex items-center gap-2 mb-4">
-              <span className={`font-mono text-[9px] tracking-[0.2em] uppercase ${
-                project.status === 'live' ? 'text-emerald-400' : 'text-amber-400'
-              }`}>
-                {project.status}
-              </span>
-            </div>
+      {/* Mockup section */}
+      <div className="aspect-video bg-gradient-to-br from-[#070B18] to-[#0D1526] overflow-hidden border-b border-[rgba(59,130,246,0.1)]">
+        {MockupComponent ? <MockupComponent /> : null}
+      </div>
 
-            <h3 className="text-2xl font-black text-white tracking-tight mb-3">
-              {project.title}
-            </h3>
+      {/* Content section */}
+      <div className="p-8">
+        <div className="flex items-center gap-2 mb-4">
+          <span className={`font-mono text-[8px] tracking-[0.2em] uppercase px-2 py-1 rounded-full ${
+            project.status === 'live'
+              ? 'bg-emerald-400/10 text-emerald-300'
+              : 'bg-amber-400/10 text-amber-300'
+          }`}>
+            {project.status}
+          </span>
+        </div>
 
-            <p className="text-sm text-[#64748B] leading-relaxed mb-6 flex-1">
-              {project.shortDesc}
-            </p>
+        <h3 className="text-2xl font-black text-white tracking-tight mb-3">
+          {project.title}
+        </h3>
 
-            {MockupComponent && (
-              <div className="mb-6">
-                <MockupComponent />
-              </div>
-            )}
+        <p className="text-[#94A3B8] text-sm leading-relaxed mb-6">
+          {project.shortDesc}
+        </p>
 
-            <Link
-              to={`/systems/${project.slug}`}
-              className="inline-flex items-center gap-2 text-sm text-[#475569] hover:text-white transition-colors font-mono tracking-widest uppercase"
-            >
-              Explore
-              <ArrowUpRight className="w-3.5 h-3.5" />
-            </Link>
-          </div>
-        );
-      })}
+        <Link
+          to={`/systems/${project.slug}`}
+          className="inline-flex items-center gap-2 text-sm text-white font-semibold 
+                     hover:text-cyan-400 transition-colors group-hover:translate-x-1 transition-transform"
+        >
+          Explore
+          <ArrowUpRight className="w-4 h-4" />
+        </Link>
+      </div>
     </motion.div>
   );
 }
 
 export default function Systems() {
   const [projects, setProjects] = useState(SEED_PROJECTS);
-  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     const load = async () => {
@@ -144,8 +142,6 @@ export default function Systems() {
         if (data && data.length > 0) setProjects(data);
       } catch (e) {
         // Use seed data
-      } finally {
-        setLoading(false);
       }
     };
     load();
@@ -160,76 +156,64 @@ export default function Systems() {
 
   return (
     <GlobalLayout>
-      <div className="min-h-screen pt-32 pb-24 px-6 md:px-12">
-        <div className="max-w-6xl mx-auto">
+      <div className="min-h-screen pt-32 pb-24 px-6 md:px-12 relative">
+        {/* Background elements */}
+        <div className="absolute top-20 left-0 w-96 h-96 bg-blue-500/5 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute bottom-0 right-0 w-96 h-96 bg-cyan-500/5 rounded-full blur-3xl pointer-events-none" />
 
+        <div className="max-w-7xl mx-auto relative z-10">
           {/* Header */}
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
-            className="mb-12"
+            className="mb-28"
           >
             <span className="font-mono text-[10px] text-[#334155] tracking-[0.3em] uppercase">
               Selected Systems
             </span>
-            <h1 className="mt-6 text-[clamp(2.5rem,6vw,4rem)] font-black text-white tracking-tight leading-tight">
+            <h1 className="mt-8 text-5xl md:text-6xl font-black text-white tracking-tight leading-tight">
               Real platforms.<br />
               Honest status.
             </h1>
-            <p className="mt-5 text-[#475569] text-base leading-relaxed max-w-2xl">
+            <p className="mt-6 text-lg text-[#94A3B8] leading-relaxed max-w-2xl font-light">
               A mix of live production systems and active builds. Each one is a real platform with real users.
             </p>
           </motion.div>
 
           {/* Featured: CANITICK */}
-          {canitick && <ProjectCard project={canitick} mockupComponent={MOCKUPS[canitick.slug]} />}
+          {canitick && <FeaturedProject project={canitick} mockupComponent={MOCKUPS[canitick.slug]} />}
 
-          {/* Two-column: CANISCAN + MSGAINS */}
-          {caniscan && msgains && <TwoColumnGrid projects={[caniscan, msgains]} />}
-
-          {/* Full-width: SUBSECTA */}
-          {subsecta && (
+          {/* Two-column grid */}
+          {caniscan && msgains && (
             <motion.div
               initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-100px' }}
               transition={{ duration: 0.6 }}
-              className="border-t border-[rgba(255,255,255,0.05)] py-16"
+              className="grid md:grid-cols-2 gap-8 py-28 border-b border-[rgba(255,255,255,0.05)]"
             >
-              <div className="flex items-center gap-2 mb-4">
-                <span className={`font-mono text-[9px] tracking-[0.2em] uppercase ${
-                  subsecta.status === 'live' ? 'text-emerald-400' : 'text-amber-400'
-                }`}>
-                  {subsecta.status}
-                </span>
-              </div>
-
-              <h2 className="text-3xl md:text-4xl font-black text-white tracking-tight mb-4">
-                {subsecta.title}
-              </h2>
-
-              <p className="text-base text-[#64748B] leading-relaxed mb-10 max-w-2xl">
-                {subsecta.shortDesc}
-              </p>
-
-              <div className="mb-8">
-                <SubsectaMockup />
-              </div>
-
-              <Link
-                to={`/systems/${subsecta.slug}`}
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-white text-[#050A14] text-sm font-semibold hover:bg-[#F0F4FF] transition-colors duration-200"
-              >
-                View project
-                <ArrowUpRight className="w-3.5 h-3.5" />
-              </Link>
+              <ProjectCard project={caniscan} mockupComponent={MOCKUPS[caniscan.slug]} />
+              <ProjectCard project={msgains} mockupComponent={MOCKUPS[msgains.slug]} />
             </motion.div>
           )}
 
-          {/* Two-column: CHOOKSHED + RUGBY */}
-          {chookshed && rugby && <TwoColumnGrid projects={[chookshed, rugby]} />}
+          {/* Full-width: SUBSECTA */}
+          {subsecta && <FeaturedProject project={subsecta} mockupComponent={MOCKUPS[subsecta.slug]} />}
 
+          {/* Two-column grid */}
+          {chookshed && rugby && (
+            <motion.div
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-100px' }}
+              transition={{ duration: 0.6 }}
+              className="grid md:grid-cols-2 gap-8 py-28"
+            >
+              <ProjectCard project={chookshed} mockupComponent={MOCKUPS[chookshed.slug]} />
+              <ProjectCard project={rugby} mockupComponent={MOCKUPS[rugby.slug]} />
+            </motion.div>
+          )}
         </div>
       </div>
 
