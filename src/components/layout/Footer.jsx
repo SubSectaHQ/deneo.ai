@@ -5,11 +5,13 @@ export default function Footer() {
     <footer className="border-t border-[rgba(59,130,246,0.08)] py-8 px-6">
       <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
         <div className="flex items-center gap-3">
-          <div className="w-4 h-4 rounded-sm bg-gradient-to-br from-electric-blue to-cyan-accent flex items-center justify-center">
-            <span className="text-[7px] font-black text-white font-mono leading-none">D</span>
-          </div>
+          <img
+            src="https://media.base44.com/images/public/6a2115025d0d26c68b54b819/4be07ad1c_IMG_4693.png"
+            alt="DENEO.AI"
+            className="h-5 w-auto object-contain brightness-0 invert opacity-50"
+          />
           <span className="text-xs text-[#475569] font-mono tracking-wider">
-            DENEO.AI © 2026
+            © 2026
           </span>
         </div>
 

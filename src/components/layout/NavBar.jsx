@@ -32,16 +32,12 @@ export default function NavBar() {
     >
       <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
         {/* Logo / Wordmark */}
-        <Link to="/" className="flex items-center gap-3 group">
-          <div className="relative flex items-center justify-center w-8 h-8">
-            <div className="absolute inset-0 rounded-md bg-gradient-to-br from-electric-blue to-cyan-accent opacity-20 group-hover:opacity-40 transition-opacity duration-300" />
-            <div className="relative w-5 h-5 rounded-sm bg-gradient-to-br from-electric-blue to-cyan-accent flex items-center justify-center">
-              <span className="text-[10px] font-black text-white font-mono leading-none">D</span>
-            </div>
-          </div>
-          <span className="font-heading font-bold text-sm tracking-wider text-white">
-            DENEO<span className="text-gradient">.AI</span>
-          </span>
+        <Link to="/" className="flex items-center group">
+          <img
+            src="https://media.base44.com/images/public/6a2115025d0d26c68b54b819/4be07ad1c_IMG_4693.png"
+            alt="DENEO.AI"
+            className="h-8 w-auto object-contain brightness-0 invert opacity-90 group-hover:opacity-100 transition-opacity duration-200"
+          />
         </Link>
 
         {/* Nav Links + Status */}
