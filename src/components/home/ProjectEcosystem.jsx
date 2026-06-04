@@ -69,39 +69,17 @@ const STATUS_MAP = {
 
 export default function ProjectEcosystem() {
   return (
-    <section className="relative px-6 py-28 border-t border-[rgba(59,130,246,0.07)]">
-      <div className="absolute inset-0 grid-bg-dense opacity-15 pointer-events-none" />
+    <section className="relative px-6 py-24 border-t border-[rgba(255,255,255,0.05)]">
       <div className="max-w-7xl mx-auto relative">
 
         <SectionHeader
-          eyebrow="Project Ecosystem"
+          eyebrow="Projects"
           heading="What I've built."
-          sub="Six platforms, built for real users. Honest status on each one."
+          sub="Six platforms, built for real users."
         />
 
-        {/* Connection lines (decorative SVG) */}
-        <div className="relative mt-12">
-          <svg
-            className="absolute inset-0 w-full h-full pointer-events-none opacity-20"
-            xmlns="http://www.w3.org/2000/svg"
-            preserveAspectRatio="none"
-          >
-            <defs>
-              <marker id="arrowhead" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
-                <path d="M0,0 L0,6 L6,3 z" fill="#3B82F6" />
-              </marker>
-            </defs>
-            {/* Subtle diagonal connectors */}
-            <line x1="16%" y1="30%" x2="50%" y2="30%" stroke="#3B82F6" strokeWidth="0.5" strokeDasharray="4 6" />
-            <line x1="50%" y1="30%" x2="84%" y2="30%" stroke="#00D4FF" strokeWidth="0.5" strokeDasharray="4 6" />
-            <line x1="16%" y1="70%" x2="50%" y2="70%" stroke="#3B82F6" strokeWidth="0.5" strokeDasharray="4 6" />
-            <line x1="50%" y1="70%" x2="84%" y2="70%" stroke="#8B5CF6" strokeWidth="0.5" strokeDasharray="4 6" />
-            <line x1="16%" y1="30%" x2="16%" y2="70%" stroke="#3B82F6" strokeWidth="0.5" strokeDasharray="4 6" />
-            <line x1="50%" y1="30%" x2="50%" y2="70%" stroke="#00D4FF" strokeWidth="0.5" strokeDasharray="4 6" />
-            <line x1="84%" y1="30%" x2="84%" y2="70%" stroke="#F59E0B" strokeWidth="0.5" strokeDasharray="4 6" />
-          </svg>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div className="mt-12">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {PROJECTS.map((proj, i) => {
               const s = STATUS_MAP[proj.status];
               return (
@@ -115,28 +93,18 @@ export default function ProjectEcosystem() {
                 >
                   <Link
                     to={`/systems/${proj.slug}`}
-                    className="block h-full p-6 rounded-2xl border border-[rgba(59,130,246,0.1)] bg-[#070B18]
-                               hover:border-[rgba(59,130,246,0.28)] hover:shadow-card-hover
-                               transition-all duration-300 group relative overflow-hidden"
+                    className="block h-full p-6 rounded-xl border border-[rgba(255,255,255,0.06)] bg-[#070B18]
+                               hover:border-[rgba(255,255,255,0.12)] hover:bg-[#0A1020]
+                               transition-all duration-200 group"
                   >
-                    {/* Subtle color accent top-left */}
-                    <div
-                      className="absolute top-0 left-0 w-24 h-px opacity-60"
-                      style={{ background: `linear-gradient(90deg, ${proj.color}80, transparent)` }}
-                    />
-
-                    <div className="flex items-start justify-between mb-4">
-                       <StatusBadge status={proj.status} label={s?.label} />
-
+                    <div className="flex items-start justify-between mb-5">
+                      <StatusBadge status={proj.status} label={s?.label} />
                       <ArrowUpRight
-                        className="w-4 h-4 text-[#334155] group-hover:text-cyan-accent transition-colors duration-200"
+                        className="w-3.5 h-3.5 text-[#2D3748] group-hover:text-[#94A3B8] transition-colors duration-200"
                       />
                     </div>
 
-                    <h3
-                      className="font-mono text-sm font-bold tracking-wide mb-2"
-                      style={{ color: proj.color }}
-                    >
+                    <h3 className="text-sm font-semibold text-white mb-2 tracking-tight">
                       {proj.name}
                     </h3>
                     <p className="text-sm text-[#64748B] leading-relaxed">{proj.desc}</p>
@@ -146,6 +114,7 @@ export default function ProjectEcosystem() {
             })}
           </div>
         </div>
+
 
         {/* View all */}
         <motion.div

@@ -3,47 +3,25 @@
   "type": "object",
   "properties": {
     "year": {
-      "type": "string",
-      "description": "Year or date range (e.g. 2021, 2020\u20132022)"
+      "type": "string"
     },
     "title": {
-      "type": "string",
-      "description": "Event headline"
+      "type": "string"
     },
     "description": {
-      "type": "string",
-      "description": "Narrative detail about this milestone"
+      "type": "string"
     },
-    "type": {
+    "category": {
       "type": "string",
       "enum": [
         "project",
-        "role",
         "milestone",
-        "education",
-        "publication"
-      ],
-      "description": "Event category"
-    },
-    "tags": {
-      "type": "array",
-      "items": {
-        "type": "string"
-      },
-      "description": "Relevant tech or skill tags"
-    },
-    "link": {
-      "type": "string",
-      "description": "Optional URL for more detail"
-    },
-    "highlight": {
-      "type": "boolean",
-      "default": false,
-      "description": "Mark as a major milestone"
+        "role",
+        "location"
+      ]
     },
     "order": {
-      "type": "number",
-      "description": "Chronological sort order (ascending)"
+      "type": "number"
     }
   },
   "required": [

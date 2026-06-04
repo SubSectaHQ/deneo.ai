@@ -3,52 +3,29 @@
   "type": "object",
   "properties": {
     "name": {
-      "type": "string",
-      "description": "Technology name (e.g. Python, React, n8n)"
+      "type": "string"
     },
     "category": {
       "type": "string",
       "enum": [
-        "language",
-        "framework",
-        "platform",
+        "frontend",
+        "backend",
         "database",
         "infrastructure",
-        "ai_ml",
-        "automation",
-        "other"
-      ],
-      "description": "Technology category"
+        "language",
+        "tooling"
+      ]
     },
     "proficiency": {
       "type": "string",
       "enum": [
-        "expert",
-        "proficient",
+        "primary",
+        "secondary",
         "familiar"
-      ],
-      "description": "Skill level"
-    },
-    "icon": {
-      "type": "string",
-      "description": "Icon name from lucide-react or a URL to an SVG"
-    },
-    "color": {
-      "type": "string",
-      "description": "Brand hex color for the tech badge"
-    },
-    "description": {
-      "type": "string",
-      "description": "Short note on how/why this tech is used"
-    },
-    "featured": {
-      "type": "boolean",
-      "default": false,
-      "description": "Show in primary stack display"
+      ]
     },
     "order": {
-      "type": "number",
-      "description": "Sort order"
+      "type": "number"
     }
   },
   "required": [

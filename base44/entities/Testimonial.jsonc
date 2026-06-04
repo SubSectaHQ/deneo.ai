@@ -3,50 +3,30 @@
   "type": "object",
   "properties": {
     "quote": {
-      "type": "string",
-      "description": "The testimonial text"
+      "type": "string"
     },
-    "authorName": {
-      "type": "string",
-      "description": "Person's full name"
+    "name": {
+      "type": "string"
     },
-    "authorRole": {
-      "type": "string",
-      "description": "Job title or role"
+    "role": {
+      "type": "string"
     },
-    "authorOrg": {
-      "type": "string",
-      "description": "Company or organisation"
+    "organisation": {
+      "type": "string"
     },
-    "avatarUrl": {
-      "type": "string",
-      "description": "URL to author avatar image"
-    },
-    "rating": {
-      "type": "number",
-      "description": "Star rating 1\u20135"
-    },
-    "caseStudySlug": {
-      "type": "string",
-      "description": "Reference to related CaseStudy slug"
+    "projectSlug": {
+      "type": "string"
     },
     "featured": {
       "type": "boolean",
-      "default": false,
-      "description": "Show on homepage"
-    },
-    "published": {
-      "type": "boolean",
-      "default": false,
-      "description": "Visible on site"
+      "default": false
     },
     "order": {
-      "type": "number",
-      "description": "Sort order"
+      "type": "number"
     }
   },
   "required": [
     "quote",
-    "authorName"
+    "name"
   ]
 }

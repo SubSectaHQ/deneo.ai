@@ -3,98 +3,44 @@
   "type": "object",
   "properties": {
     "title": {
-      "type": "string",
-      "description": "Case study headline"
+      "type": "string"
     },
     "slug": {
-      "type": "string",
-      "description": "URL slug"
+      "type": "string"
     },
     "client": {
-      "type": "string",
-      "description": "Client name or anonymous label"
+      "type": "string"
     },
-    "industry": {
+    "projectSlug": {
       "type": "string",
-      "enum": [
-        "events",
-        "hospitality",
-        "retail",
-        "logistics",
-        "finance",
-        "education",
-        "media",
-        "other"
-      ],
-      "description": "Client industry"
-    },
-    "summary": {
-      "type": "string",
-      "description": "One-paragraph executive summary"
+      "description": "Links to Project entity slug"
     },
     "challenge": {
       "type": "string",
       "description": "The problem that needed solving"
     },
-    "solution": {
+    "approach": {
       "type": "string",
-      "description": "How the system addressed the challenge"
+      "description": "How I approached it"
     },
     "outcome": {
       "type": "string",
-      "description": "Measurable results and impact"
-    },
-    "metrics": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "properties": {
-          "label": {
-            "type": "string"
-          },
-          "value": {
-            "type": "string"
-          },
-          "trend": {
-            "type": "string",
-            "enum": [
-              "up",
-              "down",
-              "stable"
-            ]
-          }
-        }
-      },
-      "description": "Key outcome metrics"
+      "description": "What actually happened / results"
     },
     "techStack": {
       "type": "array",
       "items": {
         "type": "string"
-      },
-      "description": "Technologies used"
-    },
-    "projectSlug": {
-      "type": "string",
-      "description": "Reference to related Project slug"
-    },
-    "duration": {
-      "type": "string",
-      "description": "e.g. 6 weeks, 3 months"
+      }
     },
     "published": {
       "type": "boolean",
-      "default": false,
-      "description": "Visible on site"
-    },
-    "order": {
-      "type": "number",
-      "description": "Sort order"
+      "default": false
     }
   },
   "required": [
     "title",
     "slug",
-    "summary"
+    "challenge"
   ]
 }

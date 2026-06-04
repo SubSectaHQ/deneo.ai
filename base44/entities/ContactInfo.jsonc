@@ -1,0 +1,25 @@
+{
+  "name": "ContactInfo",
+  "type": "object",
+  "properties": {
+    "key": {
+      "type": "string",
+      "description": "Identifier, e.g. 'email', 'location', 'response_time'"
+    },
+    "label": {
+      "type": "string"
+    },
+    "value": {
+      "type": "string"
+    },
+    "public": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "required": [
+    "key",
+    "label",
+    "value"
+  ]
+}

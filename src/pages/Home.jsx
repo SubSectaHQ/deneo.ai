@@ -12,11 +12,11 @@ export default function Home() {
       <ProjectEcosystem />
 
       <CTASection
-        heading={<>Got a problem<br /><span className="text-gradient">that needs solving?</span></>}
-        sub="I build practical systems: automation workflows, operational platforms, and tools that work reliably in the real world."
-        primaryLabel="Start a Conversation"
+        heading={<>Have a project<br /><span className="text-gradient">worth building?</span></>}
+        sub="I take on a small number of projects at a time. If you have something that needs to work properly, get in touch."
+        primaryLabel="Get in Touch"
         primaryTo="/contact"
-        secondaryLabel="Explore Projects"
+        secondaryLabel="See the work"
         secondaryTo="/systems"
       />
     </GlobalLayout>

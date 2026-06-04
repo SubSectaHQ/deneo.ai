@@ -2,66 +2,40 @@
   "name": "HomepageHero",
   "type": "object",
   "properties": {
-    "eyebrow": {
-      "type": "string",
-      "description": "Small label above headline (e.g. Systems Builder \u00b7 5+ Years)"
-    },
     "headlineLine1": {
       "type": "string",
-      "description": "First line of the hero headline"
+      "description": "e.g. 'I build systems'"
     },
     "headlineLine2": {
       "type": "string",
-      "description": "Second line \u2014 rendered with text-gradient"
+      "description": "e.g. 'that run'"
     },
     "headlineLine3": {
       "type": "string",
-      "description": "Third line of headline"
-    },
-    "subheadline": {
-      "type": "string",
-      "description": "Primary supporting paragraph"
+      "description": "e.g. 'real operations.'"
     },
     "subtext": {
-      "type": "string",
-      "description": "Secondary supporting note below subheadline"
+      "type": "string"
     },
     "primaryCTA": {
-      "type": "string",
-      "description": "Primary button label"
+      "type": "string"
     },
     "primaryCTAUrl": {
-      "type": "string",
-      "description": "Primary button destination"
+      "type": "string"
     },
     "secondaryCTA": {
-      "type": "string",
-      "description": "Secondary button label"
+      "type": "string"
     },
     "secondaryCTAUrl": {
-      "type": "string",
-      "description": "Secondary button destination"
+      "type": "string"
     },
     "availabilityText": {
       "type": "string",
-      "description": "Availability pill copy (e.g. AVAILABLE FOR NEW PROJECTS)"
+      "description": "e.g. 'Available for new projects'"
     },
-    "availabilityVisible": {
+    "available": {
       "type": "boolean",
-      "default": true,
-      "description": "Show the availability pill"
-    },
-    "bootSequenceLines": {
-      "type": "array",
-      "items": {
-        "type": "string"
-      },
-      "description": "Lines shown in the terminal boot sequence animation"
-    },
-    "active": {
-      "type": "boolean",
-      "default": true,
-      "description": "Use this record as the live hero (only one should be active)"
+      "default": true
     }
   },
   "required": [

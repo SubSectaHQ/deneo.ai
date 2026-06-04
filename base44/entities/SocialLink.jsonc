@@ -9,38 +9,19 @@
         "linkedin",
         "twitter",
         "instagram",
-        "youtube",
-        "substack",
         "email",
         "other"
-      ],
-      "description": "Social platform"
+      ]
     },
     "label": {
-      "type": "string",
-      "description": "Display label (overrides default platform name)"
+      "type": "string"
     },
     "url": {
       "type": "string",
-      "description": "Full URL or mailto: address"
-    },
-    "icon": {
-      "type": "string",
-      "description": "Lucide icon name or custom SVG URL"
-    },
-    "showInNav": {
-      "type": "boolean",
-      "default": false,
-      "description": "Show in top navigation bar"
-    },
-    "showInFooter": {
-      "type": "boolean",
-      "default": true,
-      "description": "Show in site footer"
+      "format": "uri"
     },
     "order": {
-      "type": "number",
-      "description": "Sort order"
+      "type": "number"
     }
   },
   "required": [

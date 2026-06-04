@@ -1,0 +1,35 @@
+{
+  "name": "SiteMetric",
+  "type": "object",
+  "properties": {
+    "label": {
+      "type": "string",
+      "description": "e.g. 'Years building'"
+    },
+    "value": {
+      "type": "string",
+      "description": "e.g. '5+'"
+    },
+    "context": {
+      "type": "string",
+      "description": "Optional clarifying text"
+    },
+    "section": {
+      "type": "string",
+      "enum": [
+        "hero",
+        "about",
+        "systems"
+      ],
+      "description": "Where this metric appears"
+    },
+    "order": {
+      "type": "number"
+    }
+  },
+  "required": [
+    "label",
+    "value",
+    "section"
+  ]
+}

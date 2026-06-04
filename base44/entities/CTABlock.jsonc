@@ -2,47 +2,32 @@
   "name": "CTABlock",
   "type": "object",
   "properties": {
-    "identifier": {
+    "key": {
       "type": "string",
-      "description": "Machine-readable key used to pull this block in code (e.g. home_bottom, about_bottom, systems_bottom)"
+      "description": "Page identifier: 'home', 'about', 'systems'"
     },
-    "headlinePart1": {
-      "type": "string",
-      "description": "First part of headline (plain white text)"
-    },
-    "headlinePart2": {
-      "type": "string",
-      "description": "Second part of headline \u2014 rendered with text-gradient"
+    "heading": {
+      "type": "string"
     },
     "subtext": {
-      "type": "string",
-      "description": "Supporting paragraph below headline"
+      "type": "string"
     },
     "primaryLabel": {
-      "type": "string",
-      "description": "Primary CTA button label"
+      "type": "string"
     },
     "primaryUrl": {
-      "type": "string",
-      "description": "Primary CTA destination"
+      "type": "string"
     },
     "secondaryLabel": {
-      "type": "string",
-      "description": "Optional secondary CTA button label"
+      "type": "string"
     },
     "secondaryUrl": {
-      "type": "string",
-      "description": "Optional secondary CTA destination"
-    },
-    "published": {
-      "type": "boolean",
-      "default": true,
-      "description": "Active / visible"
+      "type": "string"
     }
   },
   "required": [
-    "identifier",
-    "headlinePart1",
+    "key",
+    "heading",
     "primaryLabel",
     "primaryUrl"
   ]

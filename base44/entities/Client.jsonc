@@ -3,38 +3,25 @@
   "type": "object",
   "properties": {
     "name": {
-      "type": "string",
-      "description": "Client or brand name"
+      "type": "string"
+    },
+    "industry": {
+      "type": "string"
     },
     "logoUrl": {
       "type": "string",
-      "description": "URL to client logo (SVG or PNG)"
-    },
-    "logoUrlDark": {
-      "type": "string",
-      "description": "Optional dark-mode variant of logo"
-    },
-    "industry": {
-      "type": "string",
-      "description": "Client industry"
+      "format": "uri"
     },
     "url": {
       "type": "string",
-      "description": "Client website"
-    },
-    "anonymous": {
-      "type": "boolean",
-      "default": false,
-      "description": "Show as [Confidential] if true"
+      "format": "uri"
     },
     "featured": {
       "type": "boolean",
-      "default": false,
-      "description": "Show in client logo strip"
+      "default": false
     },
     "order": {
-      "type": "number",
-      "description": "Sort order in logo strip"
+      "type": "number"
     }
   },
   "required": [

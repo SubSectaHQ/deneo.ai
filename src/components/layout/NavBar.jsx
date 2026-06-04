@@ -73,8 +73,8 @@ export default function NavBar() {
 
           {/* Availability dot — desktop only */}
           <span className="hidden md:flex items-center gap-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-            <span className="font-mono text-[10px] text-[#475569] tracking-widest">AVAILABLE</span>
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+            <span className="text-xs text-[#475569]">Available</span>
           </span>
         </div>
       </div>
@@ -103,10 +103,10 @@ export default function NavBar() {
               </Link>
             );
           })}
-          <div className="pt-2 border-t border-[rgba(59,130,246,0.1)]">
-            <span className="font-mono text-[10px] text-[#475569] tracking-widest flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-              AVAILABLE FOR PROJECTS
+          <div className="pt-2 border-t border-[rgba(255,255,255,0.05)]">
+            <span className="text-xs text-[#475569] flex items-center gap-2">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+              Available for projects
             </span>
           </div>
         </motion.div>
