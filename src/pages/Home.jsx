@@ -4,6 +4,7 @@ import { ArrowRight, Zap, Shield, Cpu } from 'lucide-react';
 import GlobalLayout from '../components/layout/GlobalLayout';
 import HeroSection from '../components/hero/HeroSection';
 import CommandButton from '../components/ui/CommandButton';
+import LiveSystemStatus from '../components/dashboard/LiveSystemStatus';
 
 const CAPABILITY_PILLARS = [
   {
@@ -68,6 +69,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <LiveSystemStatus />
 
       {/* Systems preview strip */}
       <section className="px-6 py-24 border-y border-[rgba(59,130,246,0.06)]">
