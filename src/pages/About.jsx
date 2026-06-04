@@ -84,33 +84,46 @@ export default function About() {
                  initial={{ opacity: 0, y: 24 }}
                  animate={{ opacity: 1, y: 0 }}
                  transition={{ duration: 0.6, delay: 0.2 }}
-                 className="glass-elevated rounded-2xl p-8 space-y-8"
+                 className="bg-gradient-to-br from-blue-500/10 to-cyan-500/5 border border-blue-500/20 glass-elevated rounded-2xl p-8 space-y-8"
                >
                  <div>
-                   <p className="font-mono text-[9px] text-[#334155] tracking-widest uppercase mb-6">Profile</p>
+                   <p className="font-mono text-[9px] text-blue-400 tracking-widest uppercase mb-6 font-bold">Profile</p>
                    <div className="space-y-4">
                      {[
-                       { label: 'Experience', value: '5+ Years' },
-                       { label: 'Based in', value: 'Australia' },
-                       { label: 'Focus', value: 'Event Tech · Automation' },
-                       { label: 'Status', value: 'Available' },
+                       { label: 'Experience', value: '5+ Years', color: 'text-blue-300' },
+                       { label: 'Based in', value: 'Australia', color: 'text-cyan-300' },
+                       { label: 'Focus', value: 'Event Tech · Automation', color: 'text-emerald-300' },
+                       { label: 'Status', value: 'Available', color: 'text-emerald-400' },
                      ].map((item) => (
                        <div key={item.label} className="flex items-center justify-between">
                          <span className="font-mono text-[10px] text-[#475569] tracking-widest uppercase">{item.label}</span>
-                         <span className="text-sm font-semibold text-white">{item.value}</span>
+                         <span className={`text-sm font-semibold ${item.color}`}>{item.value}</span>
                        </div>
                      ))}
                    </div>
                  </div>
 
-                 <div className="pt-8 border-t border-[rgba(255,255,255,0.05)]">
-                   <p className="font-mono text-[9px] text-[#334155] tracking-widest uppercase mb-5">Tech Stack</p>
+                 <div className="pt-8 border-t border-[rgba(59,130,246,0.2)]">
+                   <p className="font-mono text-[9px] text-blue-400 tracking-widest uppercase mb-5 font-bold">Tech Stack</p>
                    <div className="flex flex-wrap gap-2">
-                     {STACK.map((tech) => (
-                       <span key={tech} className="px-3 py-1.5 rounded-full bg-[rgba(59,130,246,0.1)] text-xs text-[#60A5FA] font-semibold">
-                         {tech}
-                       </span>
-                     ))}
+                     {STACK.map((tech, i) => {
+                       const colors = [
+                         'bg-blue-500/15 text-blue-300',
+                         'bg-cyan-500/15 text-cyan-300',
+                         'bg-emerald-500/15 text-emerald-300',
+                         'bg-violet-500/15 text-violet-300',
+                         'bg-indigo-500/15 text-indigo-300',
+                         'bg-amber-500/15 text-amber-300',
+                         'bg-rose-500/15 text-rose-300',
+                         'bg-pink-500/15 text-pink-300',
+                       ];
+                       const colorClass = colors[i % colors.length];
+                       return (
+                         <span key={tech} className={`px-3 py-1.5 rounded-full ${colorClass} text-xs font-semibold`}>
+                           {tech}
+                         </span>
+                       );
+                     })}
                    </div>
                  </div>
                </motion.div>
@@ -129,28 +142,38 @@ export default function About() {
                <p className="font-mono text-[10px] text-[#334155] tracking-[0.25em] uppercase mb-4">
                  How I approach engineering
                </p>
-               <p className="text-lg text-[#94A3B8] font-light">
+               <p className="text-xl text-white font-semibold leading-relaxed max-w-2xl">
                  Architecture that makes systems reliable and teams productive.
                </p>
              </div>
 
              <div className="grid md:grid-cols-2 gap-8">
-               {APPROACH.map((point, i) => (
-                 <motion.div
-                   key={i}
-                   initial={{ opacity: 0, y: 16 }}
-                   whileInView={{ opacity: 1, y: 0 }}
-                   viewport={{ once: true }}
-                   transition={{ delay: i * 0.1, duration: 0.5 }}
-                   className="glass rounded-xl p-8"
-                 >
-                   <span className="inline-block px-3 py-1 rounded-full bg-[rgba(0,212,255,0.1)] text-[#00D4FF] font-mono text-[9px] tracking-widest uppercase mb-4">
-                     {point.number}
-                   </span>
-                   <h3 className="text-lg font-black text-white leading-snug mb-4">{point.title}</h3>
-                   <p className="text-[#94A3B8] leading-relaxed">{point.desc}</p>
-                 </motion.div>
-               ))}
+               {APPROACH.map((point, i) => {
+                 const colors = [
+                   { bg: 'from-blue-500/10 to-cyan-500/10', border: 'border-blue-500/20', accent: 'text-blue-400' },
+                   { bg: 'from-emerald-500/10 to-teal-500/10', border: 'border-emerald-500/20', accent: 'text-emerald-400' },
+                   { bg: 'from-violet-500/10 to-indigo-500/10', border: 'border-violet-500/20', accent: 'text-violet-400' },
+                   { bg: 'from-amber-500/10 to-orange-500/10', border: 'border-amber-500/20', accent: 'text-amber-400' },
+                 ];
+                 const color = colors[i];
+
+                 return (
+                   <motion.div
+                     key={i}
+                     initial={{ opacity: 0, y: 16 }}
+                     whileInView={{ opacity: 1, y: 0 }}
+                     viewport={{ once: true }}
+                     transition={{ delay: i * 0.1, duration: 0.5 }}
+                     className={`bg-gradient-to-br ${color.bg} border ${color.border} rounded-2xl p-8 backdrop-blur-sm hover:border-opacity-50 transition-all duration-300 group hover:shadow-lg`}
+                   >
+                     <span className={`inline-block px-3 py-1.5 rounded-full bg-[rgba(255,255,255,0.05)] ${color.accent} font-mono text-[9px] tracking-widest uppercase mb-6 font-bold`}>
+                       {point.number}
+                     </span>
+                     <h3 className="text-lg font-bold text-white leading-snug mb-4 tracking-tight">{point.title}</h3>
+                     <p className="text-[#94A3B8] text-sm leading-relaxed">{point.desc}</p>
+                   </motion.div>
+                 );
+               })}
              </div>
            </motion.div>
 

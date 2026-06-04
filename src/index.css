@@ -78,6 +78,15 @@
     --border-active: rgba(0, 212, 255, 0.4);
     --glow-blue: 0 0 20px rgba(59, 130, 246, 0.3);
     --glow-cyan: 0 0 20px rgba(0, 212, 255, 0.25);
+    
+    /* Rich accent colors */
+    --accent-emerald: #10B981;
+    --accent-teal: #14B8A6;
+    --accent-violet: #A78BFA;
+    --accent-indigo: #6366F1;
+    --accent-amber: #F59E0B;
+    --accent-rose: #F43F5E;
+    --accent-pink: #EC4899;
   }
 
   /* No .dark override — DENEO.AI is always dark */

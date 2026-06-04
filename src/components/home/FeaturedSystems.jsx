@@ -12,6 +12,9 @@ const FEATURED = [
     desc: 'Ticketing, event management, QR access control, and live operations tooling.',
     slug: 'ticketing-os',
     MockupComponent: CanitickMockup,
+    accentColor: 'emerald',
+    borderColor: 'border-emerald-500/20',
+    bgGradient: 'from-emerald-500/10 to-teal-500/5',
   },
   {
     title: 'CANISCAN',
@@ -19,6 +22,9 @@ const FEATURED = [
     desc: 'Mobile-first QR scanning and attendee check-in for live event teams.',
     slug: 'caniscan',
     MockupComponent: CaniscanMockup,
+    accentColor: 'cyan',
+    borderColor: 'border-cyan-500/20',
+    bgGradient: 'from-cyan-500/10 to-blue-500/5',
   },
   {
     title: 'CHOOKSHED STUDIOS',
@@ -26,6 +32,9 @@ const FEATURED = [
     desc: 'Bookings, client galleries, proofs, and storefront management.',
     slug: 'chookshed-studios',
     MockupComponent: ChookshedMockup,
+    accentColor: 'amber',
+    borderColor: 'border-amber-500/20',
+    bgGradient: 'from-amber-500/10 to-orange-500/5',
   },
 ];
 
@@ -46,7 +55,12 @@ export default function FeaturedSystems() {
 
         <div className="grid md:grid-cols-3 gap-8">
           {FEATURED.map((project, i) => {
-            const { MockupComponent } = project;
+            const { MockupComponent, accentColor, borderColor, bgGradient } = project;
+            const accentMap = {
+              emerald: 'text-emerald-400',
+              cyan: 'text-cyan-400',
+              amber: 'text-amber-400',
+            };
             return (
               <motion.div
                 key={project.slug}
@@ -56,25 +70,27 @@ export default function FeaturedSystems() {
                 transition={{ duration: 0.6, delay: i * 0.1 }}
                 className="group flex flex-col"
               >
-                {/* Mockup */}
-                <div className="mb-6 h-48 overflow-hidden rounded-xl">
-                  <MockupComponent />
+                {/* Mockup card with colored border */}
+                <div className={`mb-6 overflow-hidden rounded-xl border ${borderColor} bg-gradient-to-br ${bgGradient} backdrop-blur-sm`}>
+                  <div className="h-48 overflow-hidden">
+                    <MockupComponent />
+                  </div>
                 </div>
 
                 {/* Content */}
                 <h3 className="text-lg font-black text-white tracking-tight mb-1">
                   {project.title}
                 </h3>
-                <p className="text-xs text-[#334155] font-mono tracking-widest uppercase mb-3">
+                <p className={`text-xs font-mono tracking-widest uppercase mb-3 ${accentMap[accentColor]}`}>
                   {project.tagline}
                 </p>
-                <p className="text-sm text-[#64748B] leading-relaxed mb-6 flex-1">
+                <p className="text-sm text-[#94A3B8] leading-relaxed mb-6 flex-1">
                   {project.desc}
                 </p>
 
                 <Link
                   to={`/systems/${project.slug}`}
-                  className="inline-flex items-center gap-2 text-sm text-[#475569] hover:text-white transition-colors font-mono tracking-widest uppercase"
+                  className={`inline-flex items-center gap-2 text-sm font-semibold transition-colors ${accentMap[accentColor]} hover:text-white group-hover:translate-x-0.5 transition-transform`}
                 >
                   Explore
                   <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200" />

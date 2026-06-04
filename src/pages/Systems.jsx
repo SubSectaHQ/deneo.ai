@@ -92,16 +92,28 @@ function FeaturedProject({ project, mockupComponent: MockupComponent }) {
 }
 
 function ProjectCard({ project, mockupComponent: MockupComponent }) {
+  // Project color palettes
+  const colorMap = {
+    'ticketing-os': { border: 'border-emerald-500/20', bg: 'from-emerald-500/10 to-teal-500/5', accent: 'text-emerald-400' },
+    'caniscan': { border: 'border-cyan-500/20', bg: 'from-cyan-500/10 to-blue-500/5', accent: 'text-cyan-400' },
+    'msgains': { border: 'border-blue-500/20', bg: 'from-blue-500/10 to-cyan-500/5', accent: 'text-blue-400' },
+    'subsecta-arts': { border: 'border-violet-500/20', bg: 'from-violet-500/10 to-indigo-500/5', accent: 'text-violet-400' },
+    'chookshed-studios': { border: 'border-amber-500/20', bg: 'from-amber-500/10 to-orange-500/5', accent: 'text-amber-400' },
+    'rugby-league-takeover': { border: 'border-rose-500/20', bg: 'from-rose-500/10 to-red-500/5', accent: 'text-rose-400' },
+  };
+  
+  const colors = colorMap[project.slug] || colorMap['ticketing-os'];
+  
   return (
     <motion.div
       initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-80px' }}
       transition={{ duration: 0.6 }}
-      className="group glass-elevated rounded-2xl overflow-hidden hover:border-[rgba(0,212,255,0.3)] transition-all duration-300"
+      className={`group rounded-2xl overflow-hidden border ${colors.border} bg-gradient-to-br ${colors.bg} backdrop-blur-sm hover:border-opacity-60 transition-all duration-300`}
     >
       {/* Mockup section */}
-      <div className="aspect-video bg-gradient-to-br from-[#070B18] to-[#0D1526] overflow-hidden border-b border-[rgba(59,130,246,0.1)]">
+      <div className={`aspect-video overflow-hidden border-b ${colors.border}`}>
         {MockupComponent ? <MockupComponent /> : null}
       </div>
 
@@ -127,8 +139,7 @@ function ProjectCard({ project, mockupComponent: MockupComponent }) {
 
         <Link
           to={`/systems/${project.slug}`}
-          className="inline-flex items-center gap-2 text-sm text-white font-semibold 
-                     hover:text-cyan-400 transition-colors group-hover:translate-x-1 transition-transform"
+          className={`inline-flex items-center gap-2 text-sm font-semibold transition-colors ${colors.accent} hover:text-white group-hover:translate-x-1 transition-transform`}
         >
           Explore
           <ArrowUpRight className="w-4 h-4" />
