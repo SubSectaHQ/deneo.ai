@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
+import HeroCollage from '../showcase/HeroCollage';
 
 const container = {
   hidden: { opacity: 0 },
@@ -88,75 +89,14 @@ export default function HeroSection() {
           </motion.div>
         </div>
 
-        {/* Right: Visual composition */}
+        {/* Right: Product interface collage */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.8, delay: 0.3 }}
-          className="hidden md:block relative h-[600px]"
+          className="hidden md:block"
         >
-          {/* Floating panel 1: Dashboard preview */}
-          <motion.div
-            variants={floatingPanel}
-            transition={{ duration: 0.8, delay: 0.4 }}
-            className="absolute top-0 right-0 w-80 h-48 glass-elevated rounded-xl p-4 shadow-2xl"
-          >
-            <div className="text-[10px] text-[#334155] font-mono tracking-widest uppercase mb-3">
-              Event Dashboard
-            </div>
-            <div className="space-y-3">
-              <div className="h-6 bg-gradient-to-r from-[#3B82F6]/20 to-transparent rounded-md" />
-              <div className="grid grid-cols-2 gap-2">
-                <div className="h-10 bg-[rgba(59,130,246,0.1)] rounded-md" />
-                <div className="h-10 bg-[rgba(0,212,255,0.1)] rounded-md" />
-              </div>
-            </div>
-          </motion.div>
-
-          {/* Floating panel 2: Mobile interface */}
-          <motion.div
-            variants={floatingPanel}
-            transition={{ duration: 0.8, delay: 0.5 }}
-            className="absolute top-40 left-0 w-64 h-96 glass-elevated rounded-2xl p-5 shadow-2xl border border-[rgba(0,212,255,0.1)]"
-          >
-            <div className="text-[9px] text-[#475569] font-mono tracking-widest uppercase mb-4">
-              Scanner Interface
-            </div>
-            <div className="space-y-4">
-              <div className="aspect-video bg-gradient-to-b from-[rgba(59,130,246,0.15)] to-transparent rounded-lg flex items-center justify-center">
-                <div className="text-[#334155] text-xs">QR Preview</div>
-              </div>
-              <div className="space-y-2">
-                <div className="h-8 bg-[rgba(0,212,255,0.08)] rounded-md" />
-                <div className="h-8 bg-[rgba(59,130,246,0.08)] rounded-md" />
-              </div>
-            </div>
-          </motion.div>
-
-          {/* Floating panel 3: Metrics / Status */}
-          <motion.div
-            variants={floatingPanel}
-            transition={{ duration: 0.8, delay: 0.6 }}
-            className="absolute bottom-16 right-12 w-72 glass rounded-xl p-5 shadow-xl"
-          >
-            <div className="text-[9px] text-[#334155] font-mono tracking-widest uppercase mb-6">
-              System Status
-            </div>
-            <div className="space-y-4">
-              <div className="flex items-center justify-between">
-                <span className="text-xs text-[#94A3B8]">Operations</span>
-                <span className="text-sm font-semibold text-white">6 systems</span>
-              </div>
-              <div className="flex items-center justify-between">
-                <span className="text-xs text-[#94A3B8]">Live platforms</span>
-                <span className="text-sm font-semibold text-white">4 running</span>
-              </div>
-              <div className="flex items-center justify-between">
-                <span className="text-xs text-[#94A3B8]">Users monthly</span>
-                <span className="text-sm font-semibold text-white">10K+</span>
-              </div>
-            </div>
-          </motion.div>
+          <HeroCollage />
         </motion.div>
       </motion.div>
     </section>

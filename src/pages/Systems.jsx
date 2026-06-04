@@ -11,15 +11,21 @@ import ChookshedMockup from '@/components/showcase/ChookshedMockup';
 import SubsectaMockup from '@/components/showcase/SubsectaMockup';
 import MsgainsMockup from '@/components/showcase/MsgainsMockup';
 import RugbyMockup from '@/components/showcase/RugbyMockup';
+import RichCanitickPreview from '@/components/showcase/RichCanitickPreview';
+import RichCaniscanPreview from '@/components/showcase/RichCaniscanPreview';
+import RichMsgainsPreview from '@/components/showcase/RichMsgainsPreview';
+import RichSubsectaPreview from '@/components/showcase/RichSubsectaPreview';
+import RichChookshedPreview from '@/components/showcase/RichChookshedPreview';
+import RichRugbyPreview from '@/components/showcase/RichRugbyPreview';
 import { SEED_PROJECTS } from '@/lib/projectSeedData';
 
 const MOCKUPS = {
-  'ticketing-os': CanitickMockup,
-  'caniscan': CaniscanMockup,
-  'chookshed-studios': ChookshedMockup,
-  'subsecta-arts': SubsectaMockup,
-  'msgains': MsgainsMockup,
-  'rugby-league-takeover': RugbyMockup,
+  'ticketing-os': RichCanitickPreview,
+  'caniscan': RichCaniscanPreview,
+  'chookshed-studios': RichChookshedPreview,
+  'subsecta-arts': RichSubsectaPreview,
+  'msgains': RichMsgainsPreview,
+  'rugby-league-takeover': RichRugbyPreview,
 };
 
 function FeaturedProject({ project, mockupComponent: MockupComponent }) {
