@@ -40,12 +40,12 @@ export default function CanitickRichMockup() {
         <div className="flex-1 p-4 space-y-4 overflow-hidden">
           {/* Title and key areas row */}
           <div className="space-y-2">
-            <h3 className="text-sm font-black text-white">Event Operations</h3>
-            <div className="grid grid-cols-3 gap-2">
+            <h3 className="text-sm font-black text-white">Canitick.it</h3>
+            <div className="grid grid-cols-3 gap-1.5">
               {[
-                { label: 'Ticket Tiers', status: 'Active', color: 'emerald' },
-                { label: 'Check-in Tools', status: 'Ready', color: 'cyan' },
-                { label: 'Access Control', status: 'Live', color: 'blue' },
+                { label: 'Tickets', status: 'Active', color: 'emerald' },
+                { label: 'Check-in', status: 'Ready', color: 'cyan' },
+                { label: 'Access', status: 'Live', color: 'blue' },
               ].map((area, i) => (
                 <div
                   key={i}
@@ -57,7 +57,7 @@ export default function CanitickRichMockup() {
                       : 'border-blue-500/30 bg-blue-500'
                   }`}
                 >
-                  <p className={`font-mono tracking-wider ${
+                  <p className={`font-mono tracking-wider truncate ${
                     area.color === 'emerald'
                       ? 'text-emerald-300'
                       : area.color === 'cyan'
