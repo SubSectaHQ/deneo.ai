@@ -1,0 +1,42 @@
+{
+  "name": "Inquiry",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Contact name"
+    },
+    "organisation": {
+      "type": "string",
+      "description": "Company or context"
+    },
+    "projectType": {
+      "type": "string",
+      "enum": [
+        "ai_system",
+        "automation",
+        "event_tech",
+        "other"
+      ],
+      "description": "Type of project"
+    },
+    "brief": {
+      "type": "string",
+      "description": "Project challenge description"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "new",
+        "read",
+        "responded"
+      ],
+      "default": "new",
+      "description": "Inquiry read status"
+    }
+  },
+  "required": [
+    "name",
+    "brief"
+  ]
+}

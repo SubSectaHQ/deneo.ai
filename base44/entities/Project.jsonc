@@ -1,0 +1,121 @@
+{
+  "name": "Project",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "System name"
+    },
+    "slug": {
+      "type": "string",
+      "description": "URL slug for deep-dive page"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "live",
+        "concept"
+      ],
+      "description": "Live deployment or architectural concept"
+    },
+    "shortDesc": {
+      "type": "string",
+      "description": "One-line descriptor for system card"
+    },
+    "fullDesc": {
+      "type": "string",
+      "description": "Full architecture narrative"
+    },
+    "techStack": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Technology stack list"
+    },
+    "metrics": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          },
+          "trend": {
+            "type": "string",
+            "enum": [
+              "up",
+              "down",
+              "stable"
+            ]
+          }
+        }
+      },
+      "description": "Key performance metrics"
+    },
+    "flowNodes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          }
+        }
+      },
+      "description": "Architecture flow diagram nodes"
+    },
+    "flowEdges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "from": {
+            "type": "string"
+          },
+          "to": {
+            "type": "string"
+          }
+        }
+      },
+      "description": "Architecture flow diagram connections"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "System category tags"
+    },
+    "order": {
+      "type": "number",
+      "description": "Display sort order"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "ticketing",
+        "event",
+        "realtime",
+        "automation",
+        "ai_agent",
+        "portfolio"
+      ],
+      "description": "System category"
+    }
+  },
+  "required": [
+    "title",
+    "slug",
+    "status"
+  ]
+}
