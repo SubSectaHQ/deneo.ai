@@ -13,10 +13,10 @@ const PROJECT_TYPES = [
 ];
 
 const STEPS = [
-  { id: 'name', prompt: 'IDENTIFY: What is your name?', field: 'name', type: 'text', placeholder: 'Your name...' },
+  { id: 'name', prompt: 'NAME: What is your name?', field: 'name', type: 'text', placeholder: 'Your name...' },
   { id: 'org', prompt: 'ORGANISATION: Company or context?', field: 'organisation', type: 'text', placeholder: 'Company / context...' },
-  { id: 'type', prompt: 'PROJECT_TYPE: What are you building?', field: 'projectType', type: 'select' },
-  { id: 'brief', prompt: 'BRIEF: Describe the challenge.', field: 'brief', type: 'multiline', placeholder: 'Tell me about the system you need to build...' },
+  { id: 'type', prompt: 'PROJECT TYPE: What are you building?', field: 'projectType', type: 'select' },
+  { id: 'brief', prompt: 'BRIEF: Describe the project.', field: 'brief', type: 'multiline', placeholder: 'Tell me about what you need built...' },
 ];
 
 export default function Contact() {
@@ -203,7 +203,7 @@ export default function Contact() {
                         className="flex-1 flex items-center gap-3 font-mono text-xs text-[#94A3B8] tracking-widest"
                       >
                         <div className="w-3 h-3 rounded-full border-2 border-electric-blue border-t-transparent animate-spin" />
-                        TRANSMITTING TO DENEO.AI...
+                        SENDING...
                       </motion.div>
                     )}
                   </div>
@@ -220,7 +220,7 @@ export default function Contact() {
                       CONNECTION ESTABLISHED
                     </div>
                     <div className="font-mono text-[#475569] text-xs tracking-wider">
-                      Denis will respond within 24h
+                      Deneo will respond within 24h
                     </div>
                     <div className="mt-8 font-mono text-[11px] text-[#475569] tracking-widest">
                       INQUIRY ID: {Math.random().toString(36).substring(2, 10).toUpperCase()}
@@ -238,7 +238,7 @@ export default function Contact() {
             transition={{ delay: 0.5, duration: 0.5 }}
             className="mt-6 text-center text-[11px] text-[#475569] font-mono tracking-wider"
           >
-            Prefer email? → hello@deneo.ai
+            Prefer email? hello@deneo.ai
           </motion.p>
         </div>
       </div>

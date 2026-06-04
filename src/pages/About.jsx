@@ -15,8 +15,8 @@ const APPROACH = [
   },
   {
     number: '03',
-    title: 'AI needs guardrails, not just capability',
-    desc: "An AI workflow that can't be audited or overridden is a liability. I build AI-assisted tools with logging, error handling, and clear human control points.",
+    title: 'Automation needs guardrails, not just capability',
+    desc: "A workflow that can't be audited or overridden is a liability. I build automated tools with logging, error handling, and clear control points.",
   },
   {
     number: '04',
@@ -27,8 +27,7 @@ const APPROACH = [
 
 const STACK = [
   'React', 'TypeScript', 'JavaScript', 'CSS',
-  'C#', 'Node.js', 'PostgreSQL',
-  'AI-assisted development', 'Modern cloud infrastructure',
+  'C#', 'Node.js', 'PostgreSQL', 'Cloud infrastructure',
 ];
 
 export default function About() {
@@ -60,7 +59,7 @@ export default function About() {
                   </p>
                   <p>
                     My work sits at the intersection of automation, event technology,
-                    AI-assisted development, and product engineering.
+                    and product engineering.
                   </p>
                   <p>
                     Rather than building features, I focus on building systems that are reliable,
@@ -84,7 +83,7 @@ export default function About() {
                   {[
                     { label: 'Experience', value: '5+ Years' },
                     { label: 'Based In', value: 'Australia · Remote' },
-                    { label: 'Focus', value: 'Event Tech · Automation · AI' },
+                    { label: 'Focus', value: 'Event Tech · Automation · Digital Products' },
                     { label: 'Status', value: 'Available for Projects' },
                     { label: 'Response Time', value: 'Within 24 hours' },
                   ].map((item) => (

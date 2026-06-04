@@ -54,14 +54,14 @@ export default function HeroSection() {
               </motion.div>
 
               <motion.h1 variants={item} className="text-5xl md:text-7xl lg:text-[5.5rem] font-black leading-[1.02] tracking-[-0.04em] mb-7">
-                <span className="text-white block">Built for scale.</span>
-                <span className="text-gradient block">Designed for</span>
-                <span className="text-white block">intelligence.</span>
+                <span className="text-white block">Practical systems.</span>
+                <span className="text-gradient block">Built to</span>
+                <span className="text-white block">last.</span>
               </motion.h1>
 
               <motion.p variants={item} className="text-lg md:text-xl text-[#94A3B8] max-w-2xl leading-relaxed mb-3 font-light">
-                I design and build intelligent software systems — from event infrastructure and ticketing platforms
-                to automation workflows and AI-powered operational tools.
+                I design and build software systems for event infrastructure, ticketing platforms,
+                automation workflows, and operational tools.
               </motion.p>
 
               <motion.p variants={item} className="text-base text-[#64748B] max-w-xl leading-relaxed mb-10 font-light">

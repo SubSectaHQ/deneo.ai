@@ -2,10 +2,9 @@ import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const BOOT_STEPS = [
-  { text: 'INITIALISING DENEO.AI...', delay: 0 },
-  { text: 'LOADING SYSTEM MODULES...', delay: 600 },
-  { text: 'CONNECTING ARCHITECTURE LAYER...', delay: 1200 },
-  { text: 'DENEO.AI ONLINE', delay: 1900, final: true },
+  { text: 'DENEO.AI...', delay: 0 },
+  { text: 'LOADING...', delay: 600 },
+  { text: 'READY', delay: 1200, final: true },
 ];
 
 export default function BootSequence({ onComplete }) {

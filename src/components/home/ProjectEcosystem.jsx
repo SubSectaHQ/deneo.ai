@@ -6,7 +6,7 @@ const PROJECTS = [
   {
     id: 'canitick',
     name: 'CAN I TICKET',
-    desc: 'Modern event ticketing platform — real-time operations, integrated scanner infrastructure, and a seamless purchase experience.',
+    desc: 'Modern event ticketing platform with real-time operations, integrated scanner infrastructure, and a straightforward purchase experience.',
     status: 'active',
     slug: 'ticketing-os',
     url: 'https://canitick.it',
@@ -15,7 +15,7 @@ const PROJECTS = [
   {
     id: 'caniscan',
     name: 'CANISCAN',
-    desc: 'Companion check-in and scanner platform for live events — high-speed QR scanning, offline support, and real-time attendee sync.',
+    desc: 'Companion check-in and scanner platform for live events with high-speed QR scanning, offline support, and real-time attendee sync.',
     status: 'active',
     slug: 'caniscan',
     url: 'https://caniscan.it',
@@ -24,7 +24,7 @@ const PROJECTS = [
   {
     id: 'subsecta',
     name: 'SUBSECTA',
-    desc: 'Music and arts community platform — social profiles, venue and event management, Open Decks DJ system, and artist tools.',
+    desc: 'Music and arts community platform with social profiles, venue and event management, an Open Decks DJ system, and artist tools.',
     status: 'active',
     slug: 'subsecta-arts',
     url: 'https://subsecta.au',
@@ -33,7 +33,7 @@ const PROJECTS = [
   {
     id: 'chookshed',
     name: 'CHOOKSHED STUDIOS',
-    desc: 'Photography studio management platform — bookings, client portals, proof galleries, secure delivery, and a digital storefront.',
+    desc: 'Photography studio management platform covering bookings, client portals, proof galleries, secure delivery, and a digital storefront.',
     status: 'active',
     slug: 'chookshed-studios',
     url: 'https://chookshed.au',
@@ -42,7 +42,7 @@ const PROJECTS = [
   {
     id: 'msgains',
     name: 'MSGAINS FITNESS',
-    desc: 'Fitness coaching and client management platform — coaching workflows, digital products, progress tracking, and community features.',
+    desc: 'Fitness coaching and client management platform covering coaching workflows, digital products, progress tracking, and community features.',
     status: 'active',
     slug: 'msgains',
     url: 'https://msgains.com.au',
@@ -51,7 +51,7 @@ const PROJECTS = [
   {
     id: 'rugby',
     name: 'RUGBY LEAGUE TAKEOVER',
-    desc: 'Community and event platform for a live sports experience brand — events, engagement, Las Vegas takeover, and future ticketing.',
+    desc: 'Community and event platform for a live sports experience brand, covering events, engagement, Las Vegas takeover, and future ticketing.',
     status: 'active',
     slug: 'rugby-league-takeover',
     url: 'https://rugbyleaguetakeover.com',
