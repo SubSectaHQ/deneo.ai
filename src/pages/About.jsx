@@ -72,7 +72,7 @@ export default function About() {
             <div className="grid md:grid-cols-[1fr_1.3fr] gap-16 items-start">
               <div className="space-y-6 text-[#94A3B8] leading-relaxed text-lg font-light">
                 <p>
-                  I build software for people who actually need it to work. Not demos, not MVPs—real systems that teams depend on.
+                  I build software for people who actually need it to work. Not demos, not MVPs. Real systems that teams depend on.
                 </p>
                 <p>
                   Most of my projects start because existing tools don't quite fit the way real operators work. Rather than forcing teams to adapt to software, I prefer building systems around the workflow itself.

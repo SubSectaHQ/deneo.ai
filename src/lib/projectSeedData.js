@@ -19,7 +19,7 @@ export const SEED_PROJECTS = [
     techStack: ['React', 'Node.js', 'PostgreSQL', 'Stripe', 'TypeScript'],
 
     summary:
-      'CANITICK.IT is a ticketing platform built for live events. It handles the full purchase journey — seat selection, payment, and delivery — with an organiser backend for managing events, QR access, and door operations.',
+      'CANITICK.IT is a ticketing platform built for live events. It handles the full purchase journey: seat selection, payment, and delivery. Organiser backend for managing events, QR access, and door operations.',
 
     problem:
       'Existing ticketing platforms either charge high fees to organisers, lock them into rigid product structures, or provide poor experiences for buyers on mobile. Small to mid-size event organisers needed a system that was affordable, fast, and simple to operate without a support team.',
@@ -138,7 +138,7 @@ export const SEED_PROJECTS = [
       'A branded platform where clients log in, access their assigned coaching programs, submit weekly check-ins, and purchase digital products. The trainer has an admin view for managing client assignments, reviewing check-ins, and creating program content.',
 
     architecture:
-      'A React frontend with a role-based access model — clients see their own programs and history, the trainer sees everything. Programs are structured as nested content blocks. Check-ins are form submissions stored against the client record. Stripe handles digital product purchases.',
+      'A React frontend with a role-based access model. Clients see their own programs and history; the trainer sees everything. Programs are structured as nested content blocks. Check-ins are form submissions stored against the client record. Stripe handles digital product purchases.',
 
     features: [
       { title: 'Program delivery', desc: 'Structured coaching programs delivered week-by-week with exercise content and notes.' },
@@ -228,7 +228,7 @@ export const SEED_PROJECTS = [
     techStack: ['React', 'Node.js', 'PostgreSQL', 'WebSockets'],
 
     summary:
-      'SUBSECTA is a platform built for the underground music and arts community in Australia. It gives artists, DJs, promoters, and venues a dedicated space — separate from mainstream social networks — to connect, share work, and organise events.',
+      'SUBSECTA is a platform built for the underground music and arts community in Australia. It gives artists, DJs, promoters, and venues a dedicated space (separate from mainstream social networks) to connect, share work, and organise events.',
 
     problem:
       'The underground music scene relies heavily on Instagram and Facebook for discovery, promotion, and communication. These platforms are not built for the specific workflows of this community — no artist profiles with mix history, no venue-specific event pages, no way to run open decks submissions.',
@@ -254,7 +254,7 @@ export const SEED_PROJECTS = [
       },
       {
         title: 'Open Decks moderation flow',
-        desc: 'Promoters needed to review submissions, mark accepted/rejected, and notify submitters — all without email leaving the platform. Built a submission state machine with in-app notifications.',
+        desc: 'Promoters needed to review submissions, mark accepted/rejected, and notify submitters, all without email leaving the platform. Built a submission state machine with in-app notifications.',
       },
     ],
 
@@ -281,7 +281,7 @@ export const SEED_PROJECTS = [
     techStack: ['React', 'Node.js', 'PostgreSQL', 'Stripe'],
 
     summary:
-      'Aftermath Events is an operational platform built for a festival and event promotion brand. It handles the full event lifecycle — from promotion and ticket sales through to on-the-door operations — in a single system.',
+      'Aftermath Events is an operational platform built for a festival and event promotion brand. It handles the full event lifecycle from promotion and ticket sales through to on-the-door operations in a single system.',
 
     problem:
       'The organisation was running events across multiple disconnected tools: a generic ticketing platform, separate promotion channels, and manual coordination for door staff. Each event required rebuilding the same setup with no continuity between them.',

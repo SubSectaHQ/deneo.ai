@@ -229,7 +229,7 @@ export default function PremiumContactForm() {
                 className="flex-1 flex flex-col justify-center py-12"
               >
                 <div className="space-y-2">
-                  <p className="font-mono text-xs text-[#334155]">$ transmit_inquiry.sh</p>
+                  <p className="font-mono text-xs text-[#334155]">$ transmit_inquiry.sh --send</p>
                   <p className="font-mono text-xs text-[#28C840]">✓ connection established</p>
                   <p className="font-mono text-xs text-[#28C840]">✓ inquiry received</p>
                   <p className="font-mono text-xs text-[#28C840]">✓ confirmation queued</p>
