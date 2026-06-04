@@ -1,0 +1,41 @@
+{
+  "name": "SiteAnalytics",
+  "type": "object",
+  "properties": {
+    "eventType": {
+      "type": "string",
+      "enum": [
+        "page_view",
+        "cta_click",
+        "inquiry_submit",
+        "project_view"
+      ],
+      "description": "Type of event tracked"
+    },
+    "page": {
+      "type": "string",
+      "description": "Page URL or section (e.g., /systems, /contact)"
+    },
+    "referrer": {
+      "type": "string",
+      "description": "Referrer URL if available"
+    },
+    "projectSlug": {
+      "type": "string",
+      "description": "Project slug if applicable"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Event timestamp"
+    },
+    "metadata": {
+      "type": "object",
+      "description": "Additional event metadata"
+    }
+  },
+  "required": [
+    "eventType",
+    "page"
+  ]
+}

@@ -14,6 +14,11 @@ import Systems from './pages/Systems';
 import SystemDetail from './pages/SystemDetail';
 import About from './pages/About';
 import Contact from './pages/Contact';
+import AdminDashboard from './pages/admin/AdminDashboard';
+import AdminInquiries from './pages/admin/AdminInquiries';
+import AdminInvoices from './pages/admin/AdminInvoices';
+import AdminClients from './pages/admin/AdminClients';
+import AdminAnalytics from './pages/admin/AdminAnalytics';
 
 const AuthenticatedApp = () => {
   const { isLoadingAuth, isLoadingPublicSettings, authError, navigateToLogin } = useAuth();
@@ -49,6 +54,11 @@ const AuthenticatedApp = () => {
       <Route path="/systems/:slug" element={<SystemDetail />} />
       <Route path="/about" element={<About />} />
       <Route path="/contact" element={<Contact />} />
+      <Route path="/admin" element={<AdminDashboard />} />
+      <Route path="/admin/inquiries" element={<AdminInquiries />} />
+      <Route path="/admin/invoices" element={<AdminInvoices />} />
+      <Route path="/admin/clients" element={<AdminClients />} />
+      <Route path="/admin/analytics" element={<AdminAnalytics />} />
       <Route path="*" element={<PageNotFound />} />
     </Routes>
   );

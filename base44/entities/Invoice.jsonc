@@ -1,0 +1,64 @@
+{
+  "name": "Invoice",
+  "type": "object",
+  "properties": {
+    "invoiceNumber": {
+      "type": "string",
+      "description": "Unique invoice ID (e.g., INV-2026-001)"
+    },
+    "clientId": {
+      "type": "string",
+      "description": "Reference to Client entity"
+    },
+    "projectName": {
+      "type": "string",
+      "description": "Project or service name"
+    },
+    "description": {
+      "type": "string",
+      "description": "Invoice description/items"
+    },
+    "amount": {
+      "type": "number",
+      "description": "Invoice amount in USD"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "sent",
+        "paid",
+        "overdue",
+        "cancelled"
+      ],
+      "default": "draft",
+      "description": "Invoice status"
+    },
+    "issueDate": {
+      "type": "string",
+      "format": "date",
+      "description": "Date invoice was issued"
+    },
+    "dueDate": {
+      "type": "string",
+      "format": "date",
+      "description": "Payment due date"
+    },
+    "paidDate": {
+      "type": "string",
+      "format": "date",
+      "description": "Date payment was received"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Internal notes"
+    }
+  },
+  "required": [
+    "invoiceNumber",
+    "projectName",
+    "amount",
+    "issueDate",
+    "dueDate"
+  ]
+}

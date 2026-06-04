@@ -1,6 +1,7 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { base44 } from '@/api/base44Client';
+import { trackPageView } from '@/lib/analytics';
 import GlobalLayout from '../components/layout/GlobalLayout';
 import TerminalInput from '../components/contact/TerminalInput';
 
@@ -24,6 +25,10 @@ export default function Contact() {
   const [current, setCurrent] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [done, setDone] = useState(false);
+
+  useEffect(() => {
+    trackPageView('/contact');
+  }, []);
 
   const completedSteps = STEPS.slice(0, step);
   const currentStep = STEPS[step];

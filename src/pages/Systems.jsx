@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
+import { trackPageView, trackProjectView } from '@/lib/analytics';
 import GlobalLayout from '../components/layout/GlobalLayout';
 import CTASection from '@/components/ds/CTASection';
 import CanitickMockup from '@/components/showcase/CanitickMockup';
@@ -153,6 +154,7 @@ export default function Systems() {
   const [projects, setProjects] = useState(SEED_PROJECTS);
 
   useEffect(() => {
+    trackPageView('/systems');
     const load = async () => {
       try {
         const data = await base44.entities.Project.list('order', 20);

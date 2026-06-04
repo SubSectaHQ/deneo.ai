@@ -1,4 +1,6 @@
+import { useEffect } from 'react';
 import { motion } from 'framer-motion';
+import { trackPageView } from '@/lib/analytics';
 import GlobalLayout from '../components/layout/GlobalLayout';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
@@ -32,6 +34,10 @@ const STACK = [
 ];
 
 export default function About() {
+  useEffect(() => {
+    trackPageView('/about');
+  }, []);
+
   return (
     <GlobalLayout>
       <div className="min-h-screen pt-32 pb-32 relative">

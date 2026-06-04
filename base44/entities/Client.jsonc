@@ -3,28 +3,55 @@
   "type": "object",
   "properties": {
     "name": {
-      "type": "string"
-    },
-    "industry": {
-      "type": "string"
-    },
-    "logoUrl": {
       "type": "string",
-      "format": "uri"
+      "description": "Client name"
     },
-    "url": {
+    "email": {
       "type": "string",
-      "format": "uri"
+      "format": "email",
+      "description": "Primary contact email"
     },
-    "featured": {
-      "type": "boolean",
-      "default": false
+    "phone": {
+      "type": "string",
+      "description": "Contact phone number"
     },
-    "order": {
-      "type": "number"
+    "company": {
+      "type": "string",
+      "description": "Company name"
+    },
+    "projectType": {
+      "type": "string",
+      "enum": [
+        "ai_system",
+        "automation",
+        "event_tech",
+        "other"
+      ],
+      "description": "Type of project"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "lead",
+        "active",
+        "completed",
+        "inactive"
+      ],
+      "default": "lead",
+      "description": "Client relationship status"
+    },
+    "totalValue": {
+      "type": "number",
+      "default": 0,
+      "description": "Total project value in USD"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Client notes and history"
     }
   },
   "required": [
-    "name"
+    "name",
+    "email"
   ]
 }

@@ -1,3 +1,5 @@
+import { useEffect } from 'react';
+import { trackPageView } from '@/lib/analytics';
 import GlobalLayout from '../components/layout/GlobalLayout';
 import HeroSection from '../components/hero/HeroSection';
 import WhatIBuild from '../components/home/WhatIBuild';
@@ -5,6 +7,10 @@ import FeaturedSystems from '../components/home/FeaturedSystems';
 import CTASection from '@/components/ds/CTASection';
 
 export default function Home() {
+  useEffect(() => {
+    trackPageView('/');
+  }, []);
+
   return (
     <GlobalLayout>
       <HeroSection />
