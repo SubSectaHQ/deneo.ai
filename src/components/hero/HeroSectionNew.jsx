@@ -44,16 +44,14 @@ export default function HeroSectionNew() {
 
           {/* Headline with gradient accent */}
           <motion.div variants={item} className="mb-8">
-            <h1 className="text-5xl sm:text-6xl md:text-7xl font-black leading-[1.05] tracking-normal text-white">
+            <h1 className="font-heading text-5xl sm:text-6xl md:text-7xl font-normal leading-[1.05] tracking-tight text-white">
               I build{' '}
-              <span className="text-shimmer bg-gradient-to-r from-cyan-400 via-blue-400 to-indigo-400 bg-clip-text text-transparent">
-                software
-              </span>
+              <em className="italic not-italic" style={{ fontStyle: 'italic' }}>software</em>
+              {' '}that
               <br />
-              that runs{' '}
-              <span className="text-shimmer bg-gradient-to-r from-emerald-400 via-cyan-400 to-teal-400 bg-clip-text text-transparent">
-                real operations.
-              </span>
+              runs{' '}
+              <em style={{ fontStyle: 'italic' }}>real</em>
+              {' '}operations.
             </h1>
           </motion.div>
 
