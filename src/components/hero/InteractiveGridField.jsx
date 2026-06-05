@@ -2,24 +2,25 @@
  * InteractiveGridField — an animated canvas "constellation" background.
  *
  * Nodes drift continuously, link to nearby neighbours, and react to the cursor:
- * nearby nodes are pushed away, bright links are drawn to the pointer, and the
- * whole field parallaxes slightly with cursor position for depth. Two depth
- * layers (near = larger/brighter/more parallax, far = smaller/dimmer) give it a
- * 3D feel. Pure decoration, truth-safe.
+ * nearby nodes are pushed away, bright links are drawn to the pointer, the whole
+ * field parallaxes with cursor position for depth, and clicking sends out a
+ * ripple. Two depth layers (near = larger/brighter/more parallax, far = dimmer)
+ * give a 3D feel. Pure decoration, truth-safe.
  *
  * Mounted once site-wide as a fixed full-viewport background (`fixed` prop).
- * Production-careful: DPR-aware, particle count scaled to the viewport, paused
- * only when the tab is hidden, fully cleaned up on unmount.
+ * DPR-aware, particle count scaled to the viewport, paused only when the tab is
+ * hidden, fully cleaned up on unmount.
  */
 
 import { useEffect, useRef } from 'react';
 
-const LINK_DIST = 138;       // px: connect particles closer than this
-const MOUSE_DIST = 200;      // px: cursor interaction radius
-const SPEED = 0.42;          // initial drift speed
-const MIN_SPEED = 0.16;      // floor so the field never coasts to a stop
-const MAX_SPEED = 1.0;       // ceiling so cursor pushes never run away
-const MAX_PARALLAX = 16;     // px: max whole-field shift from cursor
+const LINK_DIST = 140;       // px: connect particles closer than this
+const MOUSE_DIST = 210;      // px: cursor interaction radius
+const SPEED = 0.6;           // initial drift speed
+const MIN_SPEED = 0.34;      // floor so the field is always visibly drifting
+const MAX_SPEED = 1.6;       // ceiling so cursor pushes never run away
+const MAX_PARALLAX = 18;     // px: max whole-field shift from cursor
+const RIPPLE_RADIUS = 240;   // px: click impulse radius
 
 export default function InteractiveGridField({ className = '', fixed = false }) {
   const canvasRef = useRef(null);
@@ -39,13 +40,12 @@ export default function InteractiveGridField({ className = '', fixed = false }) 
     let raf = null;
     let running = false;
     const mouse = { x: -9999, y: -9999, active: false };
-    const par = { x: 0, y: 0 };       // current eased parallax offset
+    const par = { x: 0, y: 0 };
     const parTarget = { x: 0, y: 0 };
 
     const rand = (min, max) => Math.random() * (max - min) + min;
 
     const buildParticles = () => {
-      // ~1 particle per 12k px², clamped — keeps big screens from over-drawing.
       const target = Math.round((width * height) / 12000);
       const count = Math.max(30, Math.min(target, 120));
       particles = Array.from({ length: count }, () => {
@@ -53,11 +53,10 @@ export default function InteractiveGridField({ className = '', fixed = false }) 
         return {
           x: rand(0, width),
           y: rand(0, height),
-          vx: rand(-SPEED, SPEED) * depth,
-          vy: rand(-SPEED, SPEED) * depth,
-          r: depth * 1.6 + 0.5,
+          vx: rand(-SPEED, SPEED) * depth || MIN_SPEED,
+          vy: rand(-SPEED, SPEED) * depth || MIN_SPEED,
+          r: depth * 1.7 + 0.5,
           depth,
-          // draw coords (with parallax), filled each frame
           dx: 0,
           dy: 0,
         };
@@ -67,22 +66,19 @@ export default function InteractiveGridField({ className = '', fixed = false }) 
     const draw = () => {
       ctx.clearRect(0, 0, width, height);
 
-      // Resolve parallax-applied draw coordinates once per frame.
       for (const p of particles) {
         p.dx = p.x + par.x * p.depth;
         p.dy = p.y + par.y * p.depth;
       }
 
-      // Soft cursor glow
       if (mouse.active) {
         const g = ctx.createRadialGradient(mouse.x, mouse.y, 0, mouse.x, mouse.y, MOUSE_DIST);
-        g.addColorStop(0, 'rgba(0,212,255,0.12)');
+        g.addColorStop(0, 'rgba(0,212,255,0.13)');
         g.addColorStop(1, 'rgba(0,212,255,0)');
         ctx.fillStyle = g;
         ctx.fillRect(0, 0, width, height);
       }
 
-      // Particle-to-particle links
       for (let i = 0; i < particles.length; i++) {
         const a = particles[i];
         for (let j = i + 1; j < particles.length; j++) {
@@ -91,7 +87,7 @@ export default function InteractiveGridField({ className = '', fixed = false }) 
           const dy = a.dy - b.dy;
           const dist = Math.hypot(dx, dy);
           if (dist < LINK_DIST) {
-            const alpha = (1 - dist / LINK_DIST) * 0.2;
+            const alpha = (1 - dist / LINK_DIST) * 0.22;
             ctx.strokeStyle = `rgba(59,130,246,${alpha})`;
             ctx.lineWidth = 1;
             ctx.beginPath();
@@ -101,13 +97,12 @@ export default function InteractiveGridField({ className = '', fixed = false }) 
           }
         }
 
-        // Particle-to-cursor links (brighter)
         if (mouse.active) {
           const dx = a.dx - mouse.x;
           const dy = a.dy - mouse.y;
           const dist = Math.hypot(dx, dy);
           if (dist < MOUSE_DIST) {
-            const alpha = (1 - dist / MOUSE_DIST) * 0.55;
+            const alpha = (1 - dist / MOUSE_DIST) * 0.6;
             ctx.strokeStyle = `rgba(0,212,255,${alpha})`;
             ctx.lineWidth = 1;
             ctx.beginPath();
@@ -118,11 +113,10 @@ export default function InteractiveGridField({ className = '', fixed = false }) 
         }
       }
 
-      // Particles
       for (const p of particles) {
         const near = mouse.active && Math.hypot(p.dx - mouse.x, p.dy - mouse.y) < MOUSE_DIST;
-        const baseAlpha = 0.28 + p.depth * 0.5;
-        ctx.fillStyle = near ? 'rgba(0,212,255,0.95)' : `rgba(120,180,255,${baseAlpha})`;
+        const baseAlpha = 0.3 + p.depth * 0.5;
+        ctx.fillStyle = near ? 'rgba(0,212,255,0.95)' : `rgba(125,185,255,${baseAlpha})`;
         ctx.beginPath();
         ctx.arc(p.dx, p.dy, p.r, 0, Math.PI * 2);
         ctx.fill();
@@ -143,7 +137,6 @@ export default function InteractiveGridField({ className = '', fixed = false }) 
     };
 
     const step = () => {
-      // Ease the whole-field parallax toward the cursor-derived target.
       if (mouse.active && width > 0 && height > 0) {
         parTarget.x = ((mouse.x - width / 2) / (width / 2)) * MAX_PARALLAX;
         parTarget.y = ((mouse.y - height / 2) / (height / 2)) * MAX_PARALLAX;
@@ -155,21 +148,18 @@ export default function InteractiveGridField({ className = '', fixed = false }) 
       par.y += (parTarget.y - par.y) * 0.05;
 
       for (const p of particles) {
-        // Cursor pushes nearby particles away — the field "parts" around the pointer.
         if (mouse.active) {
           const dx = p.x - mouse.x;
           const dy = p.y - mouse.y;
           const dist = Math.hypot(dx, dy);
           if (dist < MOUSE_DIST && dist > 0.001) {
-            const force = (1 - dist / MOUSE_DIST) * 0.6;
+            const force = (1 - dist / MOUSE_DIST) * 0.7;
             p.vx += (dx / dist) * force;
             p.vy += (dy / dist) * force;
           }
         }
 
-        // Keep a lively, bounded speed: never fully stops, never runs away.
-        const lo = MIN_SPEED * p.depth;
-        const hi = MAX_SPEED;
+        const lo = MIN_SPEED * (0.6 + p.depth * 0.4);
         const sp = Math.hypot(p.vx, p.vy);
         if (sp < lo) {
           if (sp < 1e-4) {
@@ -180,16 +170,15 @@ export default function InteractiveGridField({ className = '', fixed = false }) 
             const s = lo / sp;
             p.vx *= s; p.vy *= s;
           }
-        } else if (sp > hi) {
-          const s = hi / sp;
+        } else if (sp > MAX_SPEED) {
+          const s = MAX_SPEED / sp;
           p.vx *= s; p.vy *= s;
         }
 
         p.x += p.vx;
         p.y += p.vy;
 
-        // Wrap around edges (with margin for parallax).
-        const m = 24;
+        const m = 28;
         if (p.x < -m) p.x = width + m;
         if (p.x > width + m) p.x = -m;
         if (p.y < -m) p.y = height + m;
@@ -211,15 +200,31 @@ export default function InteractiveGridField({ className = '', fixed = false }) 
     };
 
     // ---- Input + lifecycle ------------------------------------------------
-    const onMove = (e) => {
+    const setMouseFromEvent = (e) => {
       const rect = canvas.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
-      mouse.active = x >= 0 && y >= 0 && x <= width && y <= height;
-      mouse.x = x;
-      mouse.y = y;
+      mouse.x = e.clientX - rect.left;
+      mouse.y = e.clientY - rect.top;
+      mouse.active = true;
     };
-    const onLeave = () => { mouse.active = false; mouse.x = -9999; mouse.y = -9999; };
+    const onMove = (e) => setMouseFromEvent(e);
+    const deactivate = () => { mouse.active = false; mouse.x = -9999; mouse.y = -9999; };
+
+    // Click sends a ripple: nearby nodes get an outward impulse.
+    const onDown = (e) => {
+      const rect = canvas.getBoundingClientRect();
+      const cx = e.clientX - rect.left;
+      const cy = e.clientY - rect.top;
+      for (const p of particles) {
+        const dx = p.x - cx;
+        const dy = p.y - cy;
+        const dist = Math.hypot(dx, dy);
+        if (dist < RIPPLE_RADIUS && dist > 0.001) {
+          const impulse = (1 - dist / RIPPLE_RADIUS) * 6;
+          p.vx += (dx / dist) * impulse;
+          p.vy += (dy / dist) * impulse;
+        }
+      }
+    };
 
     const onVisibility = () => {
       if (document.hidden) stop();
@@ -236,7 +241,9 @@ export default function InteractiveGridField({ className = '', fixed = false }) 
 
     resize();
     window.addEventListener('mousemove', onMove, { passive: true });
-    window.addEventListener('mouseout', onLeave);
+    window.addEventListener('pointerdown', onDown, { passive: true });
+    window.addEventListener('blur', deactivate);
+    document.addEventListener('mouseleave', deactivate);
     document.addEventListener('visibilitychange', onVisibility);
     start();
 
@@ -245,7 +252,9 @@ export default function InteractiveGridField({ className = '', fixed = false }) 
       if (ro) ro.disconnect();
       else window.removeEventListener('resize', resize);
       window.removeEventListener('mousemove', onMove);
-      window.removeEventListener('mouseout', onLeave);
+      window.removeEventListener('pointerdown', onDown);
+      window.removeEventListener('blur', deactivate);
+      document.removeEventListener('mouseleave', deactivate);
       document.removeEventListener('visibilitychange', onVisibility);
     };
   }, []);
