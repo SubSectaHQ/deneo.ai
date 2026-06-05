@@ -7,6 +7,7 @@ import { AuthProvider, useAuth } from '@/lib/AuthContext';
 import UserNotRegisteredError from '@/components/UserNotRegisteredError';
 import PWAUpdatePrompt from '@/components/ui/PWAUpdatePrompt';
 import CustomCursor from '@/components/ui/CustomCursor';
+import SiteLoader from '@/components/ui/SiteLoader';
 
 // Page imports
 import Home from './pages/Home';
@@ -25,18 +26,7 @@ const AuthenticatedApp = () => {
   const { isLoadingAuth, isLoadingPublicSettings, authError, navigateToLogin } = useAuth();
 
   if (isLoadingPublicSettings || isLoadingAuth) {
-    return (
-      <div className="fixed inset-0 flex items-center justify-center bg-[#050A14]">
-        <div className="flex flex-col items-center gap-4">
-          <div className="w-6 h-6 rounded-sm bg-gradient-to-br from-[#3B82F6] to-[#00D4FF] flex items-center justify-center">
-            <span className="text-[10px] font-black text-white font-mono">D</span>
-          </div>
-          <div className="font-mono text-[10px] text-[#475569] tracking-widest animate-pulse">
-            INITIALISING...
-          </div>
-        </div>
-      </div>
-    );
+    return <SiteLoader visible={true} />;
   }
 
   if (authError) {
