@@ -45,12 +45,12 @@ export default function HeroSectionNew() {
           <motion.div variants={item} className="mb-8">
             <h1 className="text-6xl md:text-7xl font-black leading-[1.05] tracking-normal text-white">
               I build{' '}
-              <span className="bg-gradient-to-r from-cyan-400 via-blue-400 to-indigo-400 bg-clip-text text-transparent">
+              <span className="text-shimmer bg-gradient-to-r from-cyan-400 via-blue-400 to-indigo-400 bg-clip-text text-transparent">
                 software
               </span>
               <br />
               that runs{' '}
-              <span className="bg-gradient-to-r from-emerald-400 to-teal-400 bg-clip-text text-transparent">
+              <span className="text-shimmer bg-gradient-to-r from-emerald-400 via-cyan-400 to-teal-400 bg-clip-text text-transparent">
                 real operations.
               </span>
             </h1>

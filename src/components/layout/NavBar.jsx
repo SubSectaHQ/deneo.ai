@@ -52,13 +52,21 @@ export default function NavBar({ onOpenCommand }) {
                 <Link
                   key={link.href}
                   to={link.href}
-                  className={`text-xs font-medium tracking-widest uppercase transition-colors duration-200 ${
+                  aria-current={isActive ? 'page' : undefined}
+                  className={`relative py-1 text-xs font-medium tracking-widest uppercase transition-colors duration-200 ${
                     isActive
                       ? 'text-cyan-accent'
                       : 'text-[#94A3B8] hover:text-white'
                   }`}
                 >
                   {link.label}
+                  {isActive && (
+                    <motion.span
+                      layoutId="nav-underline"
+                      className="absolute -bottom-0.5 left-0 right-0 h-px bg-cyan-accent shadow-[0_0_8px_rgba(0,212,255,0.6)]"
+                      transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                    />
+                  )}
                 </Link>
               );
             })}
