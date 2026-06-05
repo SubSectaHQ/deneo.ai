@@ -25,9 +25,7 @@ import AdminProtectedRoute from './components/AdminProtectedRoute';
 const AuthenticatedApp = () => {
   const { isLoadingAuth, isLoadingPublicSettings, authError, navigateToLogin } = useAuth();
 
-  if (isLoadingPublicSettings || isLoadingAuth) {
-    return <SiteLoader visible={true} />;
-  }
+  const loading = isLoadingPublicSettings || isLoadingAuth;
 
   if (authError) {
     if (authError.type === 'user_not_registered') {
@@ -39,21 +37,26 @@ const AuthenticatedApp = () => {
   }
 
   return (
-    <Routes>
-      <Route path="/" element={<Home />} />
-      <Route path="/systems" element={<Systems />} />
-      <Route path="/systems/:slug" element={<SystemDetail />} />
-      <Route path="/about" element={<About />} />
-      <Route path="/contact" element={<Contact />} />
-      <Route element={<AdminProtectedRoute />}>
-        <Route path="/admin" element={<AdminDashboard />} />
-        <Route path="/admin/inquiries" element={<AdminInquiries />} />
-        <Route path="/admin/invoices" element={<AdminInvoices />} />
-        <Route path="/admin/clients" element={<AdminClients />} />
-        <Route path="/admin/analytics" element={<AdminAnalytics />} />
-      </Route>
-      <Route path="*" element={<PageNotFound />} />
-    </Routes>
+    <>
+      <SiteLoader visible={loading} />
+      {!loading && (
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/systems" element={<Systems />} />
+          <Route path="/systems/:slug" element={<SystemDetail />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route element={<AdminProtectedRoute />}>
+            <Route path="/admin" element={<AdminDashboard />} />
+            <Route path="/admin/inquiries" element={<AdminInquiries />} />
+            <Route path="/admin/invoices" element={<AdminInvoices />} />
+            <Route path="/admin/clients" element={<AdminClients />} />
+            <Route path="/admin/analytics" element={<AdminAnalytics />} />
+          </Route>
+          <Route path="*" element={<PageNotFound />} />
+        </Routes>
+      )}
+    </>
   );
 };
 
