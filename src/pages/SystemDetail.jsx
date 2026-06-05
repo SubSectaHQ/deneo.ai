@@ -3,6 +3,23 @@ import { useParams, Link } from 'react-router-dom';
 import { base44 } from '@/api/base44Client';
 import GlobalLayout from '@/components/layout/GlobalLayout';
 import { SEED_PROJECTS } from '@/lib/projectSeedData';
+import CanitickRichMockup from '@/components/showcase/CanitickRichMockup';
+import CaniscanRichMockup from '@/components/showcase/CaniscanRichMockup';
+import MsgainsRichMockup from '@/components/showcase/MsgainsRichMockup';
+import SubsectaRichMockup from '@/components/showcase/SubsectaRichMockup';
+import ChookshedRichMockup from '@/components/showcase/ChookshedRichMockup';
+import RugbyRichMockup from '@/components/showcase/RugbyRichMockup';
+import AftermathRichMockup from '@/components/showcase/AftermathRichMockup';
+
+const MOCKUPS = {
+  'ticketing-os': CanitickRichMockup,
+  'caniscan': CaniscanRichMockup,
+  'msgains': MsgainsRichMockup,
+  'subsecta-arts': SubsectaRichMockup,
+  'chookshed-studios': ChookshedRichMockup,
+  'rugby-league-takeover': RugbyRichMockup,
+  'aftermath-events': AftermathRichMockup,
+};
 
 import CaseStudyHero from '@/components/case-study/CaseStudyHero';
 import CaseStudySection from '@/components/case-study/CaseStudySection';
@@ -66,6 +83,18 @@ export default function SystemDetail() {
 
         {/* 1. Hero */}
         <CaseStudyHero project={project} />
+
+        {/* 1b. Mockup */}
+        {MOCKUPS[project.slug] && (() => {
+          const MockupComponent = MOCKUPS[project.slug];
+          return (
+            <div className="max-w-5xl mx-auto px-6 md:px-12 py-16">
+              <div className="rounded-2xl overflow-hidden border border-[rgba(59,130,246,0.15)] aspect-video">
+                <MockupComponent />
+              </div>
+            </div>
+          );
+        })()}
 
         {/* 2. Problem */}
         {project.problem && (
