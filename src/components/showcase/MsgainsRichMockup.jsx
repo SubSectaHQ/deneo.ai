@@ -59,7 +59,6 @@ export default function MsgainsRichMockup() {
 
         {/* Main content — coaching view */}
         <div className="flex-1 overflow-hidden p-3 flex flex-col gap-2">
-          {/* Header */}
           <div className="flex items-start justify-between">
             <div>
               <p className="text-[11px] font-black text-white">Coaching</p>
