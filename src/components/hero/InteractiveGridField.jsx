@@ -14,7 +14,9 @@ import { useEffect, useRef } from 'react';
 
 const LINK_DIST = 132;       // px: connect particles closer than this
 const MOUSE_DIST = 190;      // px: connect particles to the cursor within this
-const SPEED = 0.18;          // base drift speed
+const SPEED = 0.5;           // initial drift speed
+const MIN_SPEED = 0.22;      // floor so the field never coasts to a stop
+const MAX_SPEED = 1.15;      // ceiling so cursor pushes never run away
 
 export default function InteractiveGridField({ className = '' }) {
   const canvasRef = useRef(null);
@@ -129,24 +131,36 @@ export default function InteractiveGridField({ className = '' }) {
 
     const step = () => {
       for (const p of particles) {
-        p.x += p.vx;
-        p.y += p.vy;
-
-        // Gentle cursor parallax — drift slightly toward the pointer.
+        // Cursor pushes nearby particles away — the field "parts" around the pointer.
         if (mouse.active) {
-          const dx = mouse.x - p.x;
-          const dy = mouse.y - p.y;
+          const dx = p.x - mouse.x;
+          const dy = p.y - mouse.y;
           const dist = Math.hypot(dx, dy);
           if (dist < MOUSE_DIST && dist > 0.001) {
-            const pull = (1 - dist / MOUSE_DIST) * 0.015;
-            p.vx += (dx / dist) * pull;
-            p.vy += (dy / dist) * pull;
+            const force = (1 - dist / MOUSE_DIST) * 0.6;
+            p.vx += (dx / dist) * force;
+            p.vy += (dy / dist) * force;
           }
         }
 
-        // Damp + clamp velocity so it never runs away.
-        p.vx = Math.max(-0.6, Math.min(0.6, p.vx * 0.992));
-        p.vy = Math.max(-0.6, Math.min(0.6, p.vy * 0.992));
+        // Keep a lively, bounded speed: never fully stops, never runs away.
+        let sp = Math.hypot(p.vx, p.vy);
+        if (sp < MIN_SPEED) {
+          if (sp < 1e-4) {
+            const a = Math.random() * Math.PI * 2;
+            p.vx = Math.cos(a) * MIN_SPEED;
+            p.vy = Math.sin(a) * MIN_SPEED;
+          } else {
+            const s = MIN_SPEED / sp;
+            p.vx *= s; p.vy *= s;
+          }
+        } else if (sp > MAX_SPEED) {
+          const s = MAX_SPEED / sp;
+          p.vx *= s; p.vy *= s;
+        }
+
+        p.x += p.vx;
+        p.y += p.vy;
 
         // Wrap around edges.
         if (p.x < -10) p.x = width + 10;

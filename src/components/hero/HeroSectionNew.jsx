@@ -115,7 +115,7 @@ export default function HeroSectionNew() {
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.9, delay: 0.2, ease: [0.25, 0.46, 0.45, 0.94] }}
-          className="hidden md:block h-[500px] relative"
+          className="hidden md:block relative"
         >
           <EnhancedProductCollage />
         </motion.div>
