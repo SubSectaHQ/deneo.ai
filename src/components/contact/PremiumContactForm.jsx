@@ -24,13 +24,23 @@ export default function PremiumContactForm() {
   const [current, setCurrent] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [done, setDone] = useState(false);
+  const [error, setError] = useState(false);
+  const [fieldError, setFieldError] = useState('');
 
   const completedSteps = STEPS.slice(0, step);
   const currentStep = STEPS[step];
 
+  const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
   const advance = () => {
-    if (!current.trim() && step < STEPS.length) return;
-    const updated = { ...values, [currentStep.field]: current };
+    if (!current.trim()) return;
+    // Inline validation for the email step.
+    if (currentStep.field === 'email' && !EMAIL_RE.test(current.trim())) {
+      setFieldError('Please enter a valid email address.');
+      return;
+    }
+    setFieldError('');
+    const updated = { ...values, [currentStep.field]: current.trim() };
     setValues(updated);
     setCurrent('');
     if (step < STEPS.length - 1) {
@@ -41,37 +51,30 @@ export default function PremiumContactForm() {
   };
 
   const submit = async (data) => {
-    // Validate required fields
-    if (!data.name?.trim() || !data.email?.trim() || !data.brief?.trim()) {
-      return;
-    }
-    
-    // Validate email format
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(data.email)) {
+    if (!data.name?.trim() || !data.email?.trim() || !data.brief?.trim() || !EMAIL_RE.test(data.email)) {
+      setError(true);
       return;
     }
 
     setSubmitting(true);
+    setError(false);
     try {
-      // Only create inquiry with safe fields - never send status/notes
-      const inquiry = await base44.entities.Inquiry.create({
+      // Only safe fields are sent; status/notes are admin-only (server-side ACL).
+      await base44.entities.Inquiry.create({
         name: data.name.trim(),
         email: data.email.trim(),
-        organisation: data.organisation.trim() || undefined,
+        organisation: data.organisation?.trim() || undefined,
         projectType: data.projectType,
         brief: data.brief.trim(),
-        // status and notes MUST be set by admin only (server-side ACL enforces this)
       });
-      // Note: Server-side ACL ensures status = 'new' and notes remain undefined
-    } catch (e) {
-      console.log('Inquiry submission error', e);
-      // Don't block UX on error - show success anyway
-    }
-    setTimeout(() => {
       setSubmitting(false);
       setDone(true);
-    }, 1200);
+    } catch (e) {
+      // Surface a real failure instead of a false success.
+      console.log('Inquiry submission error', e);
+      setSubmitting(false);
+      setError(true);
+    }
   };
 
   return (
@@ -98,7 +101,7 @@ export default function PremiumContactForm() {
 
         <div className="relative z-10 p-6 md:p-8 min-h-[480px] flex flex-col font-mono">
           <AnimatePresence mode="wait">
-            {!done ? (
+            {!done && !error ? (
               <div key="form" className="flex-1 flex flex-col">
                 {/* Completed steps as terminal output */}
                 <div className="space-y-3 mb-6">
@@ -168,12 +171,12 @@ export default function PremiumContactForm() {
                     ) : (
                       <div className="flex-1 flex flex-col">
                         {/* Terminal input line */}
-                        <div className="flex items-start gap-2 border border-[rgba(0,212,255,0.2)] rounded bg-[#030C18] px-4 py-3 focus-within:border-cyan-400/50 transition-colors">
+                        <div className={`flex items-start gap-2 border rounded bg-[#030C18] px-4 py-3 focus-within:border-cyan-400/50 transition-colors ${fieldError ? 'border-[#FF5F57]/60' : 'border-[rgba(0,212,255,0.2)]'}`}>
                           <span className="text-cyan-400 text-sm mt-0.5 select-none">›</span>
                           {currentStep.type === 'multiline' ? (
                             <textarea
                               value={current}
-                              onChange={(e) => setCurrent(e.target.value)}
+                              onChange={(e) => { setCurrent(e.target.value); if (fieldError) setFieldError(''); }}
                               placeholder={currentStep.placeholder}
                               autoFocus
                               rows={4}
@@ -183,7 +186,7 @@ export default function PremiumContactForm() {
                             <input
                               type="text"
                               value={current}
-                              onChange={(e) => setCurrent(e.target.value)}
+                              onChange={(e) => { setCurrent(e.target.value); if (fieldError) setFieldError(''); }}
                               placeholder={currentStep.placeholder}
                               autoFocus
                               onKeyDown={(e) => e.key === 'Enter' && advance()}
@@ -191,6 +194,10 @@ export default function PremiumContactForm() {
                             />
                           )}
                         </div>
+
+                        {fieldError && (
+                          <p className="mt-2 font-mono text-[11px] text-[#FF5F57]">{fieldError}</p>
+                        )}
 
                         <motion.button
                           whileTap={{ scale: current.trim() ? 0.97 : 1 }}
@@ -221,6 +228,30 @@ export default function PremiumContactForm() {
                   </motion.div>
                 )}
               </div>
+            ) : error ? (
+              <motion.div
+                key="error"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                className="flex-1 flex flex-col justify-center py-12"
+              >
+                <div className="space-y-2">
+                  <p className="font-mono text-xs text-[#334155]">$ transmit_inquiry.sh --send</p>
+                  <p className="font-mono text-xs text-[#FF5F57]">✗ transmission failed</p>
+                  <p className="font-mono text-xs text-[#94A3B8]">I couldn't save your inquiry just now.</p>
+                  <div className="pt-5 flex flex-col gap-4">
+                    <button
+                      onClick={() => submit(values)}
+                      className="self-start px-5 py-2.5 rounded border border-[rgba(0,212,255,0.25)] bg-[#030C18] text-cyan-400 text-sm font-mono font-semibold hover:border-cyan-400/60 hover:bg-cyan-500/8 hover:text-cyan-300 transition-all duration-150"
+                    >
+                      ↻ Try again
+                    </button>
+                    <p className="font-mono text-xs text-[#475569]">
+                      Or email <span className="text-cyan-400">hello@deneo.ai</span> directly.
+                    </p>
+                  </div>
+                </div>
+              </motion.div>
             ) : (
               <motion.div
                 key="done"

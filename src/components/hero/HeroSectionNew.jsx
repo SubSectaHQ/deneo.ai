@@ -2,6 +2,7 @@ import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 import EnhancedProductCollage from './EnhancedProductCollage';
+import MagneticButton from '@/components/ui/MagneticButton';
 
 const container = {
   hidden: { opacity: 0 },
@@ -15,7 +16,7 @@ const item = {
 
 export default function HeroSectionNew() {
   return (
-    <section className="relative min-h-[110vh] flex flex-col justify-center overflow-hidden pt-12">
+    <section className="relative min-h-[100vh] md:min-h-[110vh] flex flex-col justify-center overflow-hidden pt-20 md:pt-12">
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute inset-0 grid-bg opacity-25" />
         <div className="absolute inset-0 bg-[linear-gradient(115deg,rgba(0,212,255,0.12)_0%,transparent_28%,rgba(99,102,241,0.10)_58%,transparent_78%)]" />
@@ -43,7 +44,7 @@ export default function HeroSectionNew() {
 
           {/* Headline with gradient accent */}
           <motion.div variants={item} className="mb-8">
-            <h1 className="text-6xl md:text-7xl font-black leading-[1.05] tracking-normal text-white">
+            <h1 className="text-5xl sm:text-6xl md:text-7xl font-black leading-[1.05] tracking-normal text-white">
               I build{' '}
               <span className="text-shimmer bg-gradient-to-r from-cyan-400 via-blue-400 to-indigo-400 bg-clip-text text-transparent">
                 software
@@ -79,15 +80,17 @@ export default function HeroSectionNew() {
 
           {/* CTAs */}
           <motion.div variants={item} className="flex flex-col sm:flex-row gap-4 mb-12">
-            <Link
-              to="/contact"
-              className="group inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg
-                         bg-gradient-to-br from-white to-[#F0F4FF] text-[#050A14] text-sm font-semibold
-                         hover:shadow-lg hover:shadow-white/20 hover:scale-105 transition-all duration-200"
-            >
-              Start a conversation
-              <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200" />
-            </Link>
+            <MagneticButton className="w-full sm:w-auto">
+              <Link
+                to="/contact"
+                className="group inline-flex w-full items-center justify-center gap-2 px-6 py-3.5 rounded-lg
+                           bg-gradient-to-br from-white to-[#F0F4FF] text-[#050A14] text-sm font-semibold
+                           hover:shadow-lg hover:shadow-white/20 transition-all duration-200"
+              >
+                Start a conversation
+                <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200" />
+              </Link>
+            </MagneticButton>
             <Link
               to="/systems"
               className="group inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg

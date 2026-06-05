@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
+import MagneticButton from '@/components/ui/MagneticButton';
 
 export default function PremiumCTASection({ heading, subtext }) {
   return (
@@ -37,15 +38,17 @@ export default function PremiumCTASection({ heading, subtext }) {
           transition={{ delay: 0.2, duration: 0.6 }}
           className="flex flex-col sm:flex-row gap-4 justify-center"
         >
-          <Link
-            to="/contact"
-            className="group inline-flex items-center justify-center gap-2 px-8 py-4 rounded-lg
-                       bg-gradient-to-br from-white to-[#F0F4FF] text-[#050A14] text-sm font-black
-                       hover:shadow-xl hover:shadow-white/30 hover:scale-105 transition-all duration-200"
-          >
-            Start a conversation
-            <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-          </Link>
+          <MagneticButton className="w-full sm:w-auto">
+            <Link
+              to="/contact"
+              className="group inline-flex w-full items-center justify-center gap-2 px-8 py-4 rounded-lg
+                         bg-gradient-to-br from-white to-[#F0F4FF] text-[#050A14] text-sm font-black
+                         hover:shadow-xl hover:shadow-white/30 transition-all duration-200"
+            >
+              Start a conversation
+              <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+            </Link>
+          </MagneticButton>
           <Link
             to="/systems"
             className="group inline-flex items-center justify-center gap-2 px-8 py-4 rounded-lg

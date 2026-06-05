@@ -15,6 +15,7 @@ import RugbyRichMockup from '@/components/showcase/RugbyRichMockup';
 import AftermathRichMockup from '@/components/showcase/AftermathRichMockup';
 import PremiumFeaturedProject from '@/components/sections/PremiumFeaturedProject';
 import SystemsIndexPanel from '@/components/sections/SystemsIndexPanel';
+import SpotlightCard from '@/components/ui/SpotlightCard';
 import { SEED_PROJECTS } from '@/lib/projectSeedData';
 
 const MOCKUPS = {
@@ -63,12 +64,8 @@ function ProjectCard({ project, mockupComponent: MockupComponent }) {
   const colors = colorMap[project.slug] || colorMap['ticketing-os'];
   
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-80px' }}
-      transition={{ duration: 0.6 }}
-      className={`group rounded-2xl overflow-hidden border ${colors.border} bg-gradient-to-br ${colors.bg} backdrop-blur-sm hover:border-opacity-60 transition-all duration-300`}
+    <SpotlightCard
+      className={`group rounded-2xl overflow-hidden border ${colors.border} bg-gradient-to-br ${colors.bg} backdrop-blur-sm`}
     >
       {/* Mockup section */}
       <div className={`aspect-video overflow-hidden border-b ${colors.border}`}>
@@ -103,7 +100,7 @@ function ProjectCard({ project, mockupComponent: MockupComponent }) {
           <ArrowUpRight className="w-4 h-4" />
         </Link>
       </div>
-    </motion.div>
+    </SpotlightCard>
   );
 }
 
