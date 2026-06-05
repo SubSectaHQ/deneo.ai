@@ -11,7 +11,13 @@ const COLOR_MAP = {
   event: 'border-rose-400/25 bg-rose-400/[0.06] text-rose-300',
 };
 
-const FLOW = ['Problem', 'Interface', 'Workflow', 'Admin', 'Follow-up'];
+const FLOW = [
+  'The problem it solves',
+  'How it looks and feels',
+  'How it actually works',
+  'The admin side',
+  "What's next",
+];
 
 export default function SystemsIndexPanel({ projects = [] }) {
   return (
@@ -28,16 +34,17 @@ export default function SystemsIndexPanel({ projects = [] }) {
               <Network className="h-5 w-5 text-cyan-300" />
             </span>
             <div>
-              <p className="font-mono text-[9px] uppercase tracking-[0.28em] text-cyan-300">Systems Atlas</p>
-              <h2 className="mt-1 text-2xl font-black tracking-normal text-white">Project topology</h2>
+              <p className="font-mono text-[9px] uppercase tracking-[0.28em] text-cyan-300">The Projects</p>
+              <h2 className="mt-1 text-2xl font-black tracking-normal text-white">Everything I've built</h2>
             </div>
           </div>
 
           <p className="mt-6 text-sm leading-relaxed text-[#94A3B8]">
-            A portfolio map for scanning the body of work before diving into individual case-study pages. Each node links to a grounded project record.
+            A quick index of every project. Click any one to read the full story — what it solves, how it works, and what runs behind the scenes.
           </p>
 
-          <div className="mt-8 space-y-3">
+          <p className="mt-8 font-mono text-[9px] uppercase tracking-[0.24em] text-[#475569]">Each write-up covers</p>
+          <div className="mt-4 space-y-3">
             {FLOW.map((item, index) => (
               <div key={item} className="grid grid-cols-[1.75rem_1fr] items-center gap-3">
                 <span className="font-mono text-[10px] text-[#475569]">{String(index + 1).padStart(2, '0')}</span>
@@ -53,12 +60,12 @@ export default function SystemsIndexPanel({ projects = [] }) {
             <div className="border border-white/10 bg-white/[0.03] p-4">
               <Boxes className="h-4 w-4 text-emerald-300" />
               <p className="mt-3 text-2xl font-black text-white">{projects.length}</p>
-              <p className="mt-1 font-mono text-[9px] uppercase tracking-widest text-[#64748B]">project records</p>
+              <p className="mt-1 font-mono text-[9px] uppercase tracking-widest text-[#64748B]">projects built</p>
             </div>
             <div className="border border-white/10 bg-white/[0.03] p-4">
               <Layers3 className="h-4 w-4 text-blue-300" />
-              <p className="mt-3 text-2xl font-black text-white">Public</p>
-              <p className="mt-1 font-mono text-[9px] uppercase tracking-widest text-[#64748B]">portfolio surface</p>
+              <p className="mt-3 text-2xl font-black text-white">Real</p>
+              <p className="mt-1 font-mono text-[9px] uppercase tracking-widest text-[#64748B]">working products</p>
             </div>
           </div>
         </div>
