@@ -176,7 +176,11 @@ export default function CommandMenu({ open, onOpenChange }) {
       }
       if (!open && e.key === '/') {
         const el = document.activeElement;
-        const typing = el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.isContentEditable);
+        const typing = el && (
+          el.tagName === 'INPUT' ||
+          el.tagName === 'TEXTAREA' ||
+          (el instanceof HTMLElement && el.isContentEditable)
+        );
         if (!typing) { e.preventDefault(); setOpen(true); }
       }
     };

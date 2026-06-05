@@ -16,10 +16,13 @@ const item = {
 export default function HeroSectionNew() {
   return (
     <section className="relative min-h-[110vh] flex flex-col justify-center overflow-hidden pt-12">
-      {/* Multi-layer backdrop */}
-      <div className="absolute inset-0 grid-bg opacity-20 pointer-events-none" />
-      <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-gradient-to-br from-blue-500/15 to-cyan-500/5 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-20 left-0 w-[500px] h-[500px] bg-gradient-to-tr from-indigo-500/10 to-transparent rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute inset-0 pointer-events-none">
+        <div className="absolute inset-0 grid-bg opacity-25" />
+        <div className="absolute inset-0 bg-[linear-gradient(115deg,rgba(0,212,255,0.12)_0%,transparent_28%,rgba(99,102,241,0.10)_58%,transparent_78%)]" />
+        <div className="absolute left-0 right-0 top-28 h-px bg-gradient-to-r from-transparent via-cyan-300/40 to-transparent" />
+        <div className="absolute left-8 top-0 h-full w-px bg-gradient-to-b from-transparent via-blue-300/25 to-transparent" />
+        <div className="absolute right-10 top-0 h-full w-px bg-gradient-to-b from-transparent via-emerald-300/20 to-transparent" />
+      </div>
 
       <motion.div
         variants={container}
@@ -40,7 +43,7 @@ export default function HeroSectionNew() {
 
           {/* Headline with gradient accent */}
           <motion.div variants={item} className="mb-8">
-            <h1 className="text-6xl md:text-7xl font-black leading-[1.05] tracking-[-0.03em] text-white">
+            <h1 className="text-6xl md:text-7xl font-black leading-[1.05] tracking-normal text-white">
               I build{' '}
               <span className="bg-gradient-to-r from-cyan-400 via-blue-400 to-indigo-400 bg-clip-text text-transparent">
                 software
@@ -58,8 +61,21 @@ export default function HeroSectionNew() {
             variants={item}
             className="text-lg text-[#94A3B8] leading-relaxed mb-12 max-w-lg font-light"
           >
-            Event platforms, business automation, digital products, and operational systems designed to be used by people who depend on them working properly.
+            Event platforms, business automation, digital products, and private business tooling designed around real workflows, clean architecture, and truthful product storytelling.
           </motion.p>
+
+          <motion.div variants={item} className="grid grid-cols-3 gap-3 mb-12 max-w-lg">
+            {[
+              { label: 'Years building', value: '5+' },
+              { label: 'Portfolio systems', value: '7' },
+              { label: 'Admin backend', value: 'Gated' },
+            ].map((item) => (
+              <div key={item.label} className="border border-cyan-400/15 bg-cyan-400/[0.04] px-3 py-3">
+                <p className="font-mono text-[8px] uppercase tracking-[0.2em] text-[#64748B]">{item.label}</p>
+                <p className="mt-2 text-lg font-black text-white">{item.value}</p>
+              </div>
+            ))}
+          </motion.div>
 
           {/* CTAs */}
           <motion.div variants={item} className="flex flex-col sm:flex-row gap-4 mb-12">

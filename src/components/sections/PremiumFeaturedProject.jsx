@@ -2,7 +2,7 @@ import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 
-export default function PremiumFeaturedProject({ project, mockup: Mockup, accentColor, index }) {
+export default function PremiumFeaturedProject({ project, mockup: Mockup, accentColor }) {
   return (
     <motion.div
       initial={{ opacity: 0, y: 32 }}

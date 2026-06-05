@@ -3,6 +3,7 @@ import { trackPageView } from '@/lib/analytics';
 import GlobalLayout from '../components/layout/GlobalLayout';
 import HeroSectionNew from '../components/hero/HeroSectionNew';
 import WhatIBuildNew from '../components/home/WhatIBuildNew';
+import FrontendCraftSection from '@/components/sections/FrontendCraftSection';
 import FeaturedSystemsNew from '../components/home/FeaturedSystemsNew';
 import EngineeringPrinciplesSection from '@/components/sections/EngineeringPrinciplesSection';
 import PremiumCTASection from '@/components/sections/PremiumCTASection';
@@ -15,6 +16,7 @@ export default function Home() {
   return (
     <GlobalLayout>
       <HeroSectionNew />
+      <FrontendCraftSection />
       <WhatIBuildNew />
       <FeaturedSystemsNew />
       <EngineeringPrinciplesSection />

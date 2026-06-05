@@ -8,6 +8,7 @@ import MsgainsRichMockup from '@/components/showcase/MsgainsRichMockup';
 import SubsectaRichMockup from '@/components/showcase/SubsectaRichMockup';
 import ChookshedRichMockup from '@/components/showcase/ChookshedRichMockup';
 import RugbyRichMockup from '@/components/showcase/RugbyRichMockup';
+import AftermathRichMockup from '@/components/showcase/AftermathRichMockup';
 
 const MOCKUPS = {
   'ticketing-os': CanitickRichMockup,
@@ -16,6 +17,7 @@ const MOCKUPS = {
   'subsecta-arts': SubsectaRichMockup,
   'chookshed-studios': ChookshedRichMockup,
   'rugby-league-takeover': RugbyRichMockup,
+  'aftermath-events': AftermathRichMockup,
 };
 
 const PROJECT_COLORS = {
@@ -43,6 +45,10 @@ const PROJECT_COLORS = {
     accent: 'text-rose-400',
     bg: 'from-rose-500/8 to-transparent border-rose-500/25',
   },
+  'aftermath-events': {
+    accent: 'text-pink-400',
+    bg: 'from-pink-500/8 to-rose-500/5 border-pink-500/25',
+  },
 };
 
 export default function FeaturedSystemsNew() {
@@ -61,14 +67,15 @@ export default function FeaturedSystemsNew() {
   }, []);
 
   const featured = projects.filter(p => 
-    ['ticketing-os', 'caniscan', 'msgains', 'subsecta-arts', 'chookshed-studios', 'rugby-league-takeover'].includes(p.slug)
+    ['ticketing-os', 'caniscan', 'msgains', 'subsecta-arts', 'chookshed-studios', 'rugby-league-takeover', 'aftermath-events'].includes(p.slug)
   );
 
   return (
     <section className="relative py-32 px-6 md:px-12 bg-section-indigo">
-      {/* Backdrop glows */}
-      <div className="absolute top-1/4 right-0 w-[500px] h-[500px] bg-indigo-500/12 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-0 left-1/4 w-[400px] h-[400px] bg-blue-500/10 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute inset-0 pointer-events-none">
+        <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(139,92,246,0.09),transparent_32%,rgba(59,130,246,0.08)_68%,transparent)]" />
+        <div className="absolute inset-0 grid-bg opacity-15" />
+      </div>
 
       <div className="max-w-7xl mx-auto relative z-10">
         {/* Header */}

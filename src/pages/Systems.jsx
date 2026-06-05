@@ -12,7 +12,9 @@ import MsgainsRichMockup from '@/components/showcase/MsgainsRichMockup';
 import SubsectaRichMockup from '@/components/showcase/SubsectaRichMockup';
 import ChookshedRichMockup from '@/components/showcase/ChookshedRichMockup';
 import RugbyRichMockup from '@/components/showcase/RugbyRichMockup';
+import AftermathRichMockup from '@/components/showcase/AftermathRichMockup';
 import PremiumFeaturedProject from '@/components/sections/PremiumFeaturedProject';
+import SystemsIndexPanel from '@/components/sections/SystemsIndexPanel';
 import { SEED_PROJECTS } from '@/lib/projectSeedData';
 
 const MOCKUPS = {
@@ -22,6 +24,7 @@ const MOCKUPS = {
   'subsecta-arts': SubsectaRichMockup,
   'chookshed-studios': ChookshedRichMockup,
   'rugby-league-takeover': RugbyRichMockup,
+  'aftermath-events': AftermathRichMockup,
 };
 
 const PROJECT_COLORS = {
@@ -31,6 +34,7 @@ const PROJECT_COLORS = {
   'subsecta-arts': 'text-violet-400',
   'chookshed-studios': 'text-amber-400',
   'rugby-league-takeover': 'text-rose-400',
+  'aftermath-events': 'text-pink-400',
 };
 
 function FeaturedProject({ project, mockupComponent: MockupComponent }) {
@@ -53,6 +57,7 @@ function ProjectCard({ project, mockupComponent: MockupComponent }) {
     'subsecta-arts': { border: 'border-violet-500/20', bg: 'from-violet-500/10 to-indigo-500/5', accent: 'text-violet-400' },
     'chookshed-studios': { border: 'border-amber-500/20', bg: 'from-amber-500/10 to-orange-500/5', accent: 'text-amber-400' },
     'rugby-league-takeover': { border: 'border-rose-500/20', bg: 'from-rose-500/10 to-red-500/5', accent: 'text-rose-400' },
+    'aftermath-events': { border: 'border-pink-500/20', bg: 'from-pink-500/10 to-rose-500/5', accent: 'text-pink-400' },
   };
   
   const colors = colorMap[project.slug] || colorMap['ticketing-os'];
@@ -124,13 +129,16 @@ export default function Systems() {
   const subsecta = projects.find(p => p.slug === 'subsecta-arts');
   const chookshed = projects.find(p => p.slug === 'chookshed-studios');
   const rugby = projects.find(p => p.slug === 'rugby-league-takeover');
+  const aftermath = projects.find(p => p.slug === 'aftermath-events');
+  const finalProjects = [chookshed, rugby, aftermath].filter(Boolean);
 
   return (
     <GlobalLayout>
       <div className="min-h-screen pt-32 pb-24 px-6 md:px-12 relative">
-        {/* Background elements */}
-        <div className="absolute top-20 left-0 w-96 h-96 bg-blue-500/5 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute bottom-0 right-0 w-96 h-96 bg-cyan-500/5 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute inset-0 pointer-events-none">
+          <div className="absolute inset-0 bg-[linear-gradient(115deg,rgba(59,130,246,0.07),transparent_30%,rgba(0,212,255,0.06)_74%,transparent)]" />
+          <div className="absolute inset-0 grid-bg opacity-20" />
+        </div>
 
         <div className="max-w-7xl mx-auto relative z-10">
           {/* Header */}
@@ -151,6 +159,8 @@ export default function Systems() {
               A curated look at portfolio systems and active product builds, shown with honest status and grounded descriptions.
             </p>
           </motion.div>
+
+          <SystemsIndexPanel projects={projects} />
 
           {/* Featured: CANITICK */}
           {canitick && <FeaturedProject project={canitick} mockupComponent={MOCKUPS[canitick.slug]} />}
@@ -173,16 +183,17 @@ export default function Systems() {
           {subsecta && <FeaturedProject project={subsecta} mockupComponent={MOCKUPS[subsecta.slug]} />}
 
           {/* Two-column grid */}
-          {chookshed && rugby && (
+          {finalProjects.length > 0 && (
             <motion.div
               initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-100px' }}
               transition={{ duration: 0.6 }}
-              className="grid md:grid-cols-2 gap-8 py-28"
+              className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 py-28"
             >
-              <ProjectCard project={chookshed} mockupComponent={MOCKUPS[chookshed.slug]} />
-              <ProjectCard project={rugby} mockupComponent={MOCKUPS[rugby.slug]} />
+              {finalProjects.map((project) => (
+                <ProjectCard key={project.slug} project={project} mockupComponent={MOCKUPS[project.slug]} />
+              ))}
             </motion.div>
           )}
         </div>

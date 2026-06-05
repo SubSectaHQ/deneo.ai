@@ -31,9 +31,10 @@ const CAPABILITIES = [
 export default function WhatIBuildNew() {
   return (
     <section className="relative py-32 px-6 md:px-12 bg-section-premium">
-      {/* Backdrop elements */}
-      <div className="absolute top-0 left-1/4 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-indigo-500/8 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute inset-0 pointer-events-none">
+        <div className="absolute inset-0 bg-[linear-gradient(120deg,rgba(16,185,129,0.08),transparent_34%,rgba(99,102,241,0.07)_72%,transparent)]" />
+        <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-emerald-300/30 to-transparent" />
+      </div>
 
       <div className="max-w-7xl mx-auto relative z-10">
         {/* Section header */}

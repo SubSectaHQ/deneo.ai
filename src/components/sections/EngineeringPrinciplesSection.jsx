@@ -44,8 +44,10 @@ export default function EngineeringPrinciplesSection() {
   return (
     <section className="relative py-32 px-6 md:px-12">
       {/* Backdrop */}
-      <div className="absolute top-1/3 right-0 w-[500px] h-[500px] bg-indigo-500/8 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-0 left-1/4 w-[400px] h-[400px] bg-blue-500/8 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute inset-0 pointer-events-none">
+        <div className="absolute inset-0 bg-[linear-gradient(140deg,rgba(99,102,241,0.07),transparent_38%,rgba(245,158,11,0.06)_78%,transparent)]" />
+        <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-blue-300/30 to-transparent" />
+      </div>
 
       <div className="max-w-7xl mx-auto relative z-10">
         {/* Header */}

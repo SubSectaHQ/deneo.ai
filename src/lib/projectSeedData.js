@@ -270,45 +270,45 @@ export const SEED_PROJECTS = [
   {
     id: 'seed-aftermath',
     slug: 'aftermath-events',
-    title: 'AFTERMATH EVENTS',
-    shortDesc: 'Festival infrastructure platform covering event management, ticketing, and promotion systems.',
+    title: 'AFTERMATH EVENTS WEBSITE',
+    shortDesc: 'Event brand website and promotion experience for showcasing events, lineups, and inquiry pathways.',
     status: 'active',
     category: 'event',
     url: null,
     color: '#EC4899',
     order: 7,
-    tags: ['Events', 'Ticketing', 'Festival'],
-    techStack: ['React', 'Node.js', 'PostgreSQL', 'Stripe'],
+    tags: ['Events', 'Website', 'Promotion'],
+    techStack: ['React', 'JavaScript', 'CSS', 'AI-assisted development'],
 
     summary:
-      'Aftermath Events is an operational platform built for a festival and event promotion brand. It handles the full event lifecycle from promotion and ticket sales through to on-the-door operations in a single system.',
+      'Aftermath Events Website is a public-facing event brand experience focused on event presentation, lineup content, venue information, and inquiry pathways.',
 
     problem:
-      'The organisation was running events across multiple disconnected tools: a generic ticketing platform, separate promotion channels, and manual coordination for door staff. Each event required rebuilding the same setup with no continuity between them.',
+      'Event brands need pages that make the event feel considered while keeping practical information easy to scan.',
 
     solution:
-      'A purpose-built event management system with a promoter backend for creating and managing events, a public-facing event listing and ticket purchase flow, and door operations tooling that integrates directly with the ticketing data.',
+      'A polished website structure with strong event presentation, content sections for lineup and venue details, and clear pathways for inquiries or next steps.',
 
     architecture:
-      'React frontend for the public site and client portals. Promoter admin is a separate authenticated context. Stripe handles payments and ticket issuance. Check-in integrates with the CANISCAN scanner infrastructure.',
+      'The public website is treated as a structured content surface: hero, event detail sections, calls to action, and reusable visual modules that can support future event pages.',
 
     features: [
-      { title: 'Event management', desc: 'Create and manage events, lineups, schedules, and venue details from a central admin.' },
-      { title: 'Ticket sales', desc: 'Public ticket purchase flow with Stripe integration and QR ticket delivery.' },
-      { title: 'Promotion tooling', desc: 'Event listing pages, shareable assets, and promotional workflow management.' },
-      { title: 'Door operations', desc: 'Check-in infrastructure via CANISCAN with real-time attendance tracking.' },
+      { title: 'Event presentation', desc: 'High-impact landing sections for showcasing an event and its visual identity.' },
+      { title: 'Lineup content', desc: 'Structured areas for artists, schedules, and supporting event information.' },
+      { title: 'Venue details', desc: 'Clear sections for location, timing, and practical visitor context.' },
+      { title: 'Inquiry pathways', desc: 'Simple calls to action for event questions, collaborations, or ticket interest.' },
     ],
 
     challenges: [
       {
-        title: 'Event reusability',
-        desc: 'Each event shares the same operational structure. Built a template system so promoters can clone previous events rather than rebuilding from scratch.',
+        title: 'Event-page structure',
+        desc: 'The page needs enough visual energy for promotion while keeping details readable and easy to update.',
       },
     ],
 
     gallery: [],
     roadmap: [
-      { title: 'Lineup management', desc: 'Artist booking workflow with contracts and schedule management.', status: 'planned' },
+      { title: 'Reusable event pages', desc: 'Reusable sections for future events with the same brand language.', status: 'planned' },
     ],
   },
 
