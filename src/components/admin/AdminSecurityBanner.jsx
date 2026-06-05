@@ -9,7 +9,7 @@ export default function AdminSecurityBanner() {
           Security Notice
         </p>
         <p className="text-sm text-amber-300/90 leading-relaxed">
-          Server-side entity permissions have been configured. Admin access is protected at both client and server levels. Verify ACL rules in Base44 Dashboard before production deployment.
+          Server-side entity permissions must be verified in Base44 before production deployment. Admin routes are client-gated, but entity ACLs remain the source of truth.
         </p>
       </div>
     </div>

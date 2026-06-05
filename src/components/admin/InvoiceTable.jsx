@@ -1,4 +1,3 @@
-import { formatDistance } from 'date-fns';
 import { ChevronRight } from 'lucide-react';
 
 export default function InvoiceTable({ invoices, onSelectInvoice }) {

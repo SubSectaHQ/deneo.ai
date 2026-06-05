@@ -11,7 +11,7 @@ export default function ChookshedRichMockup() {
       {/* Header */}
       <div className="border-b border-amber-500/20 px-4 py-3 bg-[#070B18]/50 backdrop-blur-sm flex items-center justify-between">
         <span className="text-xs text-amber-400 font-mono">STUDIO GALLERY</span>
-        <span className="text-[10px] text-[#94A3B8]">Recent Sessions</span>
+        <span className="text-[10px] text-[#94A3B8]">Session Tools</span>
       </div>
 
       <div className="flex-1 flex flex-col overflow-hidden p-3">
@@ -34,17 +34,17 @@ export default function ChookshedRichMockup() {
           <div className="flex justify-between items-start mb-2">
             <div>
               <p className="text-[9px] font-mono text-amber-400 tracking-wider">BOOKING</p>
-              <p className="text-sm font-black text-white mt-1">Family Session</p>
+              <p className="text-sm font-black text-white mt-1">Session Workspace</p>
             </div>
-            <span className="text-[8px] bg-amber-500/30 text-amber-300 px-2 py-1 rounded font-mono">Sat 2PM</span>
+            <span className="text-[8px] bg-amber-500/30 text-amber-300 px-2 py-1 rounded font-mono">Draft</span>
           </div>
-          <p className="text-[8px] text-[#94A3B8]">60 min • 4 subjects</p>
+          <p className="text-[8px] text-[#94A3B8]">Booking, proofing, and delivery flow</p>
         </div>
 
         {/* Deliverables */}
         <div className="space-y-2">
           <p className="text-[8px] font-mono text-[#475569] tracking-wider">READY</p>
-          {['Proofs (24 images)', 'Unlock Token: 7d', 'Gallery Link'].map((item, i) => (
+          {['Proof gallery', 'Access token', 'Gallery link'].map((item, i) => (
             <div key={i} className="flex items-center justify-between px-2 py-1.5 rounded bg-[#070B18]/50 border border-amber-500/15 text-[8px] text-amber-300 font-mono hover:border-amber-500/30 transition-colors cursor-pointer">
               <span>{item}</span>
               <span className="text-amber-500/60">→</span>

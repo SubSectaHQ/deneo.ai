@@ -1,5 +1,4 @@
 import { motion } from 'framer-motion';
-import { TrendingUp } from 'lucide-react';
 
 export default function AdminMetrics({ metrics }) {
   const cards = [

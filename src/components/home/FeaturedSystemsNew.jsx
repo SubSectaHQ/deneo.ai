@@ -80,7 +80,7 @@ export default function FeaturedSystemsNew() {
             Real platforms. <span className="text-gradient">Honest status.</span>
           </h2>
           <p className="text-lg text-[#94A3B8] leading-relaxed font-light">
-            A mix of live production systems and active builds. Each one is a real platform with real users depending on it working properly.
+            A curated look at portfolio systems and active product builds, shown with honest status and grounded descriptions.
           </p>
         </div>
 

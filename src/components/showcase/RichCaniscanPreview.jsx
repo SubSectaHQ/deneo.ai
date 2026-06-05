@@ -15,24 +15,24 @@ export default function RichCaniscanPreview() {
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
             </svg>
           </div>
-          <span className="text-xs text-cyan-300 font-mono">Ready to scan</span>
+          <span className="text-xs text-cyan-300 font-mono">Scanner ready</span>
         </div>
 
         {/* Status */}
         <div className="space-y-3">
           <div className="flex items-center gap-2 p-3 rounded-lg bg-emerald-500/10 border border-emerald-500/20">
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-            <span className="text-xs text-emerald-300">Guest verified</span>
-            <span className="text-[8px] text-[#475569] ml-auto">2.3 sec</span>
+            <span className="text-xs text-emerald-300">Ticket verified</span>
+            <span className="text-[8px] text-[#475569] ml-auto">Ready</span>
           </div>
 
           <div className="p-3 rounded-lg bg-blue-500/10 border border-blue-500/20">
             <div className="text-[8px] text-[#475569] mb-2">Latest check-ins</div>
             <div className="space-y-2">
               {[
-                { name: 'Alex Chen', time: '19:45' },
-                { name: 'Sarah Johnson', time: '19:43' },
-                { name: 'Marcus Webb', time: '19:41' },
+                { name: 'Ticket scan', time: 'Synced' },
+                { name: 'Entry check', time: 'Ready' },
+                { name: 'Device status', time: 'Online' },
               ].map((guest, i) => (
                 <div key={i} className="flex items-center justify-between text-[10px]">
                   <span className="text-[#94A3B8]">{guest.name}</span>
@@ -46,12 +46,12 @@ export default function RichCaniscanPreview() {
         {/* Stats */}
         <div className="grid grid-cols-2 gap-2 text-[10px]">
           <div className="p-2 rounded bg-cyan-500/10 border border-cyan-500/15 text-center">
-            <div className="text-[8px] text-[#475569] mb-1">Tonight</div>
-            <div className="font-bold text-cyan-300">1,920</div>
+            <div className="text-[8px] text-[#475569] mb-1">Mode</div>
+            <div className="font-bold text-cyan-300">Event</div>
           </div>
           <div className="p-2 rounded bg-blue-500/10 border border-blue-500/15 text-center">
-            <div className="text-[8px] text-[#475569] mb-1">Active</div>
-            <div className="font-bold text-blue-300">847</div>
+            <div className="text-[8px] text-[#475569] mb-1">Sync</div>
+            <div className="font-bold text-blue-300">Ready</div>
           </div>
         </div>
       </div>

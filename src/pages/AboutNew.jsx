@@ -33,8 +33,8 @@ const APPROACH = [
 ];
 
 const STACK = [
-  'React', 'TypeScript', 'JavaScript', 'Node.js',
-  'C#', 'PostgreSQL', 'CSS', 'Cloud infrastructure',
+  'React', 'TypeScript', 'JavaScript', 'CSS',
+  'C#', 'AI-assisted development',
 ];
 
 export default function AboutNew() {
@@ -66,19 +66,19 @@ export default function AboutNew() {
               Deneo.
             </h1>
             <p className="text-2xl md:text-3xl text-gradient font-bold mb-12">
-              Systems builder with 5+ years shipping production software.
+              Systems builder with 5+ years building software.
             </p>
 
             <div className="grid md:grid-cols-[1fr_1.3fr] gap-16 items-start">
               <div className="space-y-6 text-[#94A3B8] leading-relaxed text-lg font-light">
                 <p>
-                  I build software for people who actually need it to work. Not demos, not MVPs—real systems that teams depend on.
+                  I build software for people who need clear, useful systems rather than throwaway demos.
                 </p>
                 <p>
                   Most of my projects start because existing tools don't quite fit the way real operators work. Rather than forcing teams to adapt to software, I prefer building systems around the workflow itself.
                 </p>
                 <p>
-                  Over the last five years I've built ticketing platforms, scanner infrastructure, business automation tools, community platforms, studio management software, and digital products for operational teams.
+                  Over the last five years I've worked across ticketing platforms, scanner infrastructure, business automation tools, community platforms, studio management software, and digital products.
                 </p>
                 <p>
                   I enjoy solving complicated problems and making them feel simple.

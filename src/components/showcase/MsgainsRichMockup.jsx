@@ -21,7 +21,7 @@ export default function MsgainsRichMockup() {
         {/* Left sidebar - programs */}
         <div className="w-40 border-r border-blue-500/15 bg-[#050A14]/40 p-3 space-y-2 overflow-hidden">
           <p className="text-[8px] font-mono text-[#475569] tracking-wider mb-3">PROGRAMS</p>
-          {['Strength 12w', 'Conditioning', 'Nutrition'].map((prog, i) => (
+          {['Strength Plan', 'Conditioning', 'Nutrition'].map((prog, i) => (
             <div
               key={i}
               className={`px-3 py-2 rounded text-[9px] font-mono tracking-wider cursor-pointer transition-colors ${
@@ -41,13 +41,13 @@ export default function MsgainsRichMockup() {
           <div className="border border-blue-500/30 rounded-lg p-3 bg-blue-500/5">
             <div className="flex justify-between items-start mb-2">
               <div>
-                <p className="text-sm font-black text-white">Alex Training</p>
-                <p className="text-[8px] text-[#94A3B8] font-mono">Week 8 of 12</p>
+                <p className="text-sm font-black text-white">Program Workspace</p>
+                <p className="text-[8px] text-[#94A3B8] font-mono">Plan review</p>
               </div>
-              <span className="text-[9px] bg-blue-500/30 text-blue-300 px-2 py-1 rounded font-mono">85%</span>
+              <span className="text-[9px] bg-blue-500/30 text-blue-300 px-2 py-1 rounded font-mono">Ready</span>
             </div>
             <div className="h-1.5 bg-[#0D1526] rounded-full overflow-hidden">
-              <div className="h-full w-[85%] bg-gradient-to-r from-blue-500 to-indigo-500 rounded-full" />
+              <div className="h-full w-[72%] bg-gradient-to-r from-blue-500 to-indigo-500 rounded-full" />
             </div>
           </div>
 
@@ -70,8 +70,8 @@ export default function MsgainsRichMockup() {
           <div className="text-[8px] space-y-1">
             <p className="font-mono text-[#475569] tracking-wider mb-2">NEXT SESSION</p>
             <div className="border border-blue-500/20 rounded px-2 py-2 bg-[#0D1526]/50">
-              <p className="text-blue-300 font-mono">Push Day - Chest Focus</p>
-              <p className="text-[#94A3B8] mt-1">Today at 6:00 PM</p>
+              <p className="text-blue-300 font-mono">Training block review</p>
+              <p className="text-[#94A3B8] mt-1">Coach workflow</p>
             </div>
           </div>
         </div>

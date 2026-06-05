@@ -75,16 +75,16 @@ export default function CanitickRichMockup() {
           {/* Ticket tiers */}
           <div className="space-y-2">
             <p className="text-[9px] font-mono text-[#475569] tracking-wider uppercase">Ticket Tiers</p>
-            {['VIP Access', 'General Entry', 'Early Bird'].map((tier, i) => (
+            {['Ticket setup', 'Entry flow', 'Access rules'].map((tier, i) => (
               <div key={i} className="space-y-1">
                 <div className="flex justify-between items-center text-[9px]">
                   <span className="text-[#94A3B8]">{tier}</span>
-                  <span className="text-emerald-400 font-mono">{(i + 1) * 35}%</span>
+                  <span className="text-emerald-400 font-mono">{['Draft', 'Ready', 'Review'][i]}</span>
                 </div>
                 <div className="h-1.5 bg-[#0D1526] rounded-full overflow-hidden">
                   <div
                     className="h-full bg-gradient-to-r from-emerald-500 to-teal-500 rounded-full"
-                    style={{ width: `${(i + 1) * 35}%` }}
+                    style={{ width: `${(i + 1) * 28}%` }}
                   />
                 </div>
               </div>
@@ -94,7 +94,7 @@ export default function CanitickRichMockup() {
           {/* Activity */}
           <div className="space-y-2">
             <p className="text-[9px] font-mono text-[#475569] tracking-wider uppercase">Recent</p>
-            {['Scan: +12 guests', 'Order: Tier 2 x2', 'Check-in: VIP'].map((activity, i) => (
+            {['Scanner flow prepared', 'Ticketing view mapped', 'Access rules reviewed'].map((activity, i) => (
               <div key={i} className="text-[8px] text-[#94A3B8] font-mono px-2 py-1 rounded bg-[#0D1526]/50 border border-emerald-500/10">
                 {activity}
               </div>

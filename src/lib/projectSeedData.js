@@ -36,7 +36,7 @@ export const SEED_PROJECTS = [
       { title: 'Organiser Portal', desc: 'Event creation, ticket tier management, discount codes, and attendee reporting.' },
       { title: 'Mobile-first Checkout', desc: 'Purchase flow designed specifically for mobile buyers with minimal friction.' },
       { title: 'QR Ticket Delivery', desc: 'Instant ticket delivery via email with QR codes designed for the CANISCAN scanner.' },
-      { title: 'Reporting', desc: 'Sales reports, attendee lists, and revenue breakdowns accessible to organisers.' },
+      { title: 'Reporting', desc: 'Operational reporting views for organisers and event teams.' },
     ],
 
     challenges: [

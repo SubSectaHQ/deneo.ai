@@ -6,19 +6,19 @@ export default function RichCanitickPreview() {
         <div className="flex items-center justify-between">
           <div>
             <div className="text-[9px] font-mono text-blue-400 tracking-widest uppercase mb-2">Event Dashboard</div>
-            <div className="text-lg font-bold text-white">Summer Festival 2026</div>
+            <div className="text-lg font-bold text-white">Event Operations</div>
           </div>
           <div className="text-[8px] font-mono text-emerald-400 bg-emerald-400/10 px-3 py-1 rounded-full">
-            LIVE
+            Preview
           </div>
         </div>
 
         {/* Stats grid */}
         <div className="grid grid-cols-3 gap-3">
           {[
-            { label: 'Attendees', value: '2,480', color: 'cyan' },
-            { label: 'Checked In', value: '1,920', color: 'blue' },
-            { label: 'Capacity', value: '75%', color: 'emerald' },
+            { label: 'Tickets', value: 'Setup', color: 'cyan' },
+            { label: 'Check-in', value: 'Ready', color: 'blue' },
+            { label: 'Access', value: 'Rules', color: 'emerald' },
           ].map((stat, i) => (
             <div key={i} className={`p-3 rounded-lg border ${
               stat.color === 'cyan' ? 'bg-cyan-500/10 border-cyan-500/20' :
@@ -42,9 +42,9 @@ export default function RichCanitickPreview() {
           <div className="text-[9px] font-mono text-[#334155] tracking-widest uppercase mb-3">Ticket Tiers</div>
           <div className="space-y-2">
             {[
-              { tier: 'VIP', sold: 240, color: 'purple' },
-              { tier: 'General', sold: 1840, color: 'cyan' },
-              { tier: 'Student', sold: 400, color: 'blue' },
+              { tier: 'Ticket setup', width: '78%', status: 'Draft', color: 'purple' },
+              { tier: 'Entry flow', width: '68%', status: 'Ready', color: 'cyan' },
+              { tier: 'Access rules', width: '58%', status: 'Review', color: 'blue' },
             ].map((t, i) => (
               <div key={i} className="flex items-center gap-3">
                 <span className="text-xs text-[#94A3B8] w-16">{t.tier}</span>
@@ -53,9 +53,9 @@ export default function RichCanitickPreview() {
                     t.color === 'purple' ? 'from-purple-500 to-pink-500' :
                     t.color === 'cyan' ? 'from-cyan-500 to-blue-500' :
                     'from-blue-500 to-cyan-500'
-                  }`} style={{ width: `${(t.sold / 1840) * 100}%` }} />
+                  }`} style={{ width: t.width }} />
                 </div>
-                <span className="text-xs font-semibold text-white w-12 text-right">{t.sold}</span>
+                <span className="text-xs font-semibold text-white w-12 text-right">{t.status}</span>
               </div>
             ))}
           </div>
@@ -66,9 +66,9 @@ export default function RichCanitickPreview() {
           <div className="text-[9px] font-mono text-[#334155] tracking-widest uppercase mb-2">Activity</div>
           <div className="space-y-2 text-[11px]">
             {[
-              'Check-in rate: 77% of capacity',
-              'Avg. entry: 2.3 min per guest',
-              'Peak time: 19:30 - 20:15',
+              'Ticketing view mapped',
+              'Scanner flow prepared',
+              'Access rules reviewed',
             ].map((item, i) => (
               <div key={i} className="flex items-center gap-2 text-[#475569]">
                 <span className="text-cyan-400">→</span>

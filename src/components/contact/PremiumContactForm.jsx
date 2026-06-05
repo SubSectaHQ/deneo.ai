@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { base44 } from '@/api/base44Client';
-import { Check, Send, Terminal } from 'lucide-react';
+import { Send, Terminal } from 'lucide-react';
 
 const PROJECT_TYPES = [
   { value: 'event_tech', label: 'Event Technology', icon: '🎟️' },
@@ -232,9 +232,9 @@ export default function PremiumContactForm() {
                   <p className="font-mono text-xs text-[#334155]">$ transmit_inquiry.sh --send</p>
                   <p className="font-mono text-xs text-[#28C840]">✓ connection established</p>
                   <p className="font-mono text-xs text-[#28C840]">✓ inquiry received</p>
-                  <p className="font-mono text-xs text-[#28C840]">✓ confirmation queued</p>
+                  <p className="font-mono text-xs text-[#28C840]">✓ inquiry captured</p>
                   <div className="pt-4 border-t border-[rgba(0,212,255,0.08)] mt-4">
-                    <p className="font-mono text-sm text-white">Response within 24 hours.</p>
+                    <p className="font-mono text-sm text-white">I'll review your brief.</p>
                     <p className="font-mono text-xs text-[#475569] mt-1">// explore the work while you wait</p>
                   </div>
                 </div>

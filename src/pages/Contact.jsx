@@ -31,7 +31,7 @@ export default function Contact() {
               Let's start <span className="text-gradient">building.</span>
             </h1>
             <p className="mt-5 text-lg text-[#94A3B8] leading-relaxed max-w-lg font-light">
-              Tell me about your project. I respond within 24 hours.
+              Tell me about your project. I review serious inquiries personally.
             </p>
           </motion.div>
 

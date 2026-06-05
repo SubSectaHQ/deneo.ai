@@ -11,15 +11,15 @@ export default function RichMsgainsPreview() {
         {/* Client stats */}
         <div className="grid grid-cols-2 gap-3">
           {[
-            { label: 'Clients', value: '24', color: 'cyan' },
-            { label: 'Active', value: '18', color: 'emerald' },
+            { label: 'Clients', value: 'Managed', color: 'cyan' },
+            { label: 'Status', value: 'Active', color: 'emerald' },
           ].map((stat, i) => (
             <div key={i} className={`p-3 rounded-lg border ${
               stat.color === 'cyan' ? 'bg-cyan-500/10 border-cyan-500/20' :
               'bg-emerald-500/10 border-emerald-500/20'
             }`}>
               <div className="text-[8px] text-[#475569] mb-1">{stat.label}</div>
-              <div className={`text-2xl font-black ${stat.color === 'cyan' ? 'text-cyan-300' : 'text-emerald-300'}`}>
+              <div className={`text-lg font-black ${stat.color === 'cyan' ? 'text-cyan-300' : 'text-emerald-300'}`}>
                 {stat.value}
               </div>
             </div>
@@ -31,9 +31,9 @@ export default function RichMsgainsPreview() {
           <div className="text-[9px] font-mono text-[#334155] tracking-widest uppercase mb-3">Progress</div>
           <div className="space-y-3">
             {[
-              { name: 'Jake M.', progress: 85, color: 'emerald' },
-              { name: 'Lisa R.', progress: 72, color: 'cyan' },
-              { name: 'Tom K.', progress: 58, color: 'blue' },
+              { name: 'Program setup', progress: 'Review', width: '82%', color: 'emerald' },
+              { name: 'Check-in flow', progress: 'Ready', width: '68%', color: 'cyan' },
+              { name: 'Progress view', progress: 'Draft', width: '54%', color: 'blue' },
             ].map((client, i) => (
               <div key={i} className="space-y-1">
                 <div className="flex items-center justify-between text-xs">
@@ -43,11 +43,11 @@ export default function RichMsgainsPreview() {
                     client.color === 'cyan' ? 'text-cyan-300' :
                     'text-blue-300'
                   }`}>
-                    {client.progress}%
+                    {client.progress}
                   </span>
                 </div>
                 <div className={`h-2 rounded-full bg-${client.color}-500/20`}>
-                  <div className={`h-full rounded-full bg-${client.color}-500`} style={{ width: `${client.progress}%` }} />
+                  <div className={`h-full rounded-full bg-${client.color}-500`} style={{ width: client.width }} />
                 </div>
               </div>
             ))}
@@ -59,8 +59,8 @@ export default function RichMsgainsPreview() {
           <div className="text-[9px] font-mono text-[#334155] tracking-widest uppercase mb-2">Sessions</div>
           <div className="space-y-2 text-[10px]">
             {[
-              { time: 'Today 18:00', client: 'Jake M.' },
-              { time: 'Tomorrow 10:00', client: 'Lisa R.' },
+              { time: 'Next step', client: 'Program review' },
+              { time: 'Queued', client: 'Client check-in' },
             ].map((s, i) => (
               <div key={i} className="flex items-center justify-between p-2 rounded bg-blue-500/10 border border-blue-500/15">
                 <span className="text-[#94A3B8]">{s.client}</span>

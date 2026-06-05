@@ -17,7 +17,7 @@
  * Spacing: p-6 inner, py-3 border-b header
  */
 
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 
 // ── Shell ─────────────────────────────────────────────────────────────────────
 export function TerminalShell({ title = 'DENEO.AI — TERMINAL', statusSlot, children }) {

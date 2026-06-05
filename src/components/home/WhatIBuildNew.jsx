@@ -5,7 +5,7 @@ const CAPABILITIES = [
   {
     icon: Zap,
     title: 'Event Technology',
-    description: 'Ticketing platforms, real-time check-in systems, and operational dashboards for large-scale events. Built for venues and event producers who need systems that don\'t fail.',
+    description: 'Ticketing platforms, check-in tools, and operational dashboards for event workflows. Built for teams who need clear, dependable software.',
     accentColor: 'text-emerald-400',
     borderColor: 'border-emerald-500/30',
     glowColor: 'glow-emerald',
@@ -13,7 +13,7 @@ const CAPABILITIES = [
   {
     icon: Wrench,
     title: 'Business Automation',
-    description: 'Workflow orchestration, data pipelines, and integration systems that eliminate manual work. Designed for teams that need reliability and auditability built in.',
+    description: 'Workflow orchestration, structured data flows, and integration systems that reduce manual work. Designed with reliability and auditability in mind.',
     accentColor: 'text-cyan-400',
     borderColor: 'border-cyan-500/30',
     glowColor: 'glow-cyan',
@@ -21,7 +21,7 @@ const CAPABILITIES = [
   {
     icon: Palette,
     title: 'Digital Products',
-    description: 'Studio management tools, community platforms, and user-facing applications. Systems that people actually want to use because they understand the real workflow.',
+    description: 'Studio management tools, community platforms, and user-facing applications shaped around real workflows.',
     accentColor: 'text-indigo-400',
     borderColor: 'border-indigo-500/30',
     glowColor: 'glow-indigo',
@@ -45,7 +45,7 @@ export default function WhatIBuildNew() {
             Software that <span className="text-gradient">quietly runs</span> important things.
           </h2>
           <p className="text-lg text-[#94A3B8] leading-relaxed font-light">
-            Three categories. One philosophy: build systems that actually work when they need to, and that teams trust completely.
+            Three categories. One philosophy: build useful systems around the way the work actually happens.
           </p>
         </div>
 

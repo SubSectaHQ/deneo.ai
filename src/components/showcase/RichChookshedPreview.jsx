@@ -24,8 +24,8 @@ export default function RichChookshedPreview() {
           <div className="text-[9px] font-mono text-[#334155] tracking-widest uppercase mb-3">Bookings</div>
           <div className="space-y-2">
             {[
-              { client: 'Sarah W.', session: 'Maternity', date: 'Jun 8' },
-              { client: 'Emily R.', session: 'Headshots', date: 'Jun 12' },
+              { client: 'Client workspace', session: 'Session planning', date: 'Draft' },
+              { client: 'Gallery review', session: 'Proofing flow', date: 'Review' },
             ].map((booking, i) => (
               <div key={i} className="p-3 rounded-lg bg-indigo-500/10 border border-indigo-500/15">
                 <div className="flex items-center justify-between">
@@ -45,8 +45,8 @@ export default function RichChookshedPreview() {
           <div className="text-[9px] font-mono text-[#334155] tracking-widest uppercase mb-3">Unlock Tokens</div>
           <div className="space-y-2">
             {[
-              { status: 'Ready for share', count: '3 clients' },
-              { status: 'In progress', count: '2 sessions' },
+              { status: 'Ready for share', count: 'Client link' },
+              { status: 'In progress', count: 'Proofing' },
             ].map((item, i) => (
               <div key={i} className="flex items-center justify-between p-2 rounded bg-purple-500/10 border border-purple-500/15 text-xs">
                 <span className="text-[#94A3B8]">{item.status}</span>
@@ -60,11 +60,11 @@ export default function RichChookshedPreview() {
         <div className="grid grid-cols-2 gap-2 text-[10px]">
           <div className="p-2 rounded bg-indigo-500/10 border border-indigo-500/15 text-center">
             <div className="text-[8px] text-[#475569] mb-1">Clients</div>
-            <div className="font-bold text-indigo-300">42</div>
+            <div className="font-bold text-indigo-300">Managed</div>
           </div>
           <div className="p-2 rounded bg-purple-500/10 border border-purple-500/15 text-center">
             <div className="text-[8px] text-[#475569] mb-1">Sessions</div>
-            <div className="font-bold text-purple-300">127</div>
+            <div className="font-bold text-purple-300">Planned</div>
           </div>
         </div>
       </div>

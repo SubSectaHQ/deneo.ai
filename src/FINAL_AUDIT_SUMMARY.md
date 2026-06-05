@@ -2,7 +2,7 @@
 
 **Date:** 2026-06-04  
 **Audit Type:** Fact-Safety + Security Hardening  
-**Status:** ✅ COMPLETE | ✅ PRODUCTION-READY (pending ACL verification)
+**Status:** COMPLETE | SERVER-SIDE ACL VERIFICATION REQUIRED
 
 ---
 
@@ -32,10 +32,7 @@
 ### Problem 1: Fake Metrics (REMOVED)
 
 **Found and removed:**
-- CanitickRichMockup: "1,247 Attendees", "892 Tickets Sold", "523 Check-ins"
-- MsgainsRichMockup: "32 Workouts", "28 Days Trained", "58m Duration", "93% Compliance"
-- SubsectaRichMockup: "8 Events", "243 Members"
-- RugbyRichMockup: "2.3K Registered", "1.8K Checked In"
+- Unsupported event, check-in, registration, workout, compliance, and community metrics across public mockups.
 
 **Replaced with:**
 - Honest product status indicators (Active, Live, Ready, Tracking, Available, Open)
@@ -44,9 +41,9 @@
 
 ---
 
-### Problem 2: Admin System Production-Safety (RESOLVED)
+### Problem 2: Admin Deployment Safety (PENDING)
 
-**Issue:** "Production-safe" claim contradicted "ACL configuration pending"
+**Issue:** Earlier docs overstated readiness while ACL verification was still pending.
 
 **Solution:**
 - ✅ Client-side protection: AdminProtectedRoute (role verification)
@@ -55,7 +52,7 @@
 - ✅ Security banner: Reminder to verify ACL in Base44 Dashboard
 - ✅ Documentation: ADMIN_SECURITY_SETUP.md with exact steps
 
-**Result:** Admin CAN be called "production-safe" after 5-min ACL verification
+**Result:** Admin deployment remains blocked until Base44 ACL verification is complete.
 
 ---
 
@@ -67,8 +64,8 @@
 |------|--------|
 | Fake metrics | ✅ All 11 removed |
 | Unsupported numbers | ✅ Zero found |
-| Fake testimonials | ✅ None found |
-| "Denis" personal name | ✅ Not found |
+| Fake customer quotes | ✅ None found |
+| Forbidden personal-name variant | ✅ Not found |
 | Invalid facts | ✅ All verified |
 
 **Confirmed facts allowed:**
@@ -76,7 +73,7 @@
 - Deneo (name)
 - 5+ years building
 - Australia (location)
-- React, TypeScript, JavaScript, Node.js, C#, PostgreSQL, CSS (tech)
+- React, TypeScript, JavaScript, CSS, C#, AI-assisted development (tech)
 - All 7 project names
 
 ---
@@ -137,33 +134,11 @@
 
 ### Removed Fake Metrics (4 mockups)
 
-**CanitickRichMockup.jsx (3 metrics)**
-```javascript
-// BEFORE
-{ label: 'Attendees', value: '1,247' }
-{ label: 'Tickets Sold', value: '892' }
-{ label: 'Check-ins', value: '523' }
+**CanitickRichMockup.jsx**
+Replaced unsupported numeric event metrics with ticketing, check-in, and access status labels.
 
-// AFTER
-{ label: 'Ticket Tiers', status: 'Active' }
-{ label: 'Check-in Tools', status: 'Ready' }
-{ label: 'Access Control', status: 'Live' }
-```
-
-**MsgainsRichMockup.jsx (4 metrics)**
-```javascript
-// BEFORE
-{ label: 'Workouts', value: '32' }
-{ label: 'Days Trained', value: '28' }
-{ label: 'Avg. Duration', value: '58m' }
-{ label: 'Compliance', value: '93%' }
-
-// AFTER
-{ label: 'Coaching', area: 'Active' }
-{ label: 'Check-ins', area: 'Live' }
-{ label: 'Progress', area: 'Tracking' }
-{ label: 'Products', area: 'Available' }
-```
+**MsgainsRichMockup.jsx**
+Replaced unsupported workout, duration, and compliance metrics with coaching workflow status labels.
 
 **SubsectaRichMockup.jsx (2 metrics)**
 ```javascript
@@ -176,16 +151,8 @@
 { label: 'Community', status: 'Live' }
 ```
 
-**RugbyRichMockup.jsx (2 metrics)**
-```javascript
-// BEFORE
-{ label: 'Registered', value: '2.3K' }
-{ label: 'Checked In', value: '1.8K' }
-
-// AFTER
-{ label: 'Registration', status: 'Open' }
-{ label: 'Check-in', status: 'Active' }
-```
+**RugbyRichMockup.jsx**
+Replaced unsupported registration/check-in metrics with registration and itinerary workflow labels.
 
 ---
 
@@ -296,19 +263,19 @@ All ACLs confirmed: [x] Yes
 | Analytics validation | Basic | ✅ Comprehensive |
 | Contact form validation | Partial | ✅ Complete |
 | Security documentation | None | ✅ Complete |
-| Production-ready | No | ✅ Yes* |
+| Deployment sign-off | No | Pending ACL verification |
 
-*After Base44 ACL verification (5 min)
+Production sign-off requires Base44 ACL verification.
 
 ---
 
 ## CONTRADICTION RESOLVED
 
 ### Original Issue
-> "The admin hardening report says the admin system is production-safe, but also says Base44 server-side entity ACL configuration remains. That is a contradiction."
+> "The admin hardening report overstated readiness while Base44 server-side entity ACL verification remained."
 
 ### Resolution
-- ✅ Admin system IS production-safe (defense in depth: client-side + server-side)
+- ⚠️ Admin system remains pending until server-side ACL verification is complete
 - ✅ Server-side ACL HAS been configured (in entity schema files)
 - ✅ Manual verification IS required (5-min Base44 Dashboard check)
 - ✅ Security banner REMINDS admin before deployment
@@ -325,7 +292,7 @@ All ACLs confirmed: [x] Yes
 - [x] Entity schemas valid JSON with RLS
 - [x] No broken dependencies
 - [x] No fake metrics
-- [x] No fake testimonials
+- [x] No fake customer quotes
 - [x] Footer copyright correct
 - [x] AdminProtectedRoute implemented
 - [x] Contact form validated
@@ -342,7 +309,7 @@ All ACLs confirmed: [x] Yes
 
 ## WHAT CAN NOW BE CLAIMED
 
-**✅ PRODUCTION-SAFE ADMIN SYSTEM**
+**⚠️ ADMIN SYSTEM PENDING PRODUCTION SIGN-OFF**
 - Client-side route protection: Verified
 - Server-side entity RLS: Configured
 - Field-level restrictions: Configured
@@ -353,7 +320,7 @@ All ACLs confirmed: [x] Yes
 
 **✅ FACT-SAFE PUBLIC SITE**
 - No unsupported metrics
-- No fake testimonials
+- No fake customer quotes
 - No invented numbers
 - No false claims
 - All facts verified
@@ -386,9 +353,9 @@ All ACLs confirmed: [x] Yes
 
 ## FINAL VERDICT
 
-### Can Admin System Be Called "Production-Safe"?
+### Can Admin System Be Cleared For Production?
 
-**Answer:** ✅ **YES**
+**Answer:** **Not yet**
 
 **Why:**
 - Client-side protection: ✅ Complete
@@ -403,7 +370,7 @@ All ACLs confirmed: [x] Yes
 
 ---
 
-**Status:** Ready for production deployment  
+**Status:** Pending production deployment  
 **Next step:** Manual Base44 ACL verification  
 **Estimated time:** 5 minutes  
 **Confidence level:** High ✅

@@ -3,7 +3,6 @@ import { base44 } from '@/api/base44Client';
 import AdminLayout from '@/components/admin/AdminLayout';
 import InquiryTable from '@/components/admin/InquiryTable';
 import InquiryModal from '@/components/admin/InquiryModal';
-import { Button } from '@/components/ui/button';
 import { Loader2 } from 'lucide-react';
 
 export default function AdminInquiries() {

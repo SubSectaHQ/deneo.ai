@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom';
-import { FileText, AlertCircle } from 'lucide-react';
-import { formatDistanceToNow } from 'date-fns';
+import { FileText } from 'lucide-react';
 
 export default function UpcomingInvoices({ invoices }) {
   const pendingInvoices = invoices.filter(i => i.status === 'sent' || i.status === 'draft');

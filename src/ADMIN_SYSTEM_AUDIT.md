@@ -1,7 +1,7 @@
 # DENEO.AI Admin System Security & Data Integrity Audit
 
 **Audit Date:** 2026-06-04  
-**Status:** HARDENING PASS COMPLETE  
+**Status:** HARDENING PASS COMPLETE | SERVER-SIDE ACL VERIFICATION REQUIRED  
 **Risk Level:** MEDIUM → LOW (after fixes)
 
 ---
@@ -239,7 +239,7 @@ const sanitizeMetadata = (metadata = {}) => {
 - [x] Public inquiry form doesn't expose admin data
 - [x] Invoice/Client data never on public pages
 - [x] Admin navigation absent from public site
-- [x] No "Denis" text remaining
+- [x] No forbidden personal-name variant remaining
 - [x] No fake metrics or invented data
 
 ### ✅ Data Integrity
@@ -320,4 +320,4 @@ const sanitizeMetadata = (metadata = {}) => {
 
 **Audit conducted by:** Base44 Assistant  
 **Audit scope:** Admin system security, data integrity, workflow validation  
-**Conclusion:** Ready for production use with noted limitations documented above.
+**Conclusion:** Not ready for production until Base44 server-side entity ACLs are verified.

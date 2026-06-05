@@ -1,7 +1,7 @@
 # DENEO.AI — Fact-Safety Validation Report
 
 **Date:** 2026-06-04  
-**Status:** ✅ FACT-SAFE | ✅ SECURITY HARDENED | ✅ PRODUCTION-READY (with server-side ACL verification)
+**Status:** FACT-SAFE | SECURITY HARDENED | SERVER-SIDE ACL VERIFICATION REQUIRED
 
 ---
 
@@ -13,19 +13,12 @@ Scanned entire public site and admin mockups for unsupported facts, invented num
 
 ### Fake Metrics REMOVED
 
-| Location | Fake Metric | Replacement | Status |
-|----------|-------------|-------------|--------|
-| CanitickRichMockup | "1,247 Attendees" | "Ticket Tiers - Active" | ✅ FIXED |
-| CanitickRichMockup | "892 Tickets Sold" | "Check-in Tools - Ready" | ✅ FIXED |
-| CanitickRichMockup | "523 Check-ins" | "Access Control - Live" | ✅ FIXED |
-| MsgainsRichMockup | "32 Workouts" | "Coaching - Active" | ✅ FIXED |
-| MsgainsRichMockup | "28 Days Trained" | "Check-ins - Live" | ✅ FIXED |
-| MsgainsRichMockup | "58m Avg. Duration" | "Progress - Tracking" | ✅ FIXED |
-| MsgainsRichMockup | "93% Compliance" | "Products - Available" | ✅ FIXED |
-| SubsectaRichMockup | "8 Events" | "Events - Active" | ✅ FIXED |
-| SubsectaRichMockup | "243 Members" | "Community - Live" | ✅ FIXED |
-| RugbyRichMockup | "2.3K Registered" | "Registration - Open" | ✅ FIXED |
-| RugbyRichMockup | "1.8K Checked In" | "Check-in - Active" | ✅ FIXED |
+| Location | Issue | Replacement | Status |
+|----------|-------|-------------|--------|
+| CanitickRichMockup | Unsupported event counts | Ticketing, check-in, and access status labels | FIXED |
+| MsgainsRichMockup | Unsupported workout/compliance metrics | Coaching, check-ins, progress, and products status labels | FIXED |
+| SubsectaRichMockup | Unsupported community counts | Events and community status labels | FIXED |
+| RugbyRichMockup | Unsupported registration/check-in counts | Registration and check-in status labels | FIXED |
 
 ### Verified Confirmed Facts
 
@@ -35,7 +28,7 @@ Scanned entire public site and admin mockups for unsupported facts, invented num
 - ✅ Years building: 5+
 - ✅ Location: Australia
 - ✅ Status: Available for new projects
-- ✅ Tech stack: React, TypeScript, JavaScript, Node.js, C#, PostgreSQL, CSS, Cloud infrastructure
+- ✅ Tech stack: React, TypeScript, JavaScript, CSS, C#, AI-assisted development
 
 **Project names (all confirmed):**
 - ✅ CANITICK.IT
@@ -48,13 +41,13 @@ Scanned entire public site and admin mockups for unsupported facts, invented num
 
 ### Fake Content NOT Found
 
-- ❌ No "Denis" personal name found
-- ❌ No fake testimonials
-- ❌ No invented revenue numbers
+- ❌ No forbidden personal-name variant found
+- ❌ No fake customer quotes found
+- ❌ No invented financial numbers
 - ❌ No fake user counts
-- ❌ No uptime/performance claims
-- ❌ No "enterprise customer" claims
-- ❌ No "millions of users" claims
+- ❌ No availability/performance claims
+- ❌ No unsupported customer-segment claims
+- ❌ No large-scale usage claims
 - ❌ No arbitrary percentages or metrics
 
 ### UI Remains Visually Rich
@@ -269,11 +262,11 @@ Status: ✅ CORRECT
 ### Text Search Results
 
 ```
-✅ "Denis" — Not found (0 occurrences)
+✅ Forbidden personal-name variant — Not found
 ✅ "fake" metrics — All removed
 ✅ "4200 tickets" — Removed
-✅ "10k users" — Not found
-✅ "revenue" (unsupported) — Not found
+✅ Unsupported user-count claims — Not found
+✅ Unsupported financial metrics — Not found
 ✅ "attendees" (numeric) — Removed
 ✅ Testimonials (unverified) — Not found
 ```
@@ -298,7 +291,7 @@ Status: ✅ CORRECT
 
 **Component:** AdminSecurityBanner
 
-**Message:** "Server-side entity permissions have been configured. Admin access is protected at both client and server levels. Verify ACL rules in Base44 Dashboard before production deployment."
+**Message:** "Server-side entity permissions must be verified in Base44 before production deployment. Admin routes are client-gated, but entity ACLs remain the source of truth."
 
 **Style:** Amber warning, non-dismissible, appears on every admin page load
 
@@ -315,7 +308,7 @@ Status: ✅ CORRECT
 | Contact form safety | Partial | Complete validation | ✅ HARDENED |
 | Analytics validation | Basic | Comprehensive | ✅ HARDENED |
 | UI visual quality | Rich | Rich (improved) | ✅ MAINTAINED |
-| Production-ready | No | Yes (with ACL verification) | ✅ APPROVED |
+| Deployment sign-off | No | Pending ACL verification | PENDING |
 
 ---
 
@@ -338,7 +331,7 @@ Status: ✅ CORRECT
 
 - [x] All fake metrics removed
 - [x] All unsupported facts removed
-- [x] No "Denis" personal name found
+- [x] No forbidden personal-name variant found
 - [x] Footer copyright correct
 - [x] AdminProtectedRoute implemented
 - [x] Entity RLS rules defined
@@ -354,11 +347,11 @@ Status: ✅ CORRECT
 
 ---
 
-## PRODUCTION-SAFETY VERDICT
+## DEPLOYMENT SAFETY VERDICT
 
-### Can Admin System Be Called "Production-Safe"?
+### Can Admin System Be Cleared For Production?
 
-**SHORT ANSWER:** ✅ YES, pending manual server-side ACL verification
+**SHORT ANSWER:** No. Treat as pending until manual server-side ACL verification is complete.
 
 **EXPLANATION:**
 - Client-side protection: ✅ Complete and tested
@@ -388,7 +381,7 @@ DENEO.AI admin system has been hardened against:
 - ❌ Invalid inquiry data (contact form validated + FLS)
 - ❌ Malicious analytics (metadata sanitized)
 
-**Status:** Ready for production use after 5-minute Base44 ACL verification.
+**Status:** Production remains blocked until Base44 ACL verification is complete.
 
 ---
 

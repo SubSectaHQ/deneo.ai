@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
-import { trackPageView, trackProjectView } from '@/lib/analytics';
+import { trackPageView } from '@/lib/analytics';
 import GlobalLayout from '../components/layout/GlobalLayout';
 import PremiumCTASection from '@/components/sections/PremiumCTASection';
 import CanitickRichMockup from '@/components/showcase/CanitickRichMockup';
@@ -148,7 +148,7 @@ export default function Systems() {
               Honest status.
             </h1>
             <p className="mt-6 text-lg text-[#94A3B8] leading-relaxed max-w-2xl font-light">
-              A mix of live production systems and active builds. Each one is a real platform with real users.
+              A curated look at portfolio systems and active product builds, shown with honest status and grounded descriptions.
             </p>
           </motion.div>
 

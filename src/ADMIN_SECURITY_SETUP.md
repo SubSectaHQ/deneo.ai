@@ -133,7 +133,7 @@ If the Base44 platform does not support entity-level ACL configuration via the D
 2. **Field-level validation** to prevent `status` injection on public Inquiry creates
 3. **Event-level hooks** to validate analytics metadata before write
 
-As a temporary workaround (not production-safe):
+As a temporary workaround (not suitable for production):
 - Implement backend functions that act as validation gatekeepers
 - All entity writes must go through a backend function, not direct SDK calls
 - Backend functions verify user role and data integrity
@@ -195,7 +195,7 @@ Base44 Account: _______________
 - [ ] SiteAnalytics entity ACL configured
 - [ ] All verification tests passed
 - [ ] Admin banner appears in /admin
-- [ ] Ready for production
+- [ ] Production sign-off complete
 
 ---
 
@@ -219,4 +219,4 @@ Base44 Account: _______________
 
 **Status Summary:** ✅ Client-side hardened | ⚠️ Server-side pending
 
-**Production-Safe:** Only after server-side ACL is confirmed ✓
+**Production Sign-Off:** Only after server-side ACL is confirmed

@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Menu, X } from 'lucide-react';
+import { Menu, X, Search } from 'lucide-react';
 
 const navLinks = [
   { label: 'Projects', href: '/systems' },
@@ -9,7 +9,9 @@ const navLinks = [
   { label: 'Contact', href: '/contact' },
 ];
 
-export default function NavBar() {
+const isMac = typeof navigator !== 'undefined' && /mac|iphone|ipad|ipod/i.test(navigator.platform || navigator.userAgent);
+
+export default function NavBar({ onOpenCommand }) {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const location = useLocation();
@@ -61,6 +63,35 @@ export default function NavBar() {
               );
             })}
           </nav>
+
+          {/* Command menu trigger — desktop */}
+          {onOpenCommand && (
+            <button
+              onClick={onOpenCommand}
+              aria-label="Open command menu"
+              className="hidden md:flex items-center gap-2 rounded-md border border-[rgba(59,130,246,0.18)]
+                         bg-[rgba(59,130,246,0.05)] px-2.5 py-1.5 text-[#64748B]
+                         hover:border-[rgba(0,212,255,0.4)] hover:text-cyan-accent transition-colors duration-200 group"
+            >
+              <Search className="w-3.5 h-3.5" />
+              <span className="font-mono text-[10px] tracking-widest uppercase">Search</span>
+              <kbd className="font-mono text-[10px] tracking-widest rounded border border-[rgba(59,130,246,0.2)]
+                              bg-[rgba(59,130,246,0.06)] px-1 leading-relaxed group-hover:border-[rgba(0,212,255,0.3)] transition-colors">
+                {isMac ? '⌘' : 'Ctrl'} K
+              </kbd>
+            </button>
+          )}
+
+          {/* Command menu trigger — mobile */}
+          {onOpenCommand && (
+            <button
+              onClick={onOpenCommand}
+              aria-label="Open command menu"
+              className="md:hidden text-[#94A3B8] hover:text-white transition-colors p-1"
+            >
+              <Search className="w-5 h-5" />
+            </button>
+          )}
 
           {/* Mobile menu button */}
           <button
