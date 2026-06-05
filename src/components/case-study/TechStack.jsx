@@ -15,11 +15,11 @@ export default function TechStack({ techStack }) {
         <span className="font-mono text-[11px] text-[#475569] tracking-widest uppercase block mb-6">
           Technologies Used
         </span>
-        <div className="flex flex-wrap gap-2">
+        <div className="grid gap-2 sm:grid-cols-2 md:grid-cols-3">
           {techStack.map((tech, i) => (
             <span
               key={i}
-              className="px-3 py-1.5 rounded-md border border-[rgba(59,130,246,0.15)] bg-[#070B18] text-xs text-[#94A3B8] font-mono"
+              className="border border-[rgba(59,130,246,0.15)] bg-[#070B18] px-3 py-3 text-xs text-[#94A3B8] font-mono"
             >
               {tech}
             </span>

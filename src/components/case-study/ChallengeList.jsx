@@ -15,7 +15,7 @@ export default function ChallengeList({ challenges }) {
         <span className="font-mono text-[11px] text-[#475569] tracking-widest uppercase block mb-8">
           Technical Challenges
         </span>
-        <div className="space-y-6">
+        <div className="grid gap-4">
           {challenges.map((c, i) => (
             <motion.div
               key={i}
@@ -23,10 +23,15 @@ export default function ChallengeList({ challenges }) {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.4, delay: i * 0.07 }}
-              className="pl-5 border-l-2 border-[rgba(59,130,246,0.25)]"
+              className="grid gap-4 border border-amber-400/15 bg-amber-400/[0.035] p-5 md:grid-cols-[6rem_1fr]"
             >
-              <h3 className="text-sm font-semibold text-white mb-1.5">{c.title}</h3>
-              <p className="text-sm text-[#64748B] leading-relaxed">{c.desc}</p>
+              <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-amber-300">
+                Challenge {String(i + 1).padStart(2, '0')}
+              </span>
+              <div>
+                <h3 className="text-sm font-semibold text-white mb-1.5">{c.title}</h3>
+                <p className="text-sm text-[#64748B] leading-relaxed">{c.desc}</p>
+              </div>
             </motion.div>
           ))}
         </div>

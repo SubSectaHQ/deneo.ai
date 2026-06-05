@@ -31,7 +31,7 @@ export default function RoadmapList({ roadmap }) {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.4, delay: i * 0.06 }}
-                className="flex items-start gap-4 p-4 rounded-lg border border-[rgba(59,130,246,0.08)] bg-[#070B18]"
+                className="flex items-start gap-4 border border-[rgba(59,130,246,0.10)] bg-[#070B18] p-4"
               >
                 <span className={`mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0 ${cfg.dot}`} />
                 <div className="flex-1 min-w-0">

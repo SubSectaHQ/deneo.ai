@@ -23,9 +23,11 @@ export default function FeatureList({ features }) {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.4, delay: i * 0.05 }}
-              className="p-5 rounded-lg border border-[rgba(59,130,246,0.1)] bg-[#070B18]"
+              className="group relative min-h-40 overflow-hidden border border-[rgba(59,130,246,0.14)] bg-[#070B18]/90 p-5 transition-colors hover:border-cyan-400/25"
             >
-              <h3 className="text-sm font-semibold text-white mb-2">{f.title}</h3>
+              <span className="absolute left-0 top-0 h-full w-px bg-gradient-to-b from-cyan-400/60 to-transparent opacity-0 transition-opacity group-hover:opacity-100" />
+              <span className="font-mono text-[9px] text-[#475569] tracking-widest">{String(i + 1).padStart(2, '0')}</span>
+              <h3 className="text-sm font-semibold text-white mt-4 mb-2">{f.title}</h3>
               <p className="text-xs text-[#64748B] leading-relaxed">{f.desc}</p>
             </motion.div>
           ))}
