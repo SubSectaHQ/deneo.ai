@@ -79,9 +79,9 @@ module.exports = {
         },
       },
       fontFamily: {
-        heading: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        heading: ['Syne', 'ui-sans-serif', 'system-ui', 'sans-serif'],
         body: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-        display: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        display: ['Syne', 'ui-sans-serif', 'system-ui', 'sans-serif'],
         mono: ['JetBrains Mono', 'ui-monospace', 'Courier New', 'monospace'],
       },
       fontSize: {
