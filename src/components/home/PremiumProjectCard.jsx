@@ -1,17 +1,14 @@
-import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
+import SpotlightCard from '@/components/ui/SpotlightCard';
 
 export default function PremiumProjectCard({ project, accentColor, accentBg, mockup: Mockup, index }) {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-80px' }}
-      transition={{ delay: index * 0.12, duration: 0.6 }}
-      className={`group relative overflow-hidden border bg-gradient-to-br from-[rgba(255,255,255,0.04)] to-[rgba(255,255,255,0.01)] backdrop-blur-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl ${accentBg}`}
+    <SpotlightCard
+      index={index}
+      className={`group overflow-hidden border bg-gradient-to-br from-[rgba(255,255,255,0.04)] to-[rgba(255,255,255,0.01)] backdrop-blur-lg hover:shadow-2xl ${accentBg}`}
     >
-      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/40 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+      <div className="absolute inset-x-0 top-0 z-30 h-px bg-gradient-to-r from-transparent via-white/40 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
 
       <div className="relative aspect-video overflow-hidden border-b border-white/10 bg-gradient-to-b from-[#070B18] to-[#050A14]">
         {Mockup && <Mockup />}
@@ -65,6 +62,6 @@ export default function PremiumProjectCard({ project, accentColor, accentBg, moc
           </Link>
         </div>
       </div>
-    </motion.div>
+    </SpotlightCard>
   );
 }
