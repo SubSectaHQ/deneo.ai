@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { base44 } from '@/api/base44Client';
 import AdminLayout from '@/components/admin/AdminLayout';
 import AnalyticsCharts from '@/components/admin/AnalyticsCharts';
+import AdminPageHeader from '@/components/admin/AdminPageHeader';
 import { Loader2 } from 'lucide-react';
 
 export default function AdminAnalytics() {
@@ -32,15 +33,22 @@ export default function AdminAnalytics() {
     );
   }
 
+  const safeAnalytics = analytics || [];
+
   return (
     <AdminLayout>
       <div className="space-y-6">
-        <div>
-          <h1 className="text-4xl font-black text-white tracking-tight mb-2">Analytics</h1>
-          <p className="text-[#94A3B8]">Track website engagement and user behavior.</p>
-        </div>
+        <AdminPageHeader
+          title="Analytics"
+          description="Inspect public website events captured through the safe analytics tracker."
+          meta={[
+            { label: 'Events', value: safeAnalytics.length },
+            { label: 'Types', value: new Set(safeAnalytics.map(event => event.eventType)).size },
+            { label: 'Pages', value: new Set(safeAnalytics.map(event => event.page)).size },
+          ]}
+        />
 
-        {analytics && <AnalyticsCharts events={analytics} />}
+        <AnalyticsCharts events={safeAnalytics} />
       </div>
     </AdminLayout>
   );

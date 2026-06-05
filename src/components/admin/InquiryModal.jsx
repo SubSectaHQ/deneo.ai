@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { X } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+import { Building2, Briefcase, Mail, MessageSquareText, Save, X } from 'lucide-react';
+import AdminStatusPill from '@/components/admin/AdminStatusPill';
 
 export default function InquiryModal({ inquiry, onClose, onUpdate }) {
   const [status, setStatus] = useState(inquiry.status);
@@ -8,64 +8,96 @@ export default function InquiryModal({ inquiry, onClose, onUpdate }) {
 
   const handleSave = async () => {
     setIsSubmitting(true);
-    await onUpdate(inquiry.id, { status });
-    setIsSubmitting(false);
+    try {
+      await onUpdate(inquiry.id, { status });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
-      <div className="bg-[#070B18] border border-[rgba(59,130,246,0.1)] rounded-2xl max-w-2xl w-full max-h-96 overflow-y-auto">
-        <div className="flex items-center justify-between p-6 border-b border-[rgba(59,130,246,0.1)]">
-          <h2 className="text-2xl font-black text-white">Inquiry Details</h2>
-          <button onClick={onClose} className="text-[#94A3B8] hover:text-white">
-            <X className="w-5 h-5" />
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#020617]/80 p-4 backdrop-blur-sm">
+      <div className="relative max-h-[92vh] w-full max-w-4xl overflow-hidden border border-cyan-400/15 bg-[#07111F] shadow-2xl shadow-black/40">
+        <div className="absolute inset-0 grid-bg opacity-10" />
+        <div className="relative flex items-start justify-between gap-4 border-b border-[rgba(59,130,246,0.1)] p-6">
+          <div>
+            <p className="font-mono text-[10px] font-black uppercase tracking-[0.24em] text-cyan-300">Inquiry Record</p>
+            <h2 className="mt-2 text-2xl font-black tracking-normal text-white">{inquiry.name}</h2>
+            <p className="mt-1 text-sm text-[#94A3B8]">{inquiry.email}</p>
+          </div>
+          <button
+            type="button"
+            onClick={onClose}
+            className="border border-white/10 p-2 text-[#94A3B8] transition-colors hover:border-cyan-400/30 hover:text-white"
+            aria-label="Close inquiry details"
+          >
+            <X className="h-5 w-5" />
           </button>
         </div>
 
-        <div className="p-6 space-y-4">
-          <div>
-            <label className="block text-sm font-semibold text-[#94A3B8] mb-2">Name</label>
-            <p className="text-white">{inquiry.name}</p>
+        <div className="relative max-h-[calc(92vh-11rem)] overflow-y-auto p-6">
+          <div className="grid gap-4 md:grid-cols-3">
+            <div className="border border-white/10 bg-white/[0.035] p-4">
+              <Mail className="h-4 w-4 text-cyan-300" />
+              <p className="mt-3 font-mono text-[9px] uppercase tracking-[0.2em] text-[#64748B]">Email</p>
+              <a href={`mailto:${inquiry.email}`} className="mt-1 block truncate text-sm font-semibold text-white hover:text-cyan-200">
+                {inquiry.email}
+              </a>
+            </div>
+            <div className="border border-white/10 bg-white/[0.035] p-4">
+              <Building2 className="h-4 w-4 text-emerald-300" />
+              <p className="mt-3 font-mono text-[9px] uppercase tracking-[0.2em] text-[#64748B]">Organisation</p>
+              <p className="mt-1 truncate text-sm font-semibold text-white">{inquiry.organisation || '-'}</p>
+            </div>
+            <div className="border border-white/10 bg-white/[0.035] p-4">
+              <Briefcase className="h-4 w-4 text-amber-300" />
+              <p className="mt-3 font-mono text-[9px] uppercase tracking-[0.2em] text-[#64748B]">Project Type</p>
+              <p className="mt-1 truncate text-sm font-semibold capitalize text-white">{inquiry.projectType?.replace('_', ' ') || '-'}</p>
+            </div>
           </div>
 
-          <div>
-            <label className="block text-sm font-semibold text-[#94A3B8] mb-2">Organisation</label>
-            <p className="text-white">{inquiry.organisation || '-'}</p>
+          <div className="mt-5 border border-cyan-400/15 bg-cyan-400/[0.045] p-5">
+            <div className="mb-3 flex items-center gap-2">
+              <MessageSquareText className="h-4 w-4 text-cyan-300" />
+              <p className="font-mono text-[10px] font-black uppercase tracking-[0.2em] text-cyan-200">Brief</p>
+            </div>
+            <p className="whitespace-pre-wrap text-sm leading-relaxed text-white">{inquiry.brief || 'No brief supplied.'}</p>
           </div>
 
-          <div>
-            <label className="block text-sm font-semibold text-[#94A3B8] mb-2">Project Type</label>
-            <p className="text-white capitalize">{inquiry.projectType?.replace('_', ' ')}</p>
-          </div>
-
-          <div>
-            <label className="block text-sm font-semibold text-[#94A3B8] mb-2">Brief</label>
-            <p className="text-white text-sm leading-relaxed">{inquiry.brief}</p>
-          </div>
-
-          <div>
-            <label className="block text-sm font-semibold text-[#94A3B8] mb-2">Status</label>
+          <div className="mt-5 grid gap-4 md:grid-cols-[1fr_auto] md:items-end">
+            <label>
+              <span className="mb-2 block text-sm font-semibold text-[#94A3B8]">Status</span>
             <select
               value={status}
               onChange={(e) => setStatus(e.target.value)}
-              className="w-full bg-[rgba(59,130,246,0.1)] border border-[rgba(59,130,246,0.2)] rounded-lg px-4 py-2 text-white"
+                className="h-11 w-full border border-[rgba(59,130,246,0.2)] bg-[#0B1220] px-4 text-white outline-none focus:border-cyan-300/40"
             >
               <option value="new">New</option>
               <option value="read">Read</option>
               <option value="responded">Responded</option>
             </select>
+            </label>
+            <AdminStatusPill status={status} className="h-11 justify-center px-4" />
           </div>
         </div>
 
-        <div className="flex gap-3 p-6 border-t border-[rgba(59,130,246,0.1)]">
-          <Button variant="outline" onClick={onClose}>Cancel</Button>
-          <Button
+        <div className="relative flex justify-end gap-3 border-t border-[rgba(59,130,246,0.1)] bg-[#07111F] p-5">
+          <button
+            type="button"
+            onClick={onClose}
+            className="border border-white/10 px-4 py-2.5 text-sm font-semibold text-[#94A3B8] transition-colors hover:border-white/20 hover:text-white"
+          >
+            Cancel
+          </button>
+          <button
+            type="button"
             onClick={handleSave}
             disabled={isSubmitting}
-            className="bg-cyan-500 text-[#050A14] hover:bg-cyan-400"
+            className="inline-flex items-center gap-2 border border-cyan-300/30 bg-cyan-300 px-4 py-2.5 text-sm font-black text-[#050A14] transition-colors hover:bg-cyan-200 disabled:cursor-not-allowed disabled:opacity-60"
           >
+            <Save className="h-4 w-4" />
             {isSubmitting ? 'Saving...' : 'Save'}
-          </Button>
+          </button>
         </div>
       </div>
     </div>

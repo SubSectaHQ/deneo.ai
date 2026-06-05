@@ -3,7 +3,7 @@ import { base44 } from '@/api/base44Client';
 import AdminLayout from '@/components/admin/AdminLayout';
 import InvoiceTable from '@/components/admin/InvoiceTable';
 import InvoiceModal from '@/components/admin/InvoiceModal';
-import { Button } from '@/components/ui/button';
+import AdminPageHeader from '@/components/admin/AdminPageHeader';
 import { Plus, Loader2 } from 'lucide-react';
 
 export default function AdminInvoices() {
@@ -59,19 +59,25 @@ export default function AdminInvoices() {
   return (
     <AdminLayout>
       <div className="space-y-6">
-        <div className="flex items-center justify-between">
-          <div>
-            <h1 className="text-4xl font-black text-white tracking-tight mb-2">Invoices</h1>
-            <p className="text-[#94A3B8]">Create and track invoices for projects.</p>
-          </div>
-          <Button
-            onClick={() => setShowForm(true)}
-            className="bg-cyan-500 text-[#050A14] hover:bg-cyan-400"
-          >
-            <Plus className="w-4 h-4 mr-2" />
-            New Invoice
-          </Button>
-        </div>
+        <AdminPageHeader
+          title="Invoices"
+          description="Create, review, and update project billing records without mixing public portfolio content into private ops."
+          meta={[
+            { label: 'Loaded', value: invoices.length },
+            { label: 'Pending', value: invoices.filter(i => i.status === 'sent' || i.status === 'draft').length },
+            { label: 'Paid', value: invoices.filter(i => i.status === 'paid').length },
+          ]}
+          actions={(
+            <button
+              type="button"
+              onClick={() => setShowForm(true)}
+              className="inline-flex items-center justify-center gap-2 border border-cyan-300/30 bg-cyan-300 px-4 py-3 text-sm font-black text-[#050A14] transition-colors hover:bg-cyan-200"
+            >
+              <Plus className="h-4 w-4" />
+              New Invoice
+            </button>
+          )}
+        />
 
         <InvoiceTable invoices={invoices} onSelectInvoice={setSelectedInvoice} />
       </div>

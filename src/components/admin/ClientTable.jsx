@@ -1,8 +1,98 @@
-import { ChevronRight } from 'lucide-react';
+import { useMemo, useState } from 'react';
+import { ChevronRight, Search, SlidersHorizontal, Users } from 'lucide-react';
+import AdminStatusPill from '@/components/admin/AdminStatusPill';
+
+const formatCurrency = (value) => `$${Number(value || 0).toLocaleString()}`;
 
 export default function ClientTable({ clients, onSelectClient }) {
+  const [query, setQuery] = useState('');
+  const [statusFilter, setStatusFilter] = useState('all');
+
+  const statusOptions = useMemo(() => {
+    const statuses = new Set(clients.map((client) => client.status).filter(Boolean));
+    return ['all', ...Array.from(statuses)];
+  }, [clients]);
+
+  const statusCounts = useMemo(() => (
+    clients.reduce((acc, client) => {
+      const status = client.status || 'unknown';
+      acc[status] = (acc[status] || 0) + 1;
+      return acc;
+    }, { all: clients.length })
+  ), [clients]);
+
+  const filteredClients = useMemo(() => {
+    const search = query.trim().toLowerCase();
+    return clients.filter((client) => {
+      const matchesStatus = statusFilter === 'all' || client.status === statusFilter;
+      const haystack = [
+        client.name,
+        client.company,
+        client.email,
+        client.projectType,
+        client.status,
+        client.notes,
+      ]
+        .filter(Boolean)
+        .join(' ')
+        .toLowerCase();
+      return matchesStatus && (!search || haystack.includes(search));
+    });
+  }, [clients, query, statusFilter]);
+
   return (
-    <div className="bg-[#070B18] border border-[rgba(59,130,246,0.1)] rounded-xl overflow-hidden">
+    <div className="overflow-hidden border border-[rgba(59,130,246,0.12)] bg-[#07111F]/90">
+      <div className="border-b border-[rgba(59,130,246,0.1)] p-4">
+        <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+          <div>
+            <p className="font-mono text-[10px] font-black uppercase tracking-[0.22em] text-cyan-300">Client Registry</p>
+            <p className="mt-1 text-xs text-[#64748B]">
+              Showing {filteredClients.length} of {clients.length}
+            </p>
+          </div>
+          <div className="flex flex-col gap-3 sm:flex-row">
+            <label className="relative min-w-64">
+              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#64748B]" />
+              <input
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+                placeholder="Search clients"
+                className="h-11 w-full border border-white/10 bg-white/[0.04] pl-10 pr-3 text-sm text-white outline-none transition-colors placeholder:text-[#475569] focus:border-cyan-300/40"
+              />
+            </label>
+            <label className="relative">
+              <SlidersHorizontal className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#64748B]" />
+              <select
+                value={statusFilter}
+                onChange={(event) => setStatusFilter(event.target.value)}
+                className="h-11 min-w-44 appearance-none border border-white/10 bg-[#0B1220] pl-10 pr-8 text-sm font-semibold capitalize text-white outline-none transition-colors focus:border-cyan-300/40"
+              >
+                {statusOptions.map((status) => (
+                  <option key={status} value={status}>{status.replace(/_/g, ' ')}</option>
+                ))}
+              </select>
+            </label>
+          </div>
+        </div>
+        <div className="mt-4 flex flex-wrap gap-2">
+          {statusOptions.map((status) => (
+            <button
+              key={status}
+              type="button"
+              onClick={() => setStatusFilter(status)}
+              className={`inline-flex items-center gap-2 border px-3 py-1.5 font-mono text-[10px] font-black uppercase tracking-[0.16em] transition-colors ${
+                statusFilter === status
+                  ? 'border-cyan-300/40 bg-cyan-300/10 text-cyan-100'
+                  : 'border-white/10 bg-white/[0.03] text-[#64748B] hover:border-cyan-300/25 hover:text-white'
+              }`}
+            >
+              {status.replace(/_/g, ' ')}
+              <span className="text-white">{statusCounts[status] || 0}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+
       <div className="overflow-x-auto">
         <table className="w-full">
           <thead>
@@ -16,7 +106,7 @@ export default function ClientTable({ clients, onSelectClient }) {
             </tr>
           </thead>
           <tbody className="divide-y divide-[rgba(59,130,246,0.05)]">
-            {clients.map((client) => (
+            {filteredClients.map((client) => (
               <tr
                 key={client.id}
                 className="hover:bg-[rgba(59,130,246,0.05)] transition-colors cursor-pointer"
@@ -26,19 +116,9 @@ export default function ClientTable({ clients, onSelectClient }) {
                 <td className="px-6 py-4 text-[#94A3B8] text-sm">{client.company || '-'}</td>
                 <td className="px-6 py-4 text-[#94A3B8] text-sm">{client.email}</td>
                 <td className="px-6 py-4">
-                  <span
-                    className={`text-xs font-semibold px-3 py-1 rounded-full capitalize ${
-                      client.status === 'active'
-                        ? 'bg-emerald-500/10 text-emerald-400'
-                        : client.status === 'completed'
-                        ? 'bg-blue-500/10 text-blue-400'
-                        : 'bg-gray-500/10 text-gray-400'
-                    }`}
-                  >
-                    {client.status}
-                  </span>
+                  <AdminStatusPill status={client.status} />
                 </td>
-                <td className="px-6 py-4 text-white font-semibold text-sm">${client.totalValue?.toLocaleString() || '0'}</td>
+                <td className="px-6 py-4 text-white font-semibold text-sm">{formatCurrency(client.totalValue)}</td>
                 <td className="px-6 py-4 text-right">
                   <ChevronRight className="w-4 h-4 text-cyan-400" />
                 </td>
@@ -48,8 +128,12 @@ export default function ClientTable({ clients, onSelectClient }) {
         </table>
       </div>
 
-      {clients.length === 0 && (
-        <div className="p-8 text-center text-[#475569]">No clients found</div>
+      {filteredClients.length === 0 && (
+        <div className="flex flex-col items-center justify-center p-10 text-center">
+          <Users className="h-6 w-6 text-[#475569]" />
+          <p className="mt-3 text-sm font-semibold text-[#94A3B8]">No clients match this view</p>
+          <p className="mt-1 text-xs text-[#475569]">Adjust search or status filters.</p>
+        </div>
       )}
     </div>
   );

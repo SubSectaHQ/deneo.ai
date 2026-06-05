@@ -3,7 +3,7 @@ import { base44 } from '@/api/base44Client';
 import AdminLayout from '@/components/admin/AdminLayout';
 import ClientTable from '@/components/admin/ClientTable';
 import ClientModal from '@/components/admin/ClientModal';
-import { Button } from '@/components/ui/button';
+import AdminPageHeader from '@/components/admin/AdminPageHeader';
 import { Plus, Loader2 } from 'lucide-react';
 
 export default function AdminClients() {
@@ -59,19 +59,25 @@ export default function AdminClients() {
   return (
     <AdminLayout>
       <div className="space-y-6">
-        <div className="flex items-center justify-between">
-          <div>
-            <h1 className="text-4xl font-black text-white tracking-tight mb-2">Clients</h1>
-            <p className="text-[#94A3B8]">View and manage your client database.</p>
-          </div>
-          <Button
-            onClick={() => setShowForm(true)}
-            className="bg-cyan-500 text-[#050A14] hover:bg-cyan-400"
-          >
-            <Plus className="w-4 h-4 mr-2" />
-            Add Client
-          </Button>
-        </div>
+        <AdminPageHeader
+          title="Clients"
+          description="Manage private client records, project status, and relationship context for DENEO.AI operations."
+          meta={[
+            { label: 'Loaded', value: clients.length },
+            { label: 'Leads', value: clients.filter(c => c.status === 'lead').length },
+            { label: 'Active', value: clients.filter(c => c.status === 'active').length },
+          ]}
+          actions={(
+            <button
+              type="button"
+              onClick={() => setShowForm(true)}
+              className="inline-flex items-center justify-center gap-2 border border-cyan-300/30 bg-cyan-300 px-4 py-3 text-sm font-black text-[#050A14] transition-colors hover:bg-cyan-200"
+            >
+              <Plus className="h-4 w-4" />
+              Add Client
+            </button>
+          )}
+        />
 
         <ClientTable clients={clients} onSelectClient={setSelectedClient} />
       </div>

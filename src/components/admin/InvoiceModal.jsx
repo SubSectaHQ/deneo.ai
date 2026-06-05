@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { X } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+import { CalendarDays, DollarSign, FileText, Hash, Save, X } from 'lucide-react';
+import AdminStatusPill from '@/components/admin/AdminStatusPill';
 
 export default function InvoiceModal({ invoice, onClose, onSave, isCreating }) {
   const [formData, setFormData] = useState(
@@ -19,88 +19,104 @@ export default function InvoiceModal({ invoice, onClose, onSave, isCreating }) {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setIsSubmitting(true);
-    if (isCreating) {
-      await onSave(formData);
-    } else {
-      await onSave(invoice.id, formData);
+    try {
+      if (isCreating) {
+        await onSave(formData);
+      } else {
+        await onSave(invoice.id, formData);
+      }
+    } finally {
+      setIsSubmitting(false);
     }
-    setIsSubmitting(false);
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
-      <div className="bg-[#070B18] border border-[rgba(59,130,246,0.1)] rounded-2xl max-w-2xl w-full max-h-96 overflow-y-auto">
-        <div className="flex items-center justify-between p-6 border-b border-[rgba(59,130,246,0.1)]">
-          <h2 className="text-2xl font-black text-white">{isCreating ? 'New Invoice' : 'Edit Invoice'}</h2>
-          <button onClick={onClose} className="text-[#94A3B8] hover:text-white">
-            <X className="w-5 h-5" />
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#020617]/80 p-4 backdrop-blur-sm">
+      <div className="relative max-h-[92vh] w-full max-w-4xl overflow-hidden border border-cyan-400/15 bg-[#07111F] shadow-2xl shadow-black/40">
+        <div className="absolute inset-0 grid-bg opacity-10" />
+        <div className="relative flex items-start justify-between gap-4 border-b border-[rgba(59,130,246,0.1)] p-6">
+          <div>
+            <p className="font-mono text-[10px] font-black uppercase tracking-[0.24em] text-cyan-300">Invoice Record</p>
+            <h2 className="mt-2 text-2xl font-black tracking-normal text-white">{isCreating ? 'New Invoice' : 'Edit Invoice'}</h2>
+            <p className="mt-1 text-sm text-[#94A3B8]">Project billing state and due-date tracking.</p>
+          </div>
+          <button
+            type="button"
+            onClick={onClose}
+            className="border border-white/10 p-2 text-[#94A3B8] transition-colors hover:border-cyan-400/30 hover:text-white"
+            aria-label="Close invoice modal"
+          >
+            <X className="h-5 w-5" />
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="p-6 space-y-4">
-          <div className="grid md:grid-cols-2 gap-4">
-            <div>
-              <label className="block text-sm font-semibold text-[#94A3B8] mb-2">Invoice #</label>
+        <form onSubmit={handleSubmit} className="relative max-h-[calc(92vh-11rem)] overflow-y-auto p-6">
+          <div className="grid gap-4 md:grid-cols-3">
+            <div className="border border-white/10 bg-white/[0.035] p-4">
+              <Hash className="mb-3 h-4 w-4 text-cyan-300" />
+              <label className="mb-2 block font-mono text-[9px] uppercase tracking-[0.2em] text-[#64748B]">Invoice #</label>
               <input
                 type="text"
                 value={formData.invoiceNumber}
                 onChange={(e) => setFormData({ ...formData, invoiceNumber: e.target.value })}
-                className="w-full bg-[rgba(59,130,246,0.1)] border border-[rgba(59,130,246,0.2)] rounded-lg px-4 py-2 text-white"
+                className="h-11 w-full border border-[rgba(59,130,246,0.2)] bg-[#0B1220] px-3 text-white outline-none focus:border-cyan-300/40"
                 required
               />
             </div>
-            <div>
-              <label className="block text-sm font-semibold text-[#94A3B8] mb-2">Amount ($)</label>
+            <div className="border border-white/10 bg-white/[0.035] p-4">
+              <DollarSign className="mb-3 h-4 w-4 text-emerald-300" />
+              <label className="mb-2 block font-mono text-[9px] uppercase tracking-[0.2em] text-[#64748B]">Amount</label>
               <input
                 type="number"
                 value={formData.amount}
-                onChange={(e) => setFormData({ ...formData, amount: parseFloat(e.target.value) })}
-                className="w-full bg-[rgba(59,130,246,0.1)] border border-[rgba(59,130,246,0.2)] rounded-lg px-4 py-2 text-white"
+                onChange={(e) => setFormData({ ...formData, amount: Number.parseFloat(e.target.value) || 0 })}
+                className="h-11 w-full border border-[rgba(59,130,246,0.2)] bg-[#0B1220] px-3 text-white outline-none focus:border-cyan-300/40"
                 required
               />
             </div>
-          </div>
-
-          <div>
-            <label className="block text-sm font-semibold text-[#94A3B8] mb-2">Project Name</label>
-            <input
-              type="text"
-              value={formData.projectName}
-              onChange={(e) => setFormData({ ...formData, projectName: e.target.value })}
-              className="w-full bg-[rgba(59,130,246,0.1)] border border-[rgba(59,130,246,0.2)] rounded-lg px-4 py-2 text-white"
-              required
-            />
-          </div>
-
-          <div className="grid md:grid-cols-2 gap-4">
-            <div>
-              <label className="block text-sm font-semibold text-[#94A3B8] mb-2">Issue Date</label>
+            <div className="border border-white/10 bg-white/[0.035] p-4">
+              <CalendarDays className="mb-3 h-4 w-4 text-amber-300" />
+              <label className="mb-2 block font-mono text-[9px] uppercase tracking-[0.2em] text-[#64748B]">Issue Date</label>
               <input
                 type="date"
                 value={formData.issueDate}
                 onChange={(e) => setFormData({ ...formData, issueDate: e.target.value })}
-                className="w-full bg-[rgba(59,130,246,0.1)] border border-[rgba(59,130,246,0.2)] rounded-lg px-4 py-2 text-white"
-                required
-              />
-            </div>
-            <div>
-              <label className="block text-sm font-semibold text-[#94A3B8] mb-2">Due Date</label>
-              <input
-                type="date"
-                value={formData.dueDate}
-                onChange={(e) => setFormData({ ...formData, dueDate: e.target.value })}
-                className="w-full bg-[rgba(59,130,246,0.1)] border border-[rgba(59,130,246,0.2)] rounded-lg px-4 py-2 text-white"
+                className="h-11 w-full border border-[rgba(59,130,246,0.2)] bg-[#0B1220] px-3 text-white outline-none focus:border-cyan-300/40"
                 required
               />
             </div>
           </div>
 
-          <div>
-            <label className="block text-sm font-semibold text-[#94A3B8] mb-2">Status</label>
+          <div className="mt-5 grid gap-4 md:grid-cols-[1fr_16rem]">
+            <label>
+              <span className="mb-2 block text-sm font-semibold text-[#94A3B8]">Project Name</span>
+              <input
+                type="text"
+                value={formData.projectName}
+                onChange={(e) => setFormData({ ...formData, projectName: e.target.value })}
+                className="h-11 w-full border border-[rgba(59,130,246,0.2)] bg-[#0B1220] px-4 text-white outline-none focus:border-cyan-300/40"
+                required
+              />
+            </label>
+            <label>
+              <span className="mb-2 block text-sm font-semibold text-[#94A3B8]">Due Date</span>
+              <input
+                type="date"
+                value={formData.dueDate}
+                onChange={(e) => setFormData({ ...formData, dueDate: e.target.value })}
+                className="h-11 w-full border border-[rgba(59,130,246,0.2)] bg-[#0B1220] px-4 text-white outline-none focus:border-cyan-300/40"
+                required
+              />
+            </label>
+          </div>
+
+          <div className="mt-5 grid gap-4 md:grid-cols-[1fr_auto] md:items-end">
+            <label>
+              <span className="mb-2 block text-sm font-semibold text-[#94A3B8]">Status</span>
             <select
               value={formData.status}
               onChange={(e) => setFormData({ ...formData, status: e.target.value })}
-              className="w-full bg-[rgba(59,130,246,0.1)] border border-[rgba(59,130,246,0.2)] rounded-lg px-4 py-2 text-white"
+                className="h-11 w-full border border-[rgba(59,130,246,0.2)] bg-[#0B1220] px-4 text-white outline-none focus:border-cyan-300/40"
             >
               <option value="draft">Draft</option>
               <option value="sent">Sent</option>
@@ -108,17 +124,38 @@ export default function InvoiceModal({ invoice, onClose, onSave, isCreating }) {
               <option value="overdue">Overdue</option>
               <option value="cancelled">Cancelled</option>
             </select>
+            </label>
+            <AdminStatusPill status={formData.status} className="h-11 justify-center px-4" />
           </div>
 
-          <div className="flex gap-3 pt-4 border-t border-[rgba(59,130,246,0.1)]">
-            <Button variant="outline" onClick={onClose}>Cancel</Button>
-            <Button
+          <label className="mt-5 block">
+            <span className="mb-2 flex items-center gap-2 text-sm font-semibold text-[#94A3B8]">
+              <FileText className="h-4 w-4 text-cyan-300" />
+              Notes
+            </span>
+            <textarea
+              value={formData.notes || ''}
+              onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
+              className="h-24 w-full resize-none border border-[rgba(59,130,246,0.2)] bg-[#0B1220] px-4 py-3 text-white outline-none focus:border-cyan-300/40"
+            />
+          </label>
+
+          <div className="mt-6 flex justify-end gap-3 border-t border-[rgba(59,130,246,0.1)] pt-5">
+            <button
+              type="button"
+              onClick={onClose}
+              className="border border-white/10 px-4 py-2.5 text-sm font-semibold text-[#94A3B8] transition-colors hover:border-white/20 hover:text-white"
+            >
+              Cancel
+            </button>
+            <button
               type="submit"
               disabled={isSubmitting}
-              className="bg-cyan-500 text-[#050A14] hover:bg-cyan-400"
+              className="inline-flex items-center gap-2 border border-cyan-300/30 bg-cyan-300 px-4 py-2.5 text-sm font-black text-[#050A14] transition-colors hover:bg-cyan-200 disabled:cursor-not-allowed disabled:opacity-60"
             >
+              <Save className="h-4 w-4" />
               {isSubmitting ? 'Saving...' : 'Save'}
-            </Button>
+            </button>
           </div>
         </form>
       </div>

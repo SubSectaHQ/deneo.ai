@@ -3,6 +3,7 @@ import { base44 } from '@/api/base44Client';
 import AdminLayout from '@/components/admin/AdminLayout';
 import InquiryTable from '@/components/admin/InquiryTable';
 import InquiryModal from '@/components/admin/InquiryModal';
+import AdminPageHeader from '@/components/admin/AdminPageHeader';
 import { Loader2 } from 'lucide-react';
 
 export default function AdminInquiries() {
@@ -47,10 +48,15 @@ export default function AdminInquiries() {
   return (
     <AdminLayout>
       <div className="space-y-6">
-        <div>
-          <h1 className="text-4xl font-black text-white tracking-tight mb-2">Project Inquiries</h1>
-          <p className="text-[#94A3B8]">Manage and track incoming client inquiries.</p>
-        </div>
+        <AdminPageHeader
+          title="Project Inquiries"
+          description="Review incoming project conversations, triage the queue, and keep response state current."
+          meta={[
+            { label: 'Loaded', value: inquiries.length },
+            { label: 'New', value: inquiries.filter(i => i.status === 'new').length },
+            { label: 'Responded', value: inquiries.filter(i => i.status === 'responded').length },
+          ]}
+        />
 
         <InquiryTable inquiries={inquiries} onSelectInquiry={setSelectedInquiry} />
       </div>

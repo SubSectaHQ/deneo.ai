@@ -1,15 +1,17 @@
 import { useMemo } from 'react';
+import { Activity, BarChart3, MousePointerClick, Route } from 'lucide-react';
 import { LineChart, Line, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, PieChart, Pie, Cell } from 'recharts';
 
 export default function AnalyticsCharts({ events }) {
   const analytics = useMemo(() => {
-    // Group by date
     const byDate = {};
     const byPage = {};
     const byEventType = {};
 
     events.forEach((event) => {
-      const date = new Date(event.timestamp).toLocaleDateString();
+      const parsed = new Date(event.timestamp);
+      if (Number.isNaN(parsed.getTime())) return;
+      const date = parsed.toLocaleDateString();
       byDate[date] = (byDate[date] || 0) + 1;
       byPage[event.page] = (byPage[event.page] || 0) + 1;
       byEventType[event.eventType] = (byEventType[event.eventType] || 0) + 1;
@@ -18,23 +20,58 @@ export default function AnalyticsCharts({ events }) {
     return {
       timeline: Object.entries(byDate)
         .map(([date, count]) => ({ date, count }))
-        .sort((a, b) => new Date(a.date) - new Date(b.date))
+        .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime())
         .slice(-30),
       pages: Object.entries(byPage)
         .map(([page, count]) => ({ page, count }))
         .sort((a, b) => b.count - a.count)
         .slice(0, 10),
       events: Object.entries(byEventType).map(([type, count]) => ({ name: type, value: count })),
+      total: events.length,
+      pageCount: Object.keys(byPage).length,
+      eventTypeCount: Object.keys(byEventType).length,
+      topPage: Object.entries(byPage).sort((a, b) => b[1] - a[1])[0]?.[0] || 'No events',
     };
   }, [events]);
 
   const COLORS = ['#00D4FF', '#3B82F6', '#10B981', '#F59E0B', '#F43F5E'];
+  const summaryCards = [
+    { label: 'Events', value: analytics.total, icon: Activity, tone: 'text-cyan-300' },
+    { label: 'Pages', value: analytics.pageCount, icon: Route, tone: 'text-blue-300' },
+    { label: 'Types', value: analytics.eventTypeCount, icon: MousePointerClick, tone: 'text-emerald-300' },
+    { label: 'Top Page', value: analytics.topPage, icon: BarChart3, tone: 'text-amber-300' },
+  ];
+
+  if (events.length === 0) {
+    return (
+      <div className="border border-[rgba(59,130,246,0.12)] bg-[#07111F]/90 p-10 text-center">
+        <Activity className="mx-auto h-7 w-7 text-[#475569]" />
+        <p className="mt-4 text-sm font-semibold text-[#94A3B8]">No analytics events loaded</p>
+        <p className="mt-1 text-xs text-[#475569]">Public events will appear here after the tracker records activity.</p>
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-8">
-      {/* Timeline */}
-      <div className="bg-[#070B18] border border-[rgba(59,130,246,0.1)] rounded-xl p-6">
-        <h2 className="text-xl font-black text-white mb-4">Page Views (Last 30 Days)</h2>
+      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+        {summaryCards.map((card) => (
+          <section key={card.label} className="border border-[rgba(59,130,246,0.12)] bg-[#07111F]/90 p-5">
+            <card.icon className={`h-5 w-5 ${card.tone}`} />
+            <p className="mt-4 font-mono text-[10px] font-black uppercase tracking-[0.2em] text-[#64748B]">{card.label}</p>
+            <p className="mt-2 truncate text-2xl font-black tracking-normal text-white">{card.value}</p>
+          </section>
+        ))}
+      </div>
+
+      <section className="border border-[rgba(59,130,246,0.12)] bg-[#07111F]/90 p-6">
+        <div className="mb-5 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p className="font-mono text-[10px] font-black uppercase tracking-[0.2em] text-cyan-300">Timeline</p>
+            <h2 className="mt-2 text-xl font-black text-white">Event Activity</h2>
+          </div>
+          <p className="text-xs text-[#64748B]">Last 30 dated buckets from loaded events</p>
+        </div>
         <ResponsiveContainer width="100%" height={300}>
           <LineChart data={analytics.timeline}>
             <CartesianGrid stroke="rgba(59,130,246,0.1)" />
@@ -47,12 +84,14 @@ export default function AnalyticsCharts({ events }) {
             <Line type="monotone" dataKey="count" stroke="#00D4FF" strokeWidth={2} dot={{ fill: '#00D4FF' }} />
           </LineChart>
         </ResponsiveContainer>
-      </div>
+      </section>
 
       <div className="grid lg:grid-cols-2 gap-8">
-        {/* Top Pages */}
-        <div className="bg-[#070B18] border border-[rgba(59,130,246,0.1)] rounded-xl p-6">
-          <h2 className="text-xl font-black text-white mb-4">Top Pages</h2>
+        <section className="border border-[rgba(59,130,246,0.12)] bg-[#07111F]/90 p-6">
+          <div className="mb-5">
+            <p className="font-mono text-[10px] font-black uppercase tracking-[0.2em] text-blue-300">Pages</p>
+            <h2 className="mt-2 text-xl font-black text-white">Top Public Routes</h2>
+          </div>
           <ResponsiveContainer width="100%" height={300}>
             <BarChart data={analytics.pages}>
               <CartesianGrid stroke="rgba(59,130,246,0.1)" />
@@ -65,11 +104,13 @@ export default function AnalyticsCharts({ events }) {
               <Bar dataKey="count" fill="#3B82F6" />
             </BarChart>
           </ResponsiveContainer>
-        </div>
+        </section>
 
-        {/* Event Types */}
-        <div className="bg-[#070B18] border border-[rgba(59,130,246,0.1)] rounded-xl p-6">
-          <h2 className="text-xl font-black text-white mb-4">Event Distribution</h2>
+        <section className="border border-[rgba(59,130,246,0.12)] bg-[#07111F]/90 p-6">
+          <div className="mb-5">
+            <p className="font-mono text-[10px] font-black uppercase tracking-[0.2em] text-emerald-300">Events</p>
+            <h2 className="mt-2 text-xl font-black text-white">Event Distribution</h2>
+          </div>
           <ResponsiveContainer width="100%" height={300}>
             <PieChart>
               <Pie data={analytics.events} cx="50%" cy="50%" labelLine={false} label={(e) => e.name} outerRadius={100} fill="#8884d8" dataKey="value">
@@ -83,7 +124,7 @@ export default function AnalyticsCharts({ events }) {
               />
             </PieChart>
           </ResponsiveContainer>
-        </div>
+        </section>
       </div>
     </div>
   );
