@@ -257,15 +257,15 @@
 
   /* Premium section backgrounds */
   .bg-section-premium {
-    background: linear-gradient(135deg, #050A14 0%, #0A0F24 50%, #050A14 100%);
+    background: linear-gradient(135deg, rgba(5,10,20,0.82) 0%, rgba(10,15,36,0.78) 50%, rgba(5,10,20,0.82) 100%);
   }
 
   .bg-section-indigo {
-    background: linear-gradient(135deg, #050A14 0%, #1F1047 50%, #050A14 100%);
+    background: linear-gradient(135deg, rgba(5,10,20,0.82) 0%, rgba(31,16,71,0.74) 50%, rgba(5,10,20,0.82) 100%);
   }
 
   .bg-section-emerald {
-    background: linear-gradient(135deg, #050A14 0%, #0D2E1B 50%, #050A14 100%);
+    background: linear-gradient(135deg, rgba(5,10,20,0.82) 0%, rgba(13,46,27,0.74) 50%, rgba(5,10,20,0.82) 100%);
   }
 
   .glow-indigo {

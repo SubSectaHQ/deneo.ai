@@ -1,21 +1,25 @@
 /**
- * InteractiveGridField — an animated canvas "constellation" that drifts on its
- * own and reacts to the cursor (nearby nodes are pushed away, with brighter links
- * drawn to the pointer). Pure decoration, truth-safe.
+ * InteractiveGridField — an animated canvas "constellation" background.
  *
- * Mounted once site-wide as a fixed full-viewport background (`fixed` prop), it
- * shows on every page. Production-careful: DPR-aware, particle count scaled to the
- * viewport, paused only when the browser tab is hidden, and fully cleaned up on
- * unmount.
+ * Nodes drift continuously, link to nearby neighbours, and react to the cursor:
+ * nearby nodes are pushed away, bright links are drawn to the pointer, and the
+ * whole field parallaxes slightly with cursor position for depth. Two depth
+ * layers (near = larger/brighter/more parallax, far = smaller/dimmer) give it a
+ * 3D feel. Pure decoration, truth-safe.
+ *
+ * Mounted once site-wide as a fixed full-viewport background (`fixed` prop).
+ * Production-careful: DPR-aware, particle count scaled to the viewport, paused
+ * only when the tab is hidden, fully cleaned up on unmount.
  */
 
 import { useEffect, useRef } from 'react';
 
-const LINK_DIST = 132;       // px: connect particles closer than this
-const MOUSE_DIST = 190;      // px: connect particles to the cursor within this
-const SPEED = 0.5;           // initial drift speed
-const MIN_SPEED = 0.22;      // floor so the field never coasts to a stop
-const MAX_SPEED = 1.15;      // ceiling so cursor pushes never run away
+const LINK_DIST = 138;       // px: connect particles closer than this
+const MOUSE_DIST = 200;      // px: cursor interaction radius
+const SPEED = 0.42;          // initial drift speed
+const MIN_SPEED = 0.16;      // floor so the field never coasts to a stop
+const MAX_SPEED = 1.0;       // ceiling so cursor pushes never run away
+const MAX_PARALLAX = 16;     // px: max whole-field shift from cursor
 
 export default function InteractiveGridField({ className = '', fixed = false }) {
   const canvasRef = useRef(null);
@@ -35,29 +39,44 @@ export default function InteractiveGridField({ className = '', fixed = false }) 
     let raf = null;
     let running = false;
     const mouse = { x: -9999, y: -9999, active: false };
+    const par = { x: 0, y: 0 };       // current eased parallax offset
+    const parTarget = { x: 0, y: 0 };
 
     const rand = (min, max) => Math.random() * (max - min) + min;
 
     const buildParticles = () => {
-      // ~1 particle per 13k px², clamped — keeps big screens from over-drawing.
-      const target = Math.round((width * height) / 13000);
-      const count = Math.max(28, Math.min(target, 110));
-      particles = Array.from({ length: count }, () => ({
-        x: rand(0, width),
-        y: rand(0, height),
-        vx: rand(-SPEED, SPEED),
-        vy: rand(-SPEED, SPEED),
-        r: rand(0.8, 2.0),
-      }));
+      // ~1 particle per 12k px², clamped — keeps big screens from over-drawing.
+      const target = Math.round((width * height) / 12000);
+      const count = Math.max(30, Math.min(target, 120));
+      particles = Array.from({ length: count }, () => {
+        const depth = rand(0.45, 1); // 1 = near, 0.45 = far
+        return {
+          x: rand(0, width),
+          y: rand(0, height),
+          vx: rand(-SPEED, SPEED) * depth,
+          vy: rand(-SPEED, SPEED) * depth,
+          r: depth * 1.6 + 0.5,
+          depth,
+          // draw coords (with parallax), filled each frame
+          dx: 0,
+          dy: 0,
+        };
+      });
     };
 
     const draw = () => {
       ctx.clearRect(0, 0, width, height);
 
+      // Resolve parallax-applied draw coordinates once per frame.
+      for (const p of particles) {
+        p.dx = p.x + par.x * p.depth;
+        p.dy = p.y + par.y * p.depth;
+      }
+
       // Soft cursor glow
       if (mouse.active) {
         const g = ctx.createRadialGradient(mouse.x, mouse.y, 0, mouse.x, mouse.y, MOUSE_DIST);
-        g.addColorStop(0, 'rgba(0,212,255,0.10)');
+        g.addColorStop(0, 'rgba(0,212,255,0.12)');
         g.addColorStop(1, 'rgba(0,212,255,0)');
         ctx.fillStyle = g;
         ctx.fillRect(0, 0, width, height);
@@ -68,31 +87,31 @@ export default function InteractiveGridField({ className = '', fixed = false }) 
         const a = particles[i];
         for (let j = i + 1; j < particles.length; j++) {
           const b = particles[j];
-          const dx = a.x - b.x;
-          const dy = a.y - b.y;
+          const dx = a.dx - b.dx;
+          const dy = a.dy - b.dy;
           const dist = Math.hypot(dx, dy);
           if (dist < LINK_DIST) {
-            const alpha = (1 - dist / LINK_DIST) * 0.18;
+            const alpha = (1 - dist / LINK_DIST) * 0.2;
             ctx.strokeStyle = `rgba(59,130,246,${alpha})`;
             ctx.lineWidth = 1;
             ctx.beginPath();
-            ctx.moveTo(a.x, a.y);
-            ctx.lineTo(b.x, b.y);
+            ctx.moveTo(a.dx, a.dy);
+            ctx.lineTo(b.dx, b.dy);
             ctx.stroke();
           }
         }
 
         // Particle-to-cursor links (brighter)
         if (mouse.active) {
-          const dx = a.x - mouse.x;
-          const dy = a.y - mouse.y;
+          const dx = a.dx - mouse.x;
+          const dy = a.dy - mouse.y;
           const dist = Math.hypot(dx, dy);
           if (dist < MOUSE_DIST) {
-            const alpha = (1 - dist / MOUSE_DIST) * 0.5;
+            const alpha = (1 - dist / MOUSE_DIST) * 0.55;
             ctx.strokeStyle = `rgba(0,212,255,${alpha})`;
             ctx.lineWidth = 1;
             ctx.beginPath();
-            ctx.moveTo(a.x, a.y);
+            ctx.moveTo(a.dx, a.dy);
             ctx.lineTo(mouse.x, mouse.y);
             ctx.stroke();
           }
@@ -101,10 +120,11 @@ export default function InteractiveGridField({ className = '', fixed = false }) 
 
       // Particles
       for (const p of particles) {
-        const near = mouse.active && Math.hypot(p.x - mouse.x, p.y - mouse.y) < MOUSE_DIST;
-        ctx.fillStyle = near ? 'rgba(0,212,255,0.9)' : 'rgba(96,165,250,0.55)';
+        const near = mouse.active && Math.hypot(p.dx - mouse.x, p.dy - mouse.y) < MOUSE_DIST;
+        const baseAlpha = 0.28 + p.depth * 0.5;
+        ctx.fillStyle = near ? 'rgba(0,212,255,0.95)' : `rgba(120,180,255,${baseAlpha})`;
         ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.arc(p.dx, p.dy, p.r, 0, Math.PI * 2);
         ctx.fill();
       }
     };
@@ -123,6 +143,17 @@ export default function InteractiveGridField({ className = '', fixed = false }) 
     };
 
     const step = () => {
+      // Ease the whole-field parallax toward the cursor-derived target.
+      if (mouse.active && width > 0 && height > 0) {
+        parTarget.x = ((mouse.x - width / 2) / (width / 2)) * MAX_PARALLAX;
+        parTarget.y = ((mouse.y - height / 2) / (height / 2)) * MAX_PARALLAX;
+      } else {
+        parTarget.x = 0;
+        parTarget.y = 0;
+      }
+      par.x += (parTarget.x - par.x) * 0.05;
+      par.y += (parTarget.y - par.y) * 0.05;
+
       for (const p of particles) {
         // Cursor pushes nearby particles away — the field "parts" around the pointer.
         if (mouse.active) {
@@ -137,29 +168,32 @@ export default function InteractiveGridField({ className = '', fixed = false }) 
         }
 
         // Keep a lively, bounded speed: never fully stops, never runs away.
+        const lo = MIN_SPEED * p.depth;
+        const hi = MAX_SPEED;
         const sp = Math.hypot(p.vx, p.vy);
-        if (sp < MIN_SPEED) {
+        if (sp < lo) {
           if (sp < 1e-4) {
             const a = Math.random() * Math.PI * 2;
-            p.vx = Math.cos(a) * MIN_SPEED;
-            p.vy = Math.sin(a) * MIN_SPEED;
+            p.vx = Math.cos(a) * lo;
+            p.vy = Math.sin(a) * lo;
           } else {
-            const s = MIN_SPEED / sp;
+            const s = lo / sp;
             p.vx *= s; p.vy *= s;
           }
-        } else if (sp > MAX_SPEED) {
-          const s = MAX_SPEED / sp;
+        } else if (sp > hi) {
+          const s = hi / sp;
           p.vx *= s; p.vy *= s;
         }
 
         p.x += p.vx;
         p.y += p.vy;
 
-        // Wrap around edges.
-        if (p.x < -10) p.x = width + 10;
-        if (p.x > width + 10) p.x = -10;
-        if (p.y < -10) p.y = height + 10;
-        if (p.y > height + 10) p.y = -10;
+        // Wrap around edges (with margin for parallax).
+        const m = 24;
+        if (p.x < -m) p.x = width + m;
+        if (p.x > width + m) p.x = -m;
+        if (p.y < -m) p.y = height + m;
+        if (p.y > height + m) p.y = -m;
       }
       draw();
       raf = requestAnimationFrame(step);
