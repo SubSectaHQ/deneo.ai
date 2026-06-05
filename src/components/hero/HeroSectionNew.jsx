@@ -2,7 +2,6 @@ import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 import EnhancedProductCollage from './EnhancedProductCollage';
-import InteractiveGridField from './InteractiveGridField';
 
 const container = {
   hidden: { opacity: 0 },
@@ -19,7 +18,6 @@ export default function HeroSectionNew() {
     <section className="relative min-h-[110vh] flex flex-col justify-center overflow-hidden pt-12">
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute inset-0 grid-bg opacity-25" />
-        <InteractiveGridField />
         <div className="absolute inset-0 bg-[linear-gradient(115deg,rgba(0,212,255,0.12)_0%,transparent_28%,rgba(99,102,241,0.10)_58%,transparent_78%)]" />
         <div className="absolute left-0 right-0 top-28 h-px bg-gradient-to-r from-transparent via-cyan-300/40 to-transparent" />
         <div className="absolute left-8 top-0 h-full w-px bg-gradient-to-b from-transparent via-blue-300/25 to-transparent" />

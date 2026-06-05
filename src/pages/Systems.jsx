@@ -153,7 +153,7 @@ export default function Systems() {
             </span>
             <h1 className="mt-8 text-5xl md:text-6xl font-black text-white tracking-tight leading-tight">
               Real platforms.<br />
-              Honest status.
+              Built to work.
             </h1>
             <p className="mt-6 text-lg text-[#94A3B8] leading-relaxed max-w-2xl font-light">
               A curated look at portfolio systems and active product builds, shown with honest status and grounded descriptions.

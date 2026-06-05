@@ -84,7 +84,7 @@ export default function FeaturedSystemsNew() {
             Selected Systems
           </span>
           <h2 className="text-5xl md:text-6xl font-black text-white tracking-tight leading-tight mb-6">
-            Real platforms. <span className="text-gradient">Honest status.</span>
+            Real platforms. <span className="text-gradient">Built to work.</span>
           </h2>
           <p className="text-lg text-[#94A3B8] leading-relaxed font-light">
             A curated look at portfolio systems and active product builds, shown with honest status and grounded descriptions.

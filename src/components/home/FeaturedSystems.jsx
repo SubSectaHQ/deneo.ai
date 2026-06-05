@@ -49,7 +49,7 @@ export default function FeaturedSystems() {
           </p>
           <h2 className="text-3xl md:text-4xl font-black text-white tracking-tight leading-tight">
             Real platforms.<br />
-            Honest status.
+            Built to work.
           </h2>
         </div>
 

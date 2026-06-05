@@ -1,13 +1,12 @@
 /**
- * InteractiveGridField — a canvas "constellation" that drifts and reacts to the
- * cursor. Pure decoration (truth-safe), rendered behind hero content.
+ * InteractiveGridField — an animated canvas "constellation" that drifts on its
+ * own and reacts to the cursor (nearby nodes are pushed away, with brighter links
+ * drawn to the pointer). Pure decoration, truth-safe.
  *
- * Production-careful:
- *   - device-pixel-ratio aware, particle count scaled to viewport area
- *   - animation paused when the tab is hidden OR the field scrolls offscreen
- *   - all listeners / observers / rAF cleaned up on unmount
- *   - prefers-reduced-motion → a single static frame, no animation loop
- *   - pointer-events-none, so it never blocks clicks underneath
+ * Mounted once site-wide as a fixed full-viewport background (`fixed` prop), it
+ * shows on every page. Production-careful: DPR-aware, particle count scaled to the
+ * viewport, paused only when the browser tab is hidden, and fully cleaned up on
+ * unmount.
  */
 
 import { useEffect, useRef } from 'react';
@@ -18,7 +17,7 @@ const SPEED = 0.5;           // initial drift speed
 const MIN_SPEED = 0.22;      // floor so the field never coasts to a stop
 const MAX_SPEED = 1.15;      // ceiling so cursor pushes never run away
 
-export default function InteractiveGridField({ className = '' }) {
+export default function InteractiveGridField({ className = '', fixed = false }) {
   const canvasRef = useRef(null);
   const wrapRef = useRef(null);
 
@@ -28,11 +27,6 @@ export default function InteractiveGridField({ className = '' }) {
     if (!canvas || !wrap) return;
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
-
-    const reduceMotion =
-      typeof window !== 'undefined' &&
-      window.matchMedia &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     let width = 0;
     let height = 0;
@@ -47,7 +41,7 @@ export default function InteractiveGridField({ className = '' }) {
     const buildParticles = () => {
       // ~1 particle per 13k px², clamped — keeps big screens from over-drawing.
       const target = Math.round((width * height) / 13000);
-      const count = Math.max(28, Math.min(target, 96));
+      const count = Math.max(28, Math.min(target, 110));
       particles = Array.from({ length: count }, () => ({
         x: rand(0, width),
         y: rand(0, height),
@@ -55,20 +49,6 @@ export default function InteractiveGridField({ className = '' }) {
         vy: rand(-SPEED, SPEED),
         r: rand(0.8, 2.0),
       }));
-    };
-
-    const resize = () => {
-      const rect = wrap.getBoundingClientRect();
-      width = rect.width;
-      height = rect.height;
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.floor(width * dpr);
-      canvas.height = Math.floor(height * dpr);
-      canvas.style.width = `${width}px`;
-      canvas.style.height = `${height}px`;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      buildParticles();
-      if (reduceMotion) draw(); // one static frame
     };
 
     const draw = () => {
@@ -129,6 +109,19 @@ export default function InteractiveGridField({ className = '' }) {
       }
     };
 
+    const resize = () => {
+      const rect = wrap.getBoundingClientRect();
+      width = rect.width;
+      height = rect.height;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      canvas.style.width = `${width}px`;
+      canvas.style.height = `${height}px`;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      buildParticles();
+    };
+
     const step = () => {
       for (const p of particles) {
         // Cursor pushes nearby particles away — the field "parts" around the pointer.
@@ -144,7 +137,7 @@ export default function InteractiveGridField({ className = '' }) {
         }
 
         // Keep a lively, bounded speed: never fully stops, never runs away.
-        let sp = Math.hypot(p.vx, p.vy);
+        const sp = Math.hypot(p.vx, p.vy);
         if (sp < MIN_SPEED) {
           if (sp < 1e-4) {
             const a = Math.random() * Math.PI * 2;
@@ -173,7 +166,7 @@ export default function InteractiveGridField({ className = '' }) {
     };
 
     const start = () => {
-      if (running || reduceMotion) return;
+      if (running) return;
       running = true;
       raf = requestAnimationFrame(step);
     };
@@ -199,11 +192,6 @@ export default function InteractiveGridField({ className = '' }) {
       else start();
     };
 
-    const io = new IntersectionObserver(
-      ([entry]) => { entry.isIntersecting ? start() : stop(); },
-      { threshold: 0.01 }
-    );
-
     let ro;
     if (typeof ResizeObserver !== 'undefined') {
       ro = new ResizeObserver(resize);
@@ -216,11 +204,10 @@ export default function InteractiveGridField({ className = '' }) {
     window.addEventListener('mousemove', onMove, { passive: true });
     window.addEventListener('mouseout', onLeave);
     document.addEventListener('visibilitychange', onVisibility);
-    io.observe(wrap);
+    start();
 
     return () => {
       stop();
-      io.disconnect();
       if (ro) ro.disconnect();
       else window.removeEventListener('resize', resize);
       window.removeEventListener('mousemove', onMove);
@@ -230,7 +217,11 @@ export default function InteractiveGridField({ className = '' }) {
   }, []);
 
   return (
-    <div ref={wrapRef} className={`pointer-events-none absolute inset-0 ${className}`} aria-hidden="true">
+    <div
+      ref={wrapRef}
+      className={`pointer-events-none ${fixed ? 'fixed' : 'absolute'} inset-0 ${className}`}
+      aria-hidden="true"
+    >
       <canvas ref={canvasRef} className="h-full w-full" />
     </div>
   );
