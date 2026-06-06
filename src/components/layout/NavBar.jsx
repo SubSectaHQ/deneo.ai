@@ -1,13 +1,15 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import { Menu, X, Search } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Menu, X, Search, ArrowUpRight } from 'lucide-react';
 
 const navLinks = [
   { label: 'Projects', href: '/systems' },
   { label: 'About', href: '/about' },
   { label: 'Contact', href: '/contact' },
 ];
+
+const drawerLinks = [{ label: 'Home', href: '/' }, ...navLinks];
 
 const isMac = typeof navigator !== 'undefined' && /mac|iphone|ipad|ipod/i.test(navigator.platform || navigator.userAgent);
 
@@ -21,6 +23,17 @@ export default function NavBar({ onOpenCommand }) {
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  // Close the mobile drawer on navigation.
+  useEffect(() => { setMenuOpen(false); }, [location.pathname]);
+
+  // Lock body scroll while the mobile drawer is open.
+  useEffect(() => {
+    if (!menuOpen) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => { document.body.style.overflow = prev; };
+  }, [menuOpen]);
 
   return (
     <motion.header
@@ -119,37 +132,53 @@ export default function NavBar({ onOpenCommand }) {
       </div>
 
       {/* Mobile drawer */}
-      {menuOpen && (
-        <motion.div
-          initial={{ opacity: 0, y: -8 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -8 }}
-          transition={{ duration: 0.18 }}
-          className="md:hidden glass border-b border-[rgba(59,130,246,0.12)] px-6 py-5 space-y-4"
-        >
-          {navLinks.map((link) => {
-            const isActive = location.pathname === link.href || location.pathname.startsWith(link.href + '/');
-            return (
-              <Link
-                key={link.href}
-                to={link.href}
-                onClick={() => setMenuOpen(false)}
-                className={`block text-sm font-medium tracking-widest uppercase transition-colors duration-200 py-2 ${
-                  isActive ? 'text-cyan-accent' : 'text-[#94A3B8]'
-                }`}
-              >
-                {link.label}
-              </Link>
-            );
-          })}
-          <div className="pt-2 border-t border-[rgba(255,255,255,0.05)]">
-            <span className="text-xs text-[#475569] flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-              Available for projects
-            </span>
-          </div>
-        </motion.div>
-      )}
+      <AnimatePresence>
+        {menuOpen && (
+          <motion.div
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.18 }}
+            className="md:hidden glass border-b border-[rgba(59,130,246,0.12)] px-6 py-5 space-y-1"
+          >
+            {drawerLinks.map((link) => {
+              const isActive = link.href === '/'
+                ? location.pathname === '/'
+                : location.pathname === link.href || location.pathname.startsWith(link.href + '/');
+              return (
+                <Link
+                  key={link.href}
+                  to={link.href}
+                  onClick={() => setMenuOpen(false)}
+                  aria-current={isActive ? 'page' : undefined}
+                  className={`flex items-center justify-between text-sm font-medium tracking-widest uppercase transition-colors duration-200 py-3 ${
+                    isActive ? 'text-cyan-accent' : 'text-[#94A3B8] hover:text-white'
+                  }`}
+                >
+                  {link.label}
+                  {isActive && <span className="h-1.5 w-1.5 rounded-full bg-cyan-accent" />}
+                </Link>
+              );
+            })}
+
+            <Link
+              to="/contact"
+              onClick={() => setMenuOpen(false)}
+              className="mt-3 flex items-center justify-center gap-2 rounded-lg bg-gradient-to-br from-white to-[#F0F4FF] px-5 py-3 text-sm font-semibold text-[#050A14]"
+            >
+              Start a conversation
+              <ArrowUpRight className="h-4 w-4" />
+            </Link>
+
+            <div className="flex items-center gap-2 pt-4">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+              <span className="font-mono text-[10px] uppercase tracking-widest text-[#475569]">
+                Available for new projects
+              </span>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </motion.header>
   );
 }

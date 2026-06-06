@@ -1,75 +1,84 @@
-import { useLocation } from 'react-router-dom';
+import { useLocation, Link } from 'react-router-dom';
 import { base44 } from '@/api/base44Client';
 import { useQuery } from '@tanstack/react-query';
+import { ArrowUpRight, Home } from 'lucide-react';
+import GlobalLayout from '@/components/layout/GlobalLayout';
 
+const isMac = typeof navigator !== 'undefined' && /mac|iphone|ipad|ipod/i.test(navigator.platform || navigator.userAgent);
 
-export default function PageNotFound({}) {
-    const location = useLocation();
-    const pageName = location.pathname.substring(1);
+export default function PageNotFound() {
+  const location = useLocation();
+  const pageName = location.pathname.substring(1);
 
-    const { data: authData, isFetched } = useQuery({
-        queryKey: ['user'],
-        queryFn: async () => {
-            try {
-                const user = await base44.auth.me();
-                return { user, isAuthenticated: true };
-            } catch (error) {
-                return { user: null, isAuthenticated: false };
-            }
-        }
-    });
-    
-    return (
-        <div className="min-h-screen flex items-center justify-center p-6 bg-slate-50">
-            <div className="max-w-md w-full">
-                <div className="text-center space-y-6">
-                    {/* 404 Error Code */}
-                    <div className="space-y-2">
-                        <h1 className="text-7xl font-light text-slate-300">404</h1>
-                        <div className="h-0.5 w-16 bg-slate-200 mx-auto"></div>
-                    </div>
-                    
-                    {/* Main Message */}
-                    <div className="space-y-3">
-                        <h2 className="text-2xl font-medium text-slate-800">
-                            Page Not Found
-                        </h2>
-                        <p className="text-slate-600 leading-relaxed">
-                            The page <span className="font-medium text-slate-700">"{pageName}"</span> could not be found in this application.
-                        </p>
-                    </div>
-                    
-                    {/* Admin Note */}
-                    {isFetched && authData.isAuthenticated && authData.user?.role === 'admin' && (
-                        <div className="mt-8 p-4 bg-slate-100 rounded-lg border border-slate-200">
-                            <div className="flex items-start space-x-3">
-                                <div className="flex-shrink-0 w-5 h-5 rounded-full bg-orange-100 flex items-center justify-center mt-0.5">
-                                    <div className="w-2 h-2 rounded-full bg-orange-400"></div>
-                                </div>
-                                <div className="text-left space-y-1">
-                                    <p className="text-sm font-medium text-slate-700">Admin Note</p>
-                                    <p className="text-sm text-slate-600 leading-relaxed">
-                                        This could mean that the AI hasn't implemented this page yet. Ask it to implement it in the chat.
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-                    )}
-                    
-                    {/* Action Button */}
-                    <div className="pt-6">
-                        <button 
-                            onClick={() => window.location.href = '/'} 
-                            className="inline-flex items-center px-4 py-2 text-sm font-medium text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 hover:border-slate-300 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-slate-500"
-                        >
-                            <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
-                            </svg>
-                            Go Home
-                        </button>
-                    </div>
-                </div>
+  const { data: authData, isFetched } = useQuery({
+    queryKey: ['user'],
+    queryFn: async () => {
+      try {
+        const user = await base44.auth.me();
+        return { user, isAuthenticated: true };
+      } catch (error) {
+        return { user: null, isAuthenticated: false };
+      }
+    },
+  });
+
+  const isAdmin = isFetched && authData?.isAuthenticated && authData?.user?.role === 'admin';
+
+  return (
+    <GlobalLayout>
+      <div className="relative flex min-h-[82vh] items-center justify-center px-6 py-32">
+        <div className="w-full max-w-xl text-center">
+          <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-[#475569]">Error 404</p>
+
+          <h1 className="mt-4 text-8xl font-black leading-none tracking-tight text-gradient md:text-9xl">
+            404
+          </h1>
+
+          <h2 className="mt-6 text-2xl font-black tracking-tight text-white">
+            This page doesn&apos;t exist
+          </h2>
+
+          <p className="mx-auto mt-4 max-w-md text-[#94A3B8] leading-relaxed font-light">
+            I couldn&apos;t find{' '}
+            <span className="font-mono text-sm text-cyan-300">/{pageName}</span>. It may have moved,
+            or the link was mistyped.
+          </p>
+
+          <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
+            <Link
+              to="/"
+              className="group inline-flex w-full items-center justify-center gap-2 rounded-lg bg-gradient-to-br from-white to-[#F0F4FF] px-6 py-3.5 text-sm font-semibold text-[#050A14] transition-all duration-200 hover:shadow-lg hover:shadow-white/20 sm:w-auto"
+            >
+              <Home className="h-4 w-4" />
+              Back home
+            </Link>
+            <Link
+              to="/systems"
+              className="group inline-flex w-full items-center justify-center gap-2 rounded-lg border border-cyan-500/40 bg-cyan-500/5 px-6 py-3.5 text-sm font-semibold text-cyan-300 backdrop-blur-sm transition-all duration-200 hover:border-cyan-500/70 hover:bg-cyan-500/10 sm:w-auto"
+            >
+              View projects
+              <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </Link>
+          </div>
+
+          <p className="mt-8 font-mono text-[11px] text-[#475569]">
+            or press{' '}
+            <kbd className="rounded border border-[rgba(59,130,246,0.2)] bg-[rgba(59,130,246,0.06)] px-1.5 py-0.5 text-[#94A3B8]">
+              {isMac ? '⌘' : 'Ctrl'} K
+            </kbd>{' '}
+            to search
+          </p>
+
+          {isAdmin && (
+            <div className="mx-auto mt-12 max-w-md rounded-lg border border-amber-400/20 bg-amber-400/[0.06] p-4 text-left">
+              <p className="font-mono text-[10px] uppercase tracking-widest text-amber-300">Admin note</p>
+              <p className="mt-2 text-sm leading-relaxed text-[#94A3B8]">
+                This route has no page yet. If it should exist, build it in the Base44 Builder.
+              </p>
             </div>
+          )}
         </div>
-    )
+      </div>
+    </GlobalLayout>
+  );
 }
