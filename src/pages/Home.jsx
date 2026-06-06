@@ -5,6 +5,7 @@ import HeroSectionNew from '../components/hero/HeroSectionNew';
 import WhatIBuildNew from '../components/home/WhatIBuildNew';
 import FrontendCraftSection from '@/components/sections/FrontendCraftSection';
 import FeaturedSystemsNew from '../components/home/FeaturedSystemsNew';
+import SystemArchitectureShowcase from '@/components/sections/SystemArchitectureShowcase';
 import EngineeringPrinciplesSection from '@/components/sections/EngineeringPrinciplesSection';
 import PremiumCTASection from '@/components/sections/PremiumCTASection';
 
@@ -19,6 +20,7 @@ export default function Home() {
       <FrontendCraftSection />
       <WhatIBuildNew />
       <FeaturedSystemsNew />
+      <SystemArchitectureShowcase />
       <EngineeringPrinciplesSection />
       <PremiumCTASection
         heading={<>Have a project<br /><span className="text-gradient">worth building?</span></>}
