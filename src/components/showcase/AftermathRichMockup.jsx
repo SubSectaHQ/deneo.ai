@@ -8,7 +8,7 @@ export default function AftermathRichMockup() {
   const [active, setActive] = useState(0);
 
   return (
-    <div className="w-full h-full flex flex-col bg-[#0a0a0a] overflow-hidden">
+    <div className="absolute inset-0 flex flex-col bg-[#0a0a0a] overflow-hidden">
       <div className="flex-1 overflow-hidden">
         <img
           key={active}
