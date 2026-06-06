@@ -17,7 +17,7 @@ export default function SpotlightCard({
   className = '',
   index = 0,
   tiltMax = 6,
-  spotlight = 'rgba(0,212,255,0.10)',
+  spotlight = 'rgba(0,212,255,0.18)',
 }) {
   const reduce = useReducedMotion();
   const ref = useRef(null);
@@ -56,7 +56,7 @@ export default function SpotlightCard({
         ref={ref}
         onMouseMove={onMove}
         onMouseLeave={onLeave}
-        className={`relative transition-transform duration-200 ease-out will-change-transform ${className}`}
+        className={`relative transition-all duration-200 ease-out will-change-transform group-card hover:border-cyan-400/40 hover:shadow-[0_0_32px_rgba(0,212,255,0.12)] ${className}`}
       >
         {/* Cursor spotlight */}
         <div

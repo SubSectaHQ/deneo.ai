@@ -10,7 +10,7 @@ export default function PremiumProjectCard({ project, accentColor, accentBg, moc
     >
       <div className="absolute inset-x-0 top-0 z-30 h-px bg-gradient-to-r from-transparent via-white/40 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
 
-      <div className="relative aspect-video overflow-hidden border-b border-white/10 bg-gradient-to-b from-[#070B18] to-[#050A14]">
+      <div className="relative w-full overflow-hidden border-b border-white/10 bg-gradient-to-b from-[#070B18] to-[#050A14]" style={{ aspectRatio: '16/9', maxHeight: '280px' }}>
         {Mockup && <Mockup />}
         <div className="absolute inset-0 bg-gradient-to-t from-[#050A14]/35 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
       </div>

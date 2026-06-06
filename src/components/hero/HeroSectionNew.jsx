@@ -46,11 +46,11 @@ export default function HeroSectionNew() {
           <motion.div variants={item} className="mb-8">
             <h1 className="font-heading text-5xl sm:text-6xl md:text-7xl font-normal leading-[1.05] tracking-tight text-white">
               I build{' '}
-              <em className="italic not-italic" style={{ fontStyle: 'italic' }}>software</em>
+              <em className="bg-gradient-to-r from-cyan-400 via-blue-400 to-indigo-400 bg-clip-text text-transparent" style={{ fontStyle: 'italic' }}>software</em>
               {' '}that
               <br />
               runs{' '}
-              <em style={{ fontStyle: 'italic' }}>real</em>
+              <em className="bg-gradient-to-r from-emerald-400 via-cyan-400 to-teal-400 bg-clip-text text-transparent" style={{ fontStyle: 'italic' }}>real</em>
               {' '}operations.
             </h1>
           </motion.div>
