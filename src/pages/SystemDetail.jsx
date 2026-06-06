@@ -29,6 +29,7 @@ import ProjectGallery from '@/components/case-study/ProjectGallery';
 import RoadmapList from '@/components/case-study/RoadmapList';
 import TechStack from '@/components/case-study/TechStack';
 import ProjectStatusBar from '@/components/case-study/ProjectStatusBar';
+import ProjectPager from '@/components/case-study/ProjectPager';
 import CTASection from '@/components/ds/CTASection';
 
 export default function SystemDetail() {
@@ -57,8 +58,14 @@ export default function SystemDetail() {
   if (loading) {
     return (
       <GlobalLayout>
-        <div className="min-h-screen flex items-center justify-center">
-          <span className="text-sm text-[#475569]">Loading...</span>
+        <div className="min-h-screen pt-32 px-6 md:px-12">
+          <div className="mx-auto max-w-5xl animate-pulse space-y-6">
+            <div className="h-3 w-24 rounded bg-white/[0.06]" />
+            <div className="h-12 w-2/3 rounded bg-white/[0.09]" />
+            <div className="h-4 w-full max-w-xl rounded bg-white/[0.05]" />
+            <div className="h-4 w-4/5 max-w-lg rounded bg-white/[0.04]" />
+            <div className="mt-10 aspect-video rounded-2xl border border-white/[0.05] bg-white/[0.03]" />
+          </div>
         </div>
       </GlobalLayout>
     );
@@ -134,6 +141,9 @@ export default function SystemDetail() {
 
         {/* 10. Project Status */}
         <ProjectStatusBar project={project} />
+
+        {/* 10b. Prev / Next project */}
+        <ProjectPager slug={project.slug} />
 
         {/* 11. CTA */}
         <CTASection
