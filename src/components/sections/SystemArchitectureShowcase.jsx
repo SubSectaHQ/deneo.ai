@@ -13,6 +13,7 @@ import { motion } from 'framer-motion';
 import {
   Globe, MonitorSmartphone, LockKeyhole, Cpu, ShieldCheck, Database, CreditCard, Mail,
 } from 'lucide-react';
+import SectionHeading from '@/components/ui/SectionHeading';
 
 const NODES = {
   visitor: { label: 'Visitor', sub: 'the customer', x: 110, y: 270, icon: Globe, color: '#22D3EE', desc: 'Someone lands on the site — usually on their phone.' },
@@ -62,16 +63,14 @@ export default function SystemArchitectureShowcase() {
 
   return (
     <section className="relative overflow-hidden px-6 py-28 md:px-12">
-      <div className="mx-auto mb-14 max-w-3xl text-center">
-        <p className="mb-5 font-mono text-[10px] uppercase tracking-[0.3em] text-cyan-300/80">Under the hood</p>
-        <h2 className="text-4xl font-black leading-tight tracking-tight text-white md:text-5xl">
-          How a system actually <span className="text-gradient">fits together</span>
-        </h2>
-        <p className="mx-auto mt-5 max-w-2xl text-lg font-light leading-relaxed text-[#94A3B8]">
-          Every project is a set of moving parts working as one. Hover any piece to see what it does —
-          and watch the data flow between them.
-        </p>
-      </div>
+      <SectionHeading
+        align="center"
+        accent
+        className="mb-14"
+        eyebrow="Under the hood"
+        title={<>How a system actually <span className="text-gradient">fits together</span></>}
+        subtext="Every project is a set of moving parts working as one. Hover any piece to see what it does — and watch the data flow between them."
+      />
 
       <motion.div
         initial={{ opacity: 0, y: 24 }}

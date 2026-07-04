@@ -150,6 +150,42 @@
 }
 
 @layer utilities {
+  /* ── Design system: typographic primitives ─────────────────────────────
+     Instrument Serif is a single-weight (400) display face. Use size, color
+     and letter-spacing for hierarchy — never synthetic bold on the serif. */
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    line-height: 1;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: #475569;
+  }
+  .eyebrow-accent {
+    color: rgba(103, 232, 249, 0.85);
+  }
+  .display-1 {
+    font-family: var(--font-heading);
+    font-weight: 400;
+    font-size: clamp(2.75rem, 7vw, 5rem);
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+  }
+  .display-2 {
+    font-family: var(--font-heading);
+    font-weight: 400;
+    font-size: clamp(2.25rem, 4.5vw, 3.5rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+  }
+  .lede {
+    font-family: var(--font-body);
+    font-weight: 300;
+    font-size: 1.125rem;
+    line-height: 1.7;
+    color: #94A3B8;
+  }
+
   /* Aurora gradient animation */
   @keyframes aurora {
     0%, 100% { background-position: 0% 50%; }

@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { base44 } from '@/api/base44Client';
 import { SEED_PROJECTS } from '@/lib/projectSeedData';
 import PremiumProjectCard from './PremiumProjectCard';
+import SectionHeading from '@/components/ui/SectionHeading';
 import CanitickRichMockup from '@/components/showcase/CanitickRichMockup';
 import CaniscanRichMockup from '@/components/showcase/CaniscanRichMockup';
 import MsgainsRichMockup from '@/components/showcase/MsgainsRichMockup';
@@ -79,17 +80,12 @@ export default function FeaturedSystemsNew() {
 
       <div className="max-w-7xl mx-auto relative z-10">
         {/* Header */}
-        <div className="mb-20 max-w-2xl">
-          <span className="font-mono text-[10px] text-[#334155] tracking-[0.3em] uppercase block mb-6">
-            Selected Systems
-          </span>
-          <h2 className="text-5xl md:text-6xl font-black text-white tracking-tight leading-tight mb-6">
-            Real platforms. <span className="text-gradient">Built to work.</span>
-          </h2>
-          <p className="text-lg text-[#94A3B8] leading-relaxed font-light">
-            A curated look at portfolio systems and active product builds, shown with honest status and grounded descriptions.
-          </p>
-        </div>
+        <SectionHeading
+          className="mb-20"
+          eyebrow="Selected Systems"
+          title={<>Real platforms. <span className="text-gradient">Built to work.</span></>}
+          subtext="A curated look at portfolio systems and active product builds, shown with honest status and grounded descriptions."
+        />
 
         {/* Project grid */}
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
