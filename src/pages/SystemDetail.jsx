@@ -96,7 +96,7 @@ export default function SystemDetail() {
           const MockupComponent = MOCKUPS[project.slug];
           return (
             <div className="max-w-5xl mx-auto px-6 md:px-12 py-16">
-              <div className="rounded-2xl overflow-hidden border border-[rgba(59,130,246,0.15)] aspect-video">
+              <div className="relative aspect-video overflow-hidden rounded-2xl border border-[rgba(59,130,246,0.15)]">
                 <MockupComponent />
               </div>
             </div>
