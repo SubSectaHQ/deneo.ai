@@ -16,7 +16,7 @@ const item = {
 
 export default function HeroSectionNew() {
   return (
-    <section className="relative min-h-[100vh] md:min-h-[110vh] flex flex-col justify-center overflow-hidden pt-20 md:pt-12">
+    <section className="relative min-h-[100vh] flex flex-col justify-center overflow-hidden pt-24 md:pt-16">
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute inset-0 grid-bg opacity-25" />
         <div className="absolute inset-0 bg-[linear-gradient(115deg,rgba(0,212,255,0.12)_0%,transparent_28%,rgba(99,102,241,0.10)_58%,transparent_78%)]" />
@@ -33,13 +33,9 @@ export default function HeroSectionNew() {
       >
         {/* Left: Copy & CTA */}
         <div>
-          {/* Wordmark */}
-          <motion.div variants={item} className="mb-10">
-            <img
-              src="https://media.base44.com/images/public/6a2115025d0d26c68b54b819/4be07ad1c_IMG_4693.png"
-              alt="DENEO.AI"
-              className="h-7 w-auto object-contain brightness-0 invert"
-            />
+          {/* Eyebrow */}
+          <motion.div variants={item} className="mb-6">
+            <span className="eyebrow eyebrow-accent">Systems builder — design to deploy</span>
           </motion.div>
 
           {/* Headline with gradient accent */}
