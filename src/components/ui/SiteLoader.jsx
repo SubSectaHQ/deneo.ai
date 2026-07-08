@@ -68,7 +68,7 @@ export default function SiteLoader({ visible }) {
                 />
               </div>
 
-              <span className="font-mono text-[9px] tracking-[0.3em] text-[#334155] uppercase animate-pulse">
+              <span className="font-mono text-[9px] tracking-[0.3em] text-[#94A3B8] uppercase animate-pulse">
                 INITIALISING
               </span>
             </motion.div>

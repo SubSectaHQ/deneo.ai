@@ -42,10 +42,10 @@ export default function AdminPipelineBoard({ inquiries = [], invoices = [], clie
           <p className="font-mono text-[10px] font-black uppercase tracking-[0.24em] text-cyan-300">
             Operations Map
           </p>
-          <h2 className="mt-2 text-2xl font-black tracking-normal text-white">Pipeline Intelligence</h2>
+          <h2 className="mt-2 text-2xl font-black tracking-normal text-white">Pipeline Summary</h2>
         </div>
         <p className="max-w-xl text-sm leading-relaxed text-[#94A3B8]">
-          Status distribution from the loaded private records. No projected metrics, no invented performance claims.
+          Read-only status distribution from the loaded private records, grouped by stage. Not a drag-and-drop board — manage individual records in the tables below.
         </p>
       </div>
 

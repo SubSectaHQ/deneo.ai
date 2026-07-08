@@ -1,12 +1,27 @@
 import { useEffect, useRef, useState } from 'react';
+import { useReducedMotion } from 'framer-motion';
 
 export default function CustomCursor() {
   const dotRef = useRef(null);
   const ringRef = useRef(null);
   const [isPointer, setIsPointer] = useState(false);
   const [isHidden, setIsHidden] = useState(false);
+  const [isCoarse, setIsCoarse] = useState(
+    () => typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches
+  );
+  const reduce = useReducedMotion();
 
   useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const mq = window.matchMedia('(pointer: coarse)');
+    const onChange = (e) => setIsCoarse(e.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+
+  useEffect(() => {
+    if (reduce || isCoarse) return;
+
     let ringX = 0, ringY = 0;
     let curX = 0, curY = 0;
     let raf;
@@ -47,10 +62,9 @@ export default function CustomCursor() {
       document.removeEventListener('mouseenter', onEnter);
       cancelAnimationFrame(raf);
     };
-  }, []);
+  }, [reduce, isCoarse]);
 
-  // Only render on non-touch devices
-  if (typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches) return null;
+  if (reduce || isCoarse) return null;
 
   return (
     <>

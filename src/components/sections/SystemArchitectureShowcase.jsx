@@ -79,7 +79,8 @@ export default function SystemArchitectureShowcase() {
         transition={{ duration: 0.6 }}
         className="mx-auto max-w-6xl"
       >
-        <div className="overflow-x-auto rounded-2xl border border-cyan-400/15 bg-[#070B18]/70 p-4 backdrop-blur-xl md:p-8">
+        <div className="relative">
+          <div className="overflow-x-auto rounded-2xl border border-cyan-400/15 bg-[#070B18]/70 p-4 backdrop-blur-xl md:p-8">
           <svg
             viewBox="0 0 1000 540"
             role="img"
@@ -146,29 +147,46 @@ export default function SystemArchitectureShowcase() {
                   height={NH}
                   className="overflow-visible"
                 >
-                  <div
+                  <button
+                    type="button"
+                    tabIndex={0}
                     onMouseEnter={() => setActive(id)}
                     onMouseLeave={() => setActive(null)}
-                    className={`flex h-full cursor-default items-center gap-3 rounded-xl border px-3 transition-all duration-300 ${
+                    onFocus={() => setActive(id)}
+                    onBlur={() => setActive(null)}
+                    onClick={() => setActive((prev) => (prev === id ? null : id))}
+                    aria-label={`${n.label} — ${n.desc}`}
+                    aria-pressed={id === active}
+                    className={`flex h-full w-full cursor-pointer items-center gap-3 rounded-xl border px-3 text-left transition-all duration-300 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring ${
                       on ? 'border-white/20 bg-[#0D1526]' : 'border-white/[0.08] bg-[#0A0F1E] opacity-40'
                     }`}
                     style={{ boxShadow: id === active ? `0 0 26px ${n.color}44` : 'none' }}
                   >
                     <span
+                      aria-hidden="true"
                       className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg"
                       style={{ background: `${n.color}1A`, border: `1px solid ${n.color}40` }}
                     >
-                      <Icon className="h-4 w-4" style={{ color: n.color }} />
+                      <Icon className="h-4 w-4" style={{ color: n.color }} aria-hidden="true" />
                     </span>
                     <span className="min-w-0">
                       <span className="block truncate text-sm font-black leading-tight text-white">{n.label}</span>
                       <span className="block truncate font-mono text-[9px] uppercase tracking-widest text-[#64748B]">{n.sub}</span>
                     </span>
-                  </div>
+                  </button>
                 </foreignObject>
               );
             })}
           </svg>
+          </div>
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-4 left-4 w-8 rounded-l-2xl bg-gradient-to-r from-[#070B18] to-transparent md:hidden"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-4 right-4 w-8 rounded-r-2xl bg-gradient-to-l from-[#070B18] to-transparent md:hidden"
+          />
         </div>
 
         {/* Caption */}

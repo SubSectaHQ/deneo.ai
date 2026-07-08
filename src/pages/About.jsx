@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { trackPageView } from '@/lib/analytics';
 import GlobalLayout from '../components/layout/GlobalLayout';
+import SectionHeading from '../components/ui/SectionHeading';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, Code2, Zap, Shield } from 'lucide-react';
 
@@ -44,7 +45,7 @@ export default function About() {
 
   return (
     <GlobalLayout>
-      <div className="min-h-screen pt-32 pb-32 relative">
+      <div className="min-h-screen pt-28 pb-28 relative">
         {/* Background elements */}
         <div className="absolute top-20 right-0 w-96 h-96 bg-cyan-500/5 rounded-full blur-3xl pointer-events-none" />
         <div className="absolute bottom-40 left-0 w-96 h-96 bg-blue-500/5 rounded-full blur-3xl pointer-events-none" />
@@ -56,7 +57,7 @@ export default function About() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
-            className="mb-32"
+            className="mb-28"
           >
             <span className="font-mono text-[10px] text-[#334155] tracking-[0.3em] uppercase">
               About
@@ -139,16 +140,13 @@ export default function About() {
               whileInView={{ opacity: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5 }}
-              className="mt-32"
+              className="mt-28"
             >
-              <div className="mb-20">
-                <p className="font-mono text-[10px] text-[#334155] tracking-[0.25em] uppercase mb-6 block">
-                  How I approach engineering
-                </p>
-                <p className="text-3xl md:text-4xl font-black text-white leading-tight tracking-tight max-w-3xl mb-6">
-                  Architecture that makes systems <span className="text-gradient">reliable</span> and teams productive.
-                </p>
-              </div>
+              <SectionHeading
+                eyebrow="How I approach engineering"
+                title={<>Architecture that makes systems <span className="text-gradient">reliable</span> and teams productive.</>}
+                className="mb-20"
+              />
 
              <div className="grid md:grid-cols-2 gap-8">
                {APPROACH.map((point, i) => {
@@ -190,7 +188,7 @@ export default function About() {
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
-            className="mt-32 border-t border-[rgba(255,255,255,0.08)] pt-20"
+            className="mt-28 border-t border-[rgba(255,255,255,0.08)] pt-20"
           >
             <p className="text-[#94A3B8] text-lg leading-relaxed max-w-md mb-8 font-light">
               If you have a system that needs to be designed properly — not just shipped — I'd like to hear about it.

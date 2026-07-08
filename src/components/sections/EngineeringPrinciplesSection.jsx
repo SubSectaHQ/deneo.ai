@@ -10,6 +10,7 @@ const PRINCIPLES = [
     color: 'from-blue-500/10 to-cyan-500/5',
     border: 'border-blue-500/25',
     accent: 'text-blue-400',
+    bar: 'bg-blue-400',
   },
   {
     number: '02',
@@ -19,6 +20,7 @@ const PRINCIPLES = [
     color: 'from-emerald-500/10 to-teal-500/5',
     border: 'border-emerald-500/25',
     accent: 'text-emerald-400',
+    bar: 'bg-emerald-400',
   },
   {
     number: '03',
@@ -28,6 +30,7 @@ const PRINCIPLES = [
     color: 'from-violet-500/10 to-indigo-500/5',
     border: 'border-violet-500/25',
     accent: 'text-violet-400',
+    bar: 'bg-violet-400',
   },
   {
     number: '04',
@@ -37,6 +40,7 @@ const PRINCIPLES = [
     color: 'from-amber-500/10 to-orange-500/5',
     border: 'border-amber-500/25',
     accent: 'text-amber-400',
+    bar: 'bg-amber-400',
   },
 ];
 
@@ -80,10 +84,10 @@ export default function EngineeringPrinciplesSection() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.1, duration: 0.6 }}
-                className={`bg-gradient-to-br ${principle.color} border-2 ${principle.border} rounded-3xl p-8 backdrop-blur-sm hover:border-opacity-100 transition-all duration-300 group`}
+                className={`relative bg-gradient-to-br ${principle.color} border-2 ${principle.border} rounded-3xl p-8 backdrop-blur-sm hover:border-opacity-100 transition-all duration-300 group`}
               >
                 {/* Top accent bar */}
-                <div className={`absolute top-0 left-0 h-1 w-16 rounded-full ${principle.accent} opacity-60 group-hover:w-24 transition-all duration-300`} />
+                <div className={`absolute top-0 left-0 h-1 w-16 rounded-full ${principle.bar} opacity-60 group-hover:w-24 transition-all duration-300`} />
 
                 {/* Number + Icon */}
                 <div className="flex items-start justify-between mb-6">

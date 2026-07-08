@@ -22,35 +22,35 @@ import { ArrowRight } from 'lucide-react';
 
 const VARIANTS = {
   primary: [
-    'bg-gradient-to-r from-[#3B82F6] to-[#00D4FF]',
-    'text-[#050A14] font-bold',
-    'shadow-[0_0_20px_rgba(59,130,246,0.3)]',
-    'hover:shadow-[0_0_20px_rgba(0,212,255,0.35)]',
-    'hover:from-[#00D4FF] hover:to-[#3B82F6]',
+    'bg-gradient-to-r from-primary to-accent',
+    'text-primary-foreground font-bold',
+    'shadow-[0_0_20px_hsl(var(--primary)/0.3)]',
+    'hover:shadow-[0_0_20px_hsl(var(--accent)/0.35)]',
+    'hover:from-accent hover:to-primary',
     'disabled:opacity-30 disabled:cursor-not-allowed',
   ].join(' '),
 
   outline: [
     'bg-transparent',
-    'text-[#00D4FF]',
-    'border border-[rgba(0,212,255,0.4)]',
-    'hover:bg-[rgba(0,212,255,0.08)] hover:shadow-[0_0_20px_rgba(0,212,255,0.25)]',
+    'text-accent',
+    'border border-accent/40',
+    'hover:bg-accent/10 hover:shadow-[0_0_20px_hsl(var(--accent)/0.25)]',
     'disabled:opacity-30 disabled:cursor-not-allowed',
   ].join(' '),
 
   ghost: [
     'bg-transparent',
-    'text-[#94A3B8]',
+    'text-muted-foreground',
     'border border-transparent',
-    'hover:text-white hover:border-[rgba(59,130,246,0.3)]',
+    'hover:text-foreground hover:border-primary/30',
     'disabled:opacity-30 disabled:cursor-not-allowed',
   ].join(' '),
 
   danger: [
     'bg-transparent',
-    'text-[#EF4444]',
-    'border border-[rgba(239,68,68,0.3)]',
-    'hover:bg-[rgba(239,68,68,0.08)]',
+    'text-destructive',
+    'border border-destructive/30',
+    'hover:bg-destructive/10',
     'disabled:opacity-30 disabled:cursor-not-allowed',
   ].join(' '),
 };
@@ -96,10 +96,12 @@ export default function Button({
     </motion.span>
   );
 
-  if (to) return <Link to={to} className={block ? 'block' : 'inline-block'}>{inner}</Link>;
-  if (href) return <a href={href} target="_blank" rel="noopener noreferrer" className={block ? 'block' : 'inline-block'}>{inner}</a>;
+  const focusRing = 'rounded-md focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring';
+
+  if (to) return <Link to={to} className={`${block ? 'block' : 'inline-block'} ${focusRing}`}>{inner}</Link>;
+  if (href) return <a href={href} target="_blank" rel="noopener noreferrer" className={`${block ? 'block' : 'inline-block'} ${focusRing}`}>{inner}</a>;
   return (
-    <button type={type} onClick={onClick} disabled={disabled} className={block ? 'block w-full' : 'inline-block'}>
+    <button type={type} onClick={onClick} disabled={disabled} className={`${block ? 'block w-full' : 'inline-block'} ${focusRing}`}>
       {inner}
     </button>
   );

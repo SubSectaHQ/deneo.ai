@@ -15,13 +15,20 @@ export default function ProjectGallery({ gallery }) {
         <span className="font-mono text-[11px] text-[#475569] tracking-widest uppercase block mb-8">
           Gallery
         </span>
-        <div className="grid sm:grid-cols-2 gap-4">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {gallery.map((img, i) => (
             <div key={i} className="rounded-lg overflow-hidden border border-[rgba(59,130,246,0.1)]">
               <img
                 src={img.url}
                 alt={img.alt || img.caption || ''}
-                className="w-full object-cover aspect-video"
+                loading="lazy"
+                width={640}
+                height={360}
+                className="w-full object-cover aspect-video bg-muted"
+                onError={(e) => {
+                  e.currentTarget.onerror = null;
+                  e.currentTarget.style.display = 'none';
+                }}
               />
               {img.caption && (
                 <p className="px-4 py-2 text-xs text-[#475569]">{img.caption}</p>

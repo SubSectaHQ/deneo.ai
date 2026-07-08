@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, Search, ArrowUpRight } from 'lucide-react';
@@ -17,6 +17,9 @@ export default function NavBar({ onOpenCommand }) {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const location = useLocation();
+  const drawerId = 'mobile-nav-drawer';
+  const drawerRef = useRef(null);
+  const menuButtonRef = useRef(null);
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 48);
@@ -33,6 +36,45 @@ export default function NavBar({ onOpenCommand }) {
     const prev = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     return () => { document.body.style.overflow = prev; };
+  }, [menuOpen]);
+
+  // Focus trap, Escape-to-close, and focus restoration for the mobile drawer.
+  useEffect(() => {
+    if (!menuOpen) return;
+
+    const drawerNode = drawerRef.current;
+    const focusableSelector = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
+    const getFocusable = () => Array.from(drawerNode?.querySelectorAll(focusableSelector) || []);
+
+    const firstFocusable = getFocusable()[0];
+    firstFocusable?.focus();
+
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        setMenuOpen(false);
+        return;
+      }
+      if (event.key === 'Tab') {
+        const focusable = getFocusable();
+        if (focusable.length === 0) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
+    };
+
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown);
+      menuButtonRef.current?.focus();
+    };
   }, [menuOpen]);
 
   return (
@@ -116,9 +158,12 @@ export default function NavBar({ onOpenCommand }) {
 
           {/* Mobile menu button */}
           <button
+            ref={menuButtonRef}
             onClick={() => setMenuOpen(!menuOpen)}
             className="md:hidden text-[#94A3B8] hover:text-white transition-colors p-1"
             aria-label="Toggle menu"
+            aria-expanded={menuOpen}
+            aria-controls={drawerId}
           >
             {menuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -135,6 +180,11 @@ export default function NavBar({ onOpenCommand }) {
       <AnimatePresence>
         {menuOpen && (
           <motion.div
+            id={drawerId}
+            ref={drawerRef}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Mobile navigation"
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
