@@ -106,6 +106,7 @@ function ProjectCard({ project, mockupComponent: MockupComponent }) {
 
 export default function Systems() {
   const [projects, setProjects] = useState(SEED_PROJECTS);
+  const [isRefreshing, setIsRefreshing] = useState(true);
 
   useEffect(() => {
     trackPageView('/systems');
@@ -114,7 +115,9 @@ export default function Systems() {
         const data = await base44.entities.Project.list('order', 20);
         if (data && data.length > 0) setProjects(data);
       } catch (e) {
-        // Use seed data
+        console.warn('Failed to load live project data, using seed data', e);
+      } finally {
+        setIsRefreshing(false);
       }
     };
     load();

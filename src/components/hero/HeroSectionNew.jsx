@@ -54,19 +54,19 @@ export default function HeroSectionNew() {
           {/* Supporting copy */}
           <motion.p
             variants={item}
-            className="text-lg text-[#94A3B8] leading-relaxed mb-12 max-w-lg font-light"
+            className="lede mb-12 max-w-lg"
           >
             Event platforms, business automation, digital products, and private business tooling designed around real workflows, clean architecture, and truthful product storytelling.
           </motion.p>
 
-          <motion.div variants={item} className="grid grid-cols-3 gap-3 mb-12 max-w-lg">
+          <motion.div variants={item} className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-12 max-w-lg">
             {[
               { label: 'Years building', value: '5+' },
               { label: 'Portfolio systems', value: '7' },
               { label: 'Admin backend', value: 'Gated' },
             ].map((item) => (
               <div key={item.label} className="border border-cyan-400/15 bg-cyan-400/[0.04] px-3 py-3">
-                <p className="font-mono text-[8px] uppercase tracking-[0.2em] text-[#64748B]">{item.label}</p>
+                <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#94A3B8]">{item.label}</p>
                 <p className="mt-2 text-lg font-black text-white">{item.value}</p>
               </div>
             ))}
@@ -82,7 +82,7 @@ export default function HeroSectionNew() {
                            hover:shadow-lg hover:shadow-white/20 transition-all duration-200"
               >
                 Start a conversation
-                <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200" />
+                <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200" aria-hidden="true" />
               </Link>
             </MagneticButton>
             <Link
@@ -92,14 +92,14 @@ export default function HeroSectionNew() {
                          hover:border-cyan-500/70 hover:bg-cyan-500/10 hover:shadow-lg hover:shadow-cyan-500/20 transition-all duration-200 backdrop-blur-sm"
             >
               View work
-              <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200" />
+              <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200" aria-hidden="true" />
             </Link>
           </motion.div>
 
           {/* Status badge */}
           <motion.div variants={item} className="flex items-center gap-3">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 shadow-lg shadow-emerald-400/50" />
-            <span className="font-mono text-xs text-[#475569] tracking-widest uppercase">
+            <span className="w-2 h-2 rounded-full bg-emerald-400 shadow-lg shadow-emerald-400/50" aria-hidden="true" />
+            <span className="font-mono text-xs text-[#94A3B8] tracking-widest uppercase">
               Available for new projects
             </span>
           </motion.div>
@@ -113,6 +113,26 @@ export default function HeroSectionNew() {
           className="hidden md:block relative"
         >
           <EnhancedProductCollage />
+        </motion.div>
+
+        {/* Mobile: condensed product proof strip */}
+        <motion.div
+          variants={item}
+          className="md:hidden flex gap-3 overflow-x-auto pb-2 -mx-6 px-6"
+        >
+          {[
+            { label: 'Event platforms', value: 'Live ticketing & check-in' },
+            { label: 'Business automation', value: 'Workflow systems' },
+            { label: 'Admin tooling', value: 'Gated dashboards' },
+          ].map((card) => (
+            <div
+              key={card.label}
+              className="shrink-0 w-56 rounded-lg border border-cyan-400/15 bg-cyan-400/[0.04] px-4 py-4"
+            >
+              <p className="font-mono text-[11px] uppercase tracking-[0.15em] text-[#94A3B8]">{card.label}</p>
+              <p className="mt-2 text-sm text-white">{card.value}</p>
+            </div>
+          ))}
         </motion.div>
       </motion.div>
     </section>

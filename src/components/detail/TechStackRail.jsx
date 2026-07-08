@@ -24,7 +24,7 @@ export default function TechStackRail({ techStack = [] }) {
     <div className="system-panel p-6">
       <div className="flex items-center gap-2 mb-5">
         <div className="w-1 h-4 bg-gradient-to-b from-purple-400 to-electric-blue rounded-full" />
-        <span className="font-mono text-[11px] text-[#475569] tracking-widest uppercase">Tech Stack</span>
+        <span className="eyebrow">Tech Stack</span>
       </div>
       <div className="flex flex-wrap gap-2">
         {techStack.map((tech, i) => (

@@ -15,6 +15,7 @@ export default function Register() {
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [error, setError] = useState("");
+  const [confirmError, setConfirmError] = useState("");
   const [loading, setLoading] = useState(false);
   const [showOtp, setShowOtp] = useState(false);
   const [otpCode, setOtpCode] = useState("");
@@ -23,7 +24,7 @@ export default function Register() {
     e.preventDefault();
     setError("");
     if (password !== confirmPassword) {
-      setError("Passwords do not match");
+      setConfirmError("Passwords do not match");
       return;
     }
     setLoading(true);
@@ -190,11 +191,22 @@ export default function Register() {
               autoComplete="new-password"
               placeholder="••••••••"
               value={password}
-              onChange={(e) => setPassword(e.target.value)}
+              onChange={(e) => {
+                setPassword(e.target.value);
+                if (confirmPassword && e.target.value !== confirmPassword) {
+                  setConfirmError("Passwords do not match");
+                } else {
+                  setConfirmError("");
+                }
+              }}
               className="pl-10 h-12"
+              minLength={8}
               required
             />
           </div>
+          <p className="text-xs text-muted-foreground">
+            Use at least 8 characters.
+          </p>
         </div>
         <div className="space-y-2">
           <Label htmlFor="confirm">Confirm Password</Label>
@@ -207,10 +219,21 @@ export default function Register() {
               placeholder="••••••••"
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
+              onBlur={() => {
+                if (confirmPassword && password !== confirmPassword) {
+                  setConfirmError("Passwords do not match");
+                } else {
+                  setConfirmError("");
+                }
+              }}
               className="pl-10 h-12"
+              aria-invalid={!!confirmError}
               required
             />
           </div>
+          {confirmError && (
+            <p className="text-sm text-destructive">{confirmError}</p>
+          )}
         </div>
         <Button type="submit" className="w-full h-12 font-medium" disabled={loading}>
           {loading ? (

@@ -10,6 +10,8 @@ export default function CommandButton({
   icon = true,
   size = 'md',
   className = '',
+  type = 'button',
+  disabled = false,
 }) {
   const sizeClasses = {
     sm: 'px-4 py-2 text-xs',
@@ -43,7 +45,8 @@ export default function CommandButton({
       whileTap={{ scale: 0.98 }}
       className={`
         inline-flex items-center gap-2 rounded-md font-mono tracking-widest uppercase
-        transition-all duration-200 cursor-pointer
+        transition-all duration-200
+        ${disabled ? 'cursor-not-allowed opacity-50' : 'cursor-pointer'}
         ${sizeClasses[size]}
         ${variantClasses[variant]}
         ${className}
@@ -55,5 +58,9 @@ export default function CommandButton({
   );
 
   if (to) return <Link to={to}>{inner}</Link>;
-  return <button onClick={onClick}>{inner}</button>;
+  return (
+    <button type={type} onClick={onClick} disabled={disabled}>
+      {inner}
+    </button>
+  );
 }

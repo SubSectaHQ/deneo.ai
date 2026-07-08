@@ -1,16 +1,10 @@
 import { motion } from 'framer-motion';
 import { ArrowLeft, Database, ExternalLink, Layers3, LockKeyhole, Workflow } from 'lucide-react';
 import { Link } from 'react-router-dom';
-
-const STATUS_LABELS = {
-  live: { label: 'Live', color: 'text-emerald-400' },
-  active: { label: 'Active', color: 'text-emerald-400' },
-  concept: { label: 'Concept', color: 'text-amber-400' },
-  archived: { label: 'Archived', color: 'text-[#475569]' },
-};
+import StatusBadge from '@/components/ds/StatusBadge';
+import TechBadge from '@/components/ds/TechBadge';
 
 export default function CaseStudyHero({ project }) {
-  const status = STATUS_LABELS[project.status] || STATUS_LABELS.concept;
   const blueprint = [
     { label: 'Surface', value: project.category?.replace('_', ' ') || 'system', icon: Layers3 },
     { label: 'Workflow', value: project.features?.[0]?.title || 'Project flow', icon: Workflow },
@@ -40,9 +34,7 @@ export default function CaseStudyHero({ project }) {
           </Link>
 
           <div className="flex items-center gap-3 mb-6">
-            <span className={`font-mono text-[10px] tracking-[0.2em] uppercase ${status.color}`}>
-              {status.label}
-            </span>
+            <StatusBadge status={project.status} />
             {project.category && (
               <span className="font-mono text-[10px] text-[#334155] tracking-[0.2em] uppercase">
                 {project.category.replace('_', ' ')}
@@ -88,9 +80,7 @@ export default function CaseStudyHero({ project }) {
                 </p>
                 <p className="mt-2 text-sm text-[#94A3B8]">How this project is framed inside DENEO.AI</p>
               </div>
-              <span className={`font-mono text-[10px] uppercase tracking-[0.2em] ${status.color}`}>
-                {status.label}
-              </span>
+              <StatusBadge status={project.status} />
             </div>
 
             <div className="mt-5 grid gap-3 sm:grid-cols-2">
@@ -116,9 +106,7 @@ export default function CaseStudyHero({ project }) {
 
             <div className="mt-5 flex flex-wrap gap-2">
               {(project.tags || []).map((tag) => (
-                <span key={tag} className="border border-cyan-400/15 bg-cyan-400/[0.06] px-2.5 py-1.5 font-mono text-[9px] uppercase tracking-widest text-cyan-100">
-                  {tag}
-                </span>
+                <TechBadge key={tag} tech={tag} variant="mono" />
               ))}
             </div>
           </div>

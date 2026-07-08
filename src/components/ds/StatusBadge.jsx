@@ -9,6 +9,7 @@
  *   concept   — amber, "CONCEPT"
  *   internal  — purple, "INTERNAL"
  *   offline   — red, "OFFLINE"
+ *   archived  — slate, "ARCHIVED"
  *
  * Size: sm (default) | lg
  * States: static — no hover behaviour
@@ -24,9 +25,10 @@ const CONFIG = {
   concept:  { dot: 'bg-amber-400',     text: 'text-amber-400',    border: 'border-amber-400/20',   label: 'CONCEPT'  },
   internal: { dot: 'bg-purple-400',    text: 'text-purple-400',   border: 'border-purple-400/20',  label: 'INTERNAL' },
   offline:  { dot: 'bg-red-400',       text: 'text-red-400',      border: 'border-red-400/20',     label: 'OFFLINE'  },
+  archived: { dot: 'bg-slate-400',     text: 'text-slate-400',    border: 'border-slate-400/20',   label: 'ARCHIVED' },
 };
 
-export default function StatusBadge({ status = 'concept', label, size = 'sm' }) {
+export default function StatusBadge({ status = 'concept', label = '', size = 'sm' }) {
   const c = CONFIG[status] || CONFIG.concept;
   const sizeClass = size === 'lg' ? 'px-3 py-1.5 text-[11px] gap-2' : 'px-2.5 py-1 text-[10px] gap-1.5';
 

@@ -315,6 +315,7 @@ export default function CommandMenu({ open, onOpenChange }) {
                     <button
                       ref={(el) => (itemRefs.current[i] = el)}
                       id={cmd.id}
+                      tabIndex={-1}
                       role="option"
                       aria-selected={isActive}
                       onMouseMove={() => setActive(i)}

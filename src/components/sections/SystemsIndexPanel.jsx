@@ -43,11 +43,11 @@ export default function SystemsIndexPanel({ projects = [] }) {
             A quick index of every project. Click any one to read the full story — what it solves, how it works, and what runs behind the scenes.
           </p>
 
-          <p className="mt-8 font-mono text-[9px] uppercase tracking-[0.24em] text-[#475569]">Each write-up covers</p>
+          <p className="mt-8 font-mono text-[9px] uppercase tracking-[0.24em] text-[#94A3B8]">Each write-up covers</p>
           <div className="mt-4 space-y-3">
             {FLOW.map((item, index) => (
               <div key={item} className="grid grid-cols-[1.75rem_1fr] items-center gap-3">
-                <span className="font-mono text-[10px] text-[#475569]">{String(index + 1).padStart(2, '0')}</span>
+                <span className="font-mono text-[10px] text-[#94A3B8]">{String(index + 1).padStart(2, '0')}</span>
                 <div className="flex items-center gap-3">
                   <div className="h-px flex-1 bg-gradient-to-r from-cyan-400/35 to-transparent" />
                   <span className="text-sm font-semibold text-white">{item}</span>
@@ -60,12 +60,12 @@ export default function SystemsIndexPanel({ projects = [] }) {
             <div className="border border-white/10 bg-white/[0.03] p-4">
               <Boxes className="h-4 w-4 text-emerald-300" />
               <p className="mt-3 text-2xl font-black text-white">{projects.length}</p>
-              <p className="mt-1 font-mono text-[9px] uppercase tracking-widest text-[#64748B]">projects built</p>
+              <p className="mt-1 font-mono text-[9px] uppercase tracking-widest text-[#94A3B8]">projects built</p>
             </div>
             <div className="border border-white/10 bg-white/[0.03] p-4">
               <Layers3 className="h-4 w-4 text-blue-300" />
               <p className="mt-3 text-2xl font-black text-white">Real</p>
-              <p className="mt-1 font-mono text-[9px] uppercase tracking-widest text-[#64748B]">working products</p>
+              <p className="mt-1 font-mono text-[9px] uppercase tracking-widest text-[#94A3B8]">working products</p>
             </div>
           </div>
         </div>

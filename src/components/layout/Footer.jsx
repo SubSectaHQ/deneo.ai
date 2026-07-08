@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 
 const isMac = typeof navigator !== 'undefined' && /mac|iphone|ipad|ipod/i.test(navigator.platform || navigator.userAgent);
 
@@ -10,6 +10,8 @@ const EXPLORE = [
 ];
 
 export default function Footer() {
+  const location = useLocation();
+
   return (
     <footer className="relative z-10 mt-24 border-t border-white/[0.06]">
       <div className="mx-auto grid max-w-7xl gap-10 px-6 py-14 md:grid-cols-[1.6fr_1fr_1fr] md:px-12">
@@ -35,16 +37,24 @@ export default function Footer() {
         <div>
           <p className="mb-5 font-mono text-[10px] uppercase tracking-[0.24em] text-[#475569]">Explore</p>
           <ul className="space-y-3">
-            {EXPLORE.map((item) => (
-              <li key={item.to}>
-                <Link
-                  to={item.to}
-                  className="text-sm text-[#94A3B8] transition-colors hover:text-cyan-300"
-                >
-                  {item.label}
-                </Link>
-              </li>
-            ))}
+            {EXPLORE.map((item) => {
+              const isActive = item.to === '/'
+                ? location.pathname === '/'
+                : location.pathname === item.to || location.pathname.startsWith(item.to + '/');
+              return (
+                <li key={item.to}>
+                  <Link
+                    to={item.to}
+                    aria-current={isActive ? 'page' : undefined}
+                    className={`text-sm transition-colors hover:text-cyan-300 ${
+                      isActive ? 'text-cyan-accent' : 'text-[#94A3B8]'
+                    }`}
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
         </div>
 

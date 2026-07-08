@@ -20,7 +20,7 @@ import { motion } from 'framer-motion';
 export default function SectionHeading({
   eyebrow,
   title,
-  subtext,
+  subtext = '',
   align = 'left',
   accent = false,
   className = '',

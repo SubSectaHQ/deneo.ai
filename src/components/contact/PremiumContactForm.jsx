@@ -11,11 +11,11 @@ const PROJECT_TYPES = [
 ];
 
 const STEPS = [
-  { id: 'name', prompt: 'Your name?', field: 'name', type: 'text', placeholder: 'John Doe' },
-  { id: 'email', prompt: 'Your email address?', field: 'email', type: 'text', placeholder: 'your@email.com' },
-  { id: 'org', prompt: 'Company or context?', field: 'organisation', type: 'text', placeholder: 'Your company' },
+  { id: 'name', prompt: 'Your name?', field: 'name', type: 'text', placeholder: 'John Doe', autoComplete: 'name' },
+  { id: 'email', prompt: 'Your email address?', field: 'email', type: 'text', placeholder: 'your@email.com', autoComplete: 'email' },
+  { id: 'org', prompt: 'Company or context?', field: 'organisation', type: 'text', placeholder: 'Your company', autoComplete: 'organization' },
   { id: 'type', prompt: 'What kind of project?', field: 'projectType', type: 'select' },
-  { id: 'brief', prompt: 'Describe what you need built.', field: 'brief', type: 'multiline', placeholder: 'Tell me about the challenge...' },
+  { id: 'brief', prompt: 'Describe what you need built.', field: 'brief', type: 'multiline', placeholder: 'Tell me about the challenge...', autoComplete: 'off' },
 ];
 
 export default function PremiumContactForm() {
@@ -33,7 +33,10 @@ export default function PremiumContactForm() {
   const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
   const advance = () => {
-    if (!current.trim()) return;
+    if (!current.trim()) {
+      setFieldError('Required');
+      return;
+    }
     // Inline validation for the email step.
     if (currentStep.field === 'email' && !EMAIL_RE.test(current.trim())) {
       setFieldError('Please enter a valid email address.');
@@ -147,10 +150,13 @@ export default function PremiumContactForm() {
                     </div>
 
                     {currentStep.type === 'select' ? (
-                      <div className="space-y-2 mb-6">
+                      <div className="space-y-2 mb-6" role="radiogroup" aria-label={currentStep.prompt}>
                         {PROJECT_TYPES.map((opt, i) => (
                           <motion.button
                             key={opt.value}
+                            role="radio"
+                            aria-checked={values.projectType === opt.value}
+                            aria-label={opt.label}
                             initial={{ opacity: 0, x: -8 }}
                             animate={{ opacity: 1, x: 0 }}
                             transition={{ delay: i * 0.06 }}
@@ -178,6 +184,8 @@ export default function PremiumContactForm() {
                               value={current}
                               onChange={(e) => { setCurrent(e.target.value); if (fieldError) setFieldError(''); }}
                               placeholder={currentStep.placeholder}
+                              aria-label={currentStep.prompt}
+                              autoComplete={currentStep.autoComplete}
                               autoFocus
                               rows={4}
                               className="flex-1 bg-transparent text-white placeholder-[#2A3A50] focus:outline-none resize-none text-sm font-mono leading-relaxed"
@@ -188,6 +196,8 @@ export default function PremiumContactForm() {
                               value={current}
                               onChange={(e) => { setCurrent(e.target.value); if (fieldError) setFieldError(''); }}
                               placeholder={currentStep.placeholder}
+                              aria-label={currentStep.prompt}
+                              autoComplete={currentStep.autoComplete}
                               autoFocus
                               onKeyDown={(e) => e.key === 'Enter' && advance()}
                               className="flex-1 bg-transparent text-white placeholder-[#2A3A50] focus:outline-none text-sm font-mono"
@@ -240,12 +250,25 @@ export default function PremiumContactForm() {
                   <p className="font-mono text-xs text-[#FF5F57]">✗ transmission failed</p>
                   <p className="font-mono text-xs text-[#94A3B8]">I couldn't save your inquiry just now.</p>
                   <div className="pt-5 flex flex-col gap-4">
-                    <button
-                      onClick={() => submit(values)}
-                      className="self-start px-5 py-2.5 rounded border border-[rgba(0,212,255,0.25)] bg-[#030C18] text-cyan-400 text-sm font-mono font-semibold hover:border-cyan-400/60 hover:bg-cyan-500/8 hover:text-cyan-300 transition-all duration-150"
-                    >
-                      ↻ Try again
-                    </button>
+                    <div className="flex flex-wrap gap-3">
+                      <button
+                        onClick={() => submit(values)}
+                        className="self-start px-5 py-2.5 rounded border border-[rgba(0,212,255,0.25)] bg-[#030C18] text-cyan-400 text-sm font-mono font-semibold hover:border-cyan-400/60 hover:bg-cyan-500/8 hover:text-cyan-300 transition-all duration-150"
+                      >
+                        ↻ Try again
+                      </button>
+                      <button
+                        onClick={() => {
+                          setError(false);
+                          setFieldError('');
+                          setStep(0);
+                          setCurrent(values.name);
+                        }}
+                        className="self-start px-5 py-2.5 rounded border border-[rgba(0,212,255,0.12)] bg-[#030C18] text-[#94A3B8] text-sm font-mono hover:border-cyan-500/40 hover:text-cyan-300 transition-all duration-150"
+                      >
+                        ← Edit answers
+                      </button>
+                    </div>
                     <p className="font-mono text-xs text-[#475569]">
                       Or email <span className="text-cyan-400">hello@deneo.ai</span> directly.
                     </p>
