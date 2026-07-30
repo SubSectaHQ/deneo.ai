@@ -12,9 +12,16 @@
  * view, which on a 5,000px document means the reader is never once looking at
  * settled type.
  */
+/**
+ * md:scroll-mt-12 is on every clause in this document, not just this one: html
+ * sets scroll-padding-top: 4.5rem for the sticky masthead alone, and from md up
+ * the contents strip sticks beneath it and eats another ~46px. Without the extra
+ * margin an anchor from the contents strip lands the heading underneath the strip
+ * that was just clicked.
+ */
 export default function CaseStudySection({ id, num, heading, meta, children, className = '' }) {
   return (
-    <section id={id} className="register-section" aria-labelledby={`${id}-heading`}>
+    <section id={id} className="register-section md:scroll-mt-12" aria-labelledby={`${id}-heading`}>
       <div className="shell grid gap-y-6 py-12 md:grid-cols-[var(--rail)_minmax(0,1fr)] md:gap-x-8 md:py-20">
         <span className="folio folio-signal md:pt-2">{num}</span>
 

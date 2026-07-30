@@ -1,5 +1,7 @@
+import { useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import GlobalLayout from '@/components/layout/GlobalLayout';
+import { trackPageView } from '@/lib/content';
 import { facts } from '@/lib/derive';
 import { useSeo } from '@/lib/seo';
 
@@ -22,16 +24,39 @@ import { useSeo } from '@/lib/seo';
 const isApple =
   typeof navigator !== 'undefined' && /mac|iphone|ipad|ipod/i.test(navigator.userAgent);
 
+/* Counted once at module scope, not per render. The description in particular has
+   to be a stable reference: useSeo lists it in its dependency array, so building
+   the string inside the component would re-run the whole head-rewriting effect on
+   every render for a value that never changes. */
+const f = facts();
+const NOT_FOUND_DESCRIPTION =
+  `No entry exists at this address. The register indexes ${f.systems} systems; ` +
+  'the index and the full list are one click away.';
+
 export default function PageNotFound() {
   const location = useLocation();
   const path = location.pathname;
-  const f = facts();
 
-  useSeo({
-    title: 'Page not found',
-    description: 'No entry exists at this address. The register indexes seven systems; the index and the full list are one click away.',
-    path,
-  });
+  useSeo({ title: 'Page not found', description: NOT_FOUND_DESCRIPTION, path });
+
+  /* useSeo writes a canonical <link> pointing at whatever URL was mistyped, which
+     would invite a crawler to index an infinite family of dead addresses. There is
+     no noindex option in useSeo and seo.js is not this file's to change, so the
+     directive is added here and removed on unmount — a stale noindex left behind on
+     a real route would be far worse than the problem it fixes. */
+  useEffect(() => {
+    const meta = document.createElement('meta');
+    meta.name = 'robots';
+    meta.content = 'noindex, follow';
+    document.head.appendChild(meta);
+    return () => meta.remove();
+  }, []);
+
+  // A 404 is the one page view genuinely worth recording: each one is a broken
+  // link or a stale bookmark, and the path is in the event.
+  useEffect(() => {
+    trackPageView(path);
+  }, [path]);
 
   return (
     <GlobalLayout>

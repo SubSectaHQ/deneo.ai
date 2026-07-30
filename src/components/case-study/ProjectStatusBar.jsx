@@ -42,7 +42,13 @@ export default function ProjectStatusBar({ project }) {
   // and the top hairline of the next band stack into an unintended double rule.
   return (
     <div className="shell pb-12 md:pb-16">
-      <dl className="grid grid-cols-2 gap-px border border-rule bg-rule md:grid-cols-3 lg:grid-cols-6">
+      {/* The table carries no visible heading — it reads as a ledger directly
+          under the masthead — so it needs a name of its own, or a screen reader
+          reaches six unlabelled term/definition pairs with no context. */}
+      <dl
+        aria-label={`${project.title} — record figures`}
+        className="grid grid-cols-2 gap-px border border-rule bg-rule md:grid-cols-3 lg:grid-cols-6"
+      >
         {cells.map((cell) => (
           <div key={cell.label} className="bg-ground px-5 py-5">
             <dt className="folio">{cell.label}</dt>

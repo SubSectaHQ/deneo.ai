@@ -2,7 +2,7 @@ import { Fragment, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import GlobalLayout from '@/components/layout/GlobalLayout';
 import { fetchProjects, seedProjects, trackPageView } from '@/lib/content';
-import { facts, liveHost, stackUsage, NO_PUBLIC_URL } from '@/lib/derive';
+import { facts, hostOrUnshipped, stackUsage, NO_PUBLIC_URL } from '@/lib/derive';
 import { PROJECT_SHOTS, hasShots } from '@/lib/projectShots';
 import { personJsonLd, useSeo } from '@/lib/seo';
 
@@ -19,10 +19,11 @@ import { personJsonLd, useSeo } from '@/lib/seo';
  * What replaced it: one column of prose in which every noun and every number
  * comes out of the project data — the technologies, the systems that use each
  * one, the open roadmap items, the screenshot ledger. The page therefore cannot
- * make a claim the register does not already support. The three biographical
- * facts the old page carried that are not in the data — Australia, roughly five
- * years, sole author — are preserved, and they are the only unsourced statements
- * here.
+ * make a claim the register does not already support. The biographical facts the
+ * old page carried that are not in the project data — Australia, more than five
+ * years, sole author, C# experience, automation tooling written for internal use
+ * — are preserved verbatim in substance, and they are the only unsourced
+ * statements on the page. Everything else is a lookup.
  *
  * Set as a register spread: section number hanging in the left rail, prose in the
  * measure, marginalia in the outer rail. Three of the five passages carry a
@@ -63,6 +64,19 @@ const ORIGINS = [
 ];
 
 const pad = (n) => String(n).padStart(2, '0');
+
+/**
+ * The meta description is derived at module scope rather than from the fetched
+ * list. It is deliberately NOT reactive: rewriting <meta> after a network round
+ * trip changes nothing for a crawler that already read the head, and it would
+ * make the string a new object on every fetch and re-run the whole SEO effect.
+ * The counts still come out of derive.js, so they cannot go stale by hand.
+ */
+const SEED_FACTS = facts();
+const ABOUT_DESCRIPTION =
+  `Deneo — a solo software builder in Australia. ${SEED_FACTS.systems} systems, ` +
+  `${SEED_FACTS.liveDomains} of them live on their own domains: event ticketing with ` +
+  `PostgreSQL seat locks, offline door scanning, coaching and studio platforms.`;
 
 /** "A, B and C" — both the prose and the marginal notes need it. */
 const nameList = (items) =>
@@ -132,8 +146,7 @@ export default function About() {
 
   useSeo({
     title: 'About',
-    description:
-      'Deneo — a solo software builder in Australia. Seven systems, six of them live on their own domains: event ticketing with PostgreSQL seat locks, offline door scanning, coaching and studio platforms.',
+    description: ABOUT_DESCRIPTION,
     path: '/about',
     jsonLd: personJsonLd,
   });
@@ -170,8 +183,12 @@ export default function About() {
   const reactCount = countOf('React');
   const stripeUsers = usedBy('Stripe');
   const socketUsers = usedBy('WebSockets');
+  const typescriptUsers = usedBy('TypeScript');
   const typescriptCount = countOf('TypeScript');
   const workerCount = countOf('Service Workers');
+  // The long tail is the interesting half of a stack list: most of these appear
+  // once, which is the fact a badge cloud would hide.
+  const singleUse = usage.filter((u) => u.projectCount === 1).length;
   // C# is on the owner's CV and on none of these seven. The sentence is only
   // written when the data still agrees with it.
   const cSharpAbsent = countOf('C#') === 0;
@@ -221,7 +238,7 @@ export default function About() {
           <p className="folio">
             Australia
             <span className="px-2" aria-hidden="true">·</span>
-            about five years
+            more than five years
             <span className="px-2" aria-hidden="true">·</span>
             sole author
           </p>
@@ -236,7 +253,7 @@ export default function About() {
             </h1>
 
             <p className="lede mt-8">
-              My name is Deneo. I have been building software for about five years, I work from
+              My name is Deneo. I have been building software for more than five years, I work from
               Australia, and I am the only person who has ever committed to any of these{' '}
               {f.systems} systems.
             </p>
@@ -247,7 +264,9 @@ export default function About() {
               {unshipped.length === 1 && (
                 <>
                   {' '}
-                  The remaining one, <Entry project={unshipped[0]} />, has no public address yet.
+                  {/* The canonical phrasing, not a fourth way of saying it: derive.js owns
+                      the wording so the unshipped entry reads identically everywhere. */}
+                  The remaining one, <Entry project={unshipped[0]} />, has {NO_PUBLIC_URL}.
                 </>
               )}
             </p>
@@ -280,7 +299,7 @@ export default function About() {
                 <div key={o.slug}>
                   <dt className="text-[0.8125rem] text-ink">{o.project.title}</dt>
                   <dd className="folio mt-1.5 leading-relaxed">
-                    {liveHost(o.project) ?? NO_PUBLIC_URL}
+                    {hostOrUnshipped(o.project)}
                     <span className="px-1.5" aria-hidden="true">·</span>
                     {o.project.features?.length ?? 0} features
                     <span className="px-1.5" aria-hidden="true">·</span>
@@ -334,9 +353,12 @@ export default function About() {
               {typescriptCount > 0 && <NoteRow term="TypeScript" value={`${typescriptCount} system`} />}
               {cSharpAbsent && <NoteRow term="C#" value="none here" />}
             </dl>
+            {/* This note used to point at a stack table on the index page. No such
+                table is rendered there, so the sentence was a cross-reference to
+                nothing; it now states a figure this page can prove on its own. */}
             <p className="small-print mt-5">
-              {usage.length} technologies appear across the register. The count of systems behind
-              each one is on the index page.
+              {usage.length} technologies appear across the register, {singleUse} of them on
+              exactly one system.
             </p>
           </Marginalia>
         }
@@ -382,8 +404,16 @@ export default function About() {
 
         <p>
           TypeScript is on {typescriptCount} row{typescriptCount === 1 ? '' : 's'} out of{' '}
-          {f.systems}.{cSharpAbsent && ' C# is a language I have worked in and it is on none of them.'}{' '}
-          I would rather show you the count than a wall of logos I could claim without evidence.
+          {f.systems}
+          {typescriptUsers.length === 1 && (
+            <>
+              , <Entry project={typescriptUsers[0]} />
+            </>
+          )}
+          .{cSharpAbsent && ' C# is a language I have worked in and it is on none of these seven.'}{' '}
+          Neither is the automation tooling I maintain for my own operations, because this list is
+          generated from the {f.systems} entries rather than typed out of a CV — anything I have not
+          shipped into one of them does not get to appear on it.
         </p>
       </Passage>
 

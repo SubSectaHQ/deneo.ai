@@ -29,14 +29,13 @@ const firstSentence = (text) => {
   return match ? match[0].trim() : String(text ?? '').trim();
 };
 
-function Plate({ project, shot, n, eager = false, tall = false }) {
+function Plate({ project, shot, n, tall = false }) {
   return (
     <figure>
       <div className={`mount overflow-hidden ${tall ? 'aspect-[16/10]' : 'aspect-[4/3]'}`}>
         <Shot
           name={shot.name}
           alt={`${project.title} — ${shot.caption}`}
-          eager={eager}
           className="h-full w-full object-cover"
         />
       </div>
@@ -58,7 +57,7 @@ export default function ProjectGallery({ project, id }) {
   const cols = shown.length >= 3 ? 'sm:grid-cols-3' : 'sm:grid-cols-2';
 
   return (
-    <section id={id} className="register-section" aria-labelledby={`${id}-heading`}>
+    <section id={id} className="register-section md:scroll-mt-12" aria-labelledby={`${id}-heading`}>
       <div className="shell py-12 md:py-16">
         <div className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2 pb-8">
           <h2 id={`${id}-heading`} className="folio folio-signal">
@@ -80,7 +79,11 @@ export default function ProjectGallery({ project, id }) {
           </div>
         ) : (
           <>
-            <Plate project={project} shot={lead} n={1} eager tall />
+            {/* Deliberately not eager. The plates sit below the masthead, the
+                summary, the ledger table and the contents strip — around 900px
+                down on a laptop — so fetchPriority="high" here only takes
+                bandwidth off the font files that render the LCP heading. */}
+            <Plate project={project} shot={lead} n={1} tall />
 
             {shown.length > 0 && (
               <div className={`mt-10 grid gap-8 ${cols}`}>

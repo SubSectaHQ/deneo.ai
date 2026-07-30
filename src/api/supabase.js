@@ -23,12 +23,48 @@ const headers = (extra = {}) => ({
   ...extra,
 });
 
+/**
+ * How long a read may take before we give up and serve local content instead.
+ *
+ * This is not a nicety. Every read has a seed-data fallback, but a fallback that
+ * only runs on rejection is useless against the failure that actually strands a
+ * page: a request that neither succeeds nor fails. Without this, an unreachable
+ * or slow backend leaves a page sitting on its loading skeleton indefinitely —
+ * which is a worse outcome than having no backend at all.
+ */
+const READ_TIMEOUT_MS = 4000;
+
+/**
+ * Combine the caller's abort signal with a timeout.
+ * AbortSignal.any is not in every browser we care about yet, so this is done by
+ * hand rather than assumed.
+ */
+function withTimeout(signal, ms) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(new Error('supabase-timeout')), ms);
+  const onAbort = () => controller.abort(signal.reason);
+  if (signal) {
+    if (signal.aborted) controller.abort(signal.reason);
+    else signal.addEventListener('abort', onAbort, { once: true });
+  }
+  const cleanup = () => {
+    clearTimeout(timer);
+    signal?.removeEventListener('abort', onAbort);
+  };
+  return { signal: controller.signal, cleanup };
+}
+
 /** GET a table. `query` is a PostgREST query string, e.g. `select=*&order=sort_order`. */
 export async function select(table, query = 'select=*', { signal } = {}) {
   if (!isConfigured) throw new Error('supabase-not-configured');
-  const res = await fetch(restUrl(`${table}?${query}`), { headers: headers(), signal });
-  if (!res.ok) throw new Error(`supabase select ${table} failed: ${res.status}`);
-  return res.json();
+  const timed = withTimeout(signal, READ_TIMEOUT_MS);
+  try {
+    const res = await fetch(restUrl(`${table}?${query}`), { headers: headers(), signal: timed.signal });
+    if (!res.ok) throw new Error(`supabase select ${table} failed: ${res.status}`);
+    return await res.json();
+  } finally {
+    timed.cleanup();
+  }
 }
 
 /** POST rows into a table. Returns the inserted rows unless `returning: 'minimal'`. */

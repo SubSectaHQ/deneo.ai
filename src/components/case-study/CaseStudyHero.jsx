@@ -18,9 +18,17 @@ import { liveHost, facts, NO_PUBLIC_URL } from '@/lib/derive';
  * inside the 1152px well without hyphenating. h1 carries text-wrap: balance from
  * index.css, so at the 5.25rem cap the long titles set as two even lines.
  */
-export default function CaseStudyHero({ project, index = -1, total = 0 }) {
+export default function CaseStudyHero({ project, projects = [] }) {
   const host = liveHost(project);
   const tags = project.tags ?? [];
+
+  // Position in the register and the register's shipping figures, both read off
+  // the loaded set. Passing undefined lets facts() fall back to its seed-data
+  // default, which is the correct floor — a count is never typed into this file.
+  const loaded = projects.length > 0;
+  const f = facts(loaded ? projects : undefined);
+  const index = loaded ? projects.findIndex((p) => p.slug === project.slug) : -1;
+  const total = loaded ? projects.length : 0;
 
   return (
     <section className="shell pb-12 pt-8 md:pb-16 md:pt-10" aria-labelledby="record-title">
@@ -72,7 +80,12 @@ export default function CaseStudyHero({ project, index = -1, total = 0 }) {
             />
           </a>
         ) : (
-          <span className="small-print">{project.title} has {NO_PUBLIC_URL} — it is the 1 of {facts().systems} not on the public internet.</span>
+          /* Both figures are counted, not asserted: "the 1 of 7" was typed here
+             and would have gone silently wrong the day this project shipped. */
+          <span className="small-print max-w-[54ch]">
+            {f.liveDomains} of {f.systems} systems in the register answer on a live
+            domain. {project.title} is not one of them — {NO_PUBLIC_URL}.
+          </span>
         )}
 
         {tags.length > 0 && <span className="folio">{tags.join(' · ')}</span>}

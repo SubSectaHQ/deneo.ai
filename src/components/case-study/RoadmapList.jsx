@@ -30,7 +30,7 @@ export default function RoadmapList({ roadmap = [], id, num }) {
   );
 
   return (
-    <section id={id} className="register-section" aria-labelledby={`${id}-heading`}>
+    <section id={id} className="register-section md:scroll-mt-12" aria-labelledby={`${id}-heading`}>
       <div className="shell grid gap-y-6 py-12 md:grid-cols-[var(--rail)_minmax(0,1fr)] md:gap-x-8 md:py-20">
         <span className="folio folio-signal md:pt-2">{num}</span>
 

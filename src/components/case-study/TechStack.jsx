@@ -22,7 +22,7 @@ export default function TechStack({ techStack = [], id, num }) {
     .sort((a, b) => (b.projectCount ?? 0) - (a.projectCount ?? 0) || a.name.localeCompare(b.name));
 
   return (
-    <section id={id} className="register-section" aria-labelledby={`${id}-heading`}>
+    <section id={id} className="register-section md:scroll-mt-12" aria-labelledby={`${id}-heading`}>
       <div className="shell grid gap-y-6 py-12 md:grid-cols-[var(--rail)_minmax(0,1fr)] md:gap-x-8 md:py-20">
         <span className="folio folio-signal md:pt-2">{num}</span>
 

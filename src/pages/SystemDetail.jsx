@@ -71,23 +71,94 @@ function clausePlan(project) {
   }));
 }
 
-/** The document's contents line. Real anchors, so it works before hydration. */
+/**
+ * The document's contents line — plain anchors, so it navigates with no JS at
+ * all, plus a reading-position marker layered on top.
+ *
+ * On a record this long (the CANITICK.IT page runs past 4,000px) a static list of
+ * seven anchors tells you what the document contains but never where in it you
+ * are. The observer below marks the clause currently under the reading line, so
+ * the strip doubles as a running head. That is information, not decoration, which
+ * is the bar a non-hover interaction has to clear here.
+ *
+ * The marker reuses .rule-in's own mechanism — background-size on the label — so
+ * the "current" state is drawn by exactly the same 240ms transition as hover, and
+ * the global prefers-reduced-motion rule flattens it with no JS branch.
+ *
+ * Sticky only from md up. Below that the navbar (3.5rem) plus this strip would
+ * take ~110px of permanent chrome off a phone viewport, which costs more reading
+ * area than the position readout is worth.
+ */
 function ContentsStrip({ plan }) {
+  const [current, setCurrent] = useState(null);
+
+  // Keyed on the id list rather than the array: clausePlan() builds a fresh array
+  // on every render of the page, so depending on `plan` itself would tear down and
+  // rebuild the observer continuously.
+  const ids = plan.map((c) => c.id).join(',');
+
+  useEffect(() => {
+    const order = ids ? ids.split(',') : [];
+    const els = order.map((id) => document.getElementById(id)).filter(Boolean);
+    if (els.length === 0) return undefined;
+
+    const intersecting = new Set();
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) intersecting.add(e.target.id);
+          else intersecting.delete(e.target.id);
+        }
+        // The topmost clause still inside the band is the one being read. When
+        // the band is empty — between clauses, or past the last one — the marker
+        // holds rather than flickering off.
+        const next = order.find((id) => intersecting.has(id));
+        if (next) setCurrent(next);
+      },
+      // A reading band that starts below the sticky chrome and ends just past
+      // halfway down the viewport, so a clause claims the marker when its heading
+      // reaches the top of the reading area, not when its last line leaves.
+      { rootMargin: '-136px 0px -45% 0px' },
+    );
+
+    els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, [ids]);
+
   if (plan.length < 2) return null;
 
+  // -mb-px pulls the following section up so the strip's bottom hairline and that
+  // section's top hairline land on the same pixel rather than stacking into a 2px
+  // band. Both are rgba, so they composite to about --rule-strong: one heavier
+  // rule under the running head, which is what a running head should sit on.
   return (
-    <nav aria-label="Contents" className="register-section">
-      <div className="shell flex flex-wrap items-baseline gap-x-6 gap-y-3 py-5">
-        {plan.map((clause) => (
-          <a
-            key={clause.id}
-            href={`#${clause.id}`}
-            className="folio inline-flex items-baseline gap-2 transition-colors duration-200 ease-register hover:text-ink focus-visible:text-ink"
-          >
-            <span className="folio-signal">{clause.num}</span>
-            <span className="rule-in pb-0.5">{clause.label}</span>
-          </a>
-        ))}
+    <nav
+      aria-label="Contents"
+      className="register-section rule-b -mb-px bg-ground md:sticky md:top-14 md:z-40"
+    >
+      {/* Horizontal scroll rather than wrap: wrapping seven clauses to two lines
+          on a phone doubles the strip's height. The overflow is scoped to this
+          element, so the page body never scrolls sideways. */}
+      <div className="shell flex items-baseline gap-x-6 overflow-x-auto py-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        {plan.map((clause) => {
+          const active = clause.id === current;
+          return (
+            <a
+              key={clause.id}
+              href={`#${clause.id}`}
+              aria-current={active ? 'location' : undefined}
+              className={`folio inline-flex shrink-0 items-baseline gap-2 transition-colors duration-200 ease-register hover:text-ink focus-visible:text-ink ${
+                active ? 'text-ink' : ''
+              }`}
+            >
+              <span className={active ? 'folio-signal' : ''}>{clause.num}</span>
+              <span className="rule-in pb-0.5" style={active ? { backgroundSize: '100% 1px' } : undefined}>
+                {clause.label}
+              </span>
+            </a>
+          );
+        })}
       </div>
     </nav>
   );
@@ -148,15 +219,24 @@ function RecordNotFound({ slug }) {
 
 export default function SystemDetail() {
   const { slug } = useParams();
-  const [project, setProject] = useState(null);
-  const [projects, setProjects] = useState([]);
-  const [loading, setLoading] = useState(true);
+
+  // Seed-first. The local data is the guaranteed floor for every record, so a
+  // known slug renders complete on the first paint and live data upgrades it in
+  // place — no skeleton, no layout shift, and nothing to see if the backend is
+  // slow or down. Only a slug we have never heard of has to wait, because for
+  // that one the fetch is the only thing that can tell 404 from "not seeded yet".
+  const seedRecord = useMemo(() => seedProjects().find((p) => p.slug === slug) ?? null, [slug]);
+
+  const [project, setProject] = useState(seedRecord);
+  const [projects, setProjects] = useState(seedProjects);
+  const [loading, setLoading] = useState(!seedRecord);
 
   useEffect(() => {
     const controller = new AbortController();
     let live = true;
 
-    setLoading(true);
+    setProject(seedRecord);
+    setLoading(!seedRecord);
 
     // Both requests are wanted: the record itself, and the ordered set the pager
     // and the "Record 03 / 07" folio need. fetchProjects falls back to seed data
@@ -187,7 +267,7 @@ export default function SystemDetail() {
       live = false;
       controller.abort();
     };
-  }, [slug]);
+  }, [slug, seedRecord]);
 
   // Memoised because useSeo depends on this object's identity: rebuilt every
   // render, it would tear down and re-append the JSON-LD script on every render.
@@ -223,8 +303,8 @@ export default function SystemDetail() {
 
   const plan = clausePlan(project);
   const clause = (key) => plan.find((c) => c.key === key);
-  const index = projects.findIndex((p) => p.slug === project.slug);
-  const others = Math.max(facts(projects.length ? projects : seedProjects()).systems - 1, 0);
+  const register = facts(projects.length ? projects : seedProjects());
+  const others = Math.max(register.systems - 1, 0);
 
   const problem = clause('problem');
   const solution = clause('solution');
@@ -237,7 +317,7 @@ export default function SystemDetail() {
   return (
     <GlobalLayout>
       <article>
-        <CaseStudyHero project={project} index={index} total={projects.length} />
+        <CaseStudyHero project={project} projects={projects} />
 
         <ProjectStatusBar project={project} />
 
@@ -285,10 +365,14 @@ export default function SystemDetail() {
               </h2>
               {/* Deliberately no claim about live hosts here: aftermath-events has
                   no public URL, so "with the host where it runs" would be false for
-                  one of the seven. What every record does carry is the clause pair. */}
+                  one of the seven. The clause counts are true of the set as loaded,
+                  and the two examples are quoted from the records themselves rather
+                  than summarised into a claim. */}
               <p className={`${PROSE} mt-8`}>
-                Each one is set the same way — the failure it had to survive, then the
-                mechanism that solved it.
+                {register.challenges} clauses across the register are written this way —
+                the failure first, then the mechanism. PostgreSQL advisory locks against
+                two buyers holding one seat on CANITICK.IT; a local scan queue on CANISCAN
+                for the nights the venue wifi does not hold.
               </p>
 
               <div className="mt-10 flex flex-wrap items-baseline gap-x-10 gap-y-4">
