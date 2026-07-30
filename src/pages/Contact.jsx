@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import GlobalLayout from '@/components/layout/GlobalLayout';
 import PremiumContactForm from '@/components/contact/PremiumContactForm';
 import { seedProjects, trackPageView } from '@/lib/content';
-import { facts, liveHost } from '@/lib/derive';
+import { facts } from '@/lib/derive';
 import { useSeo } from '@/lib/seo';
 
 /**
@@ -125,7 +125,8 @@ export default function Contact() {
                     {CONTACT_EMAIL}
                   </a>
                   <p className="small-print mt-3">
-                    The same inbox the form writes to. Email skips the form, not the reading.
+                    Reaches the same person the docket does. Nothing about the form is required —
+                    a plain email carrying the same five answers works identically.
                   </p>
                 </dd>
               </div>
@@ -136,10 +137,11 @@ export default function Contact() {
               <div className="rule-t py-6">
                 <dt className="folio">What is stored</dt>
                 <dd className="small-print mt-3">
-                  Five columns — name, email, organisation, project type, brief — inserted into one
-                  Postgres table. The status and notes columns are admin-only and the row-level
-                  security policy rejects any client that tries to set them. Nothing is forwarded to
-                  a CRM and there is no mailing list to be added to.
+                  Five columns — name, email, organisation, project type, brief — written as one row
+                  in the Postgres <code className="font-mono text-ink-2">inquiries</code> table. The
+                  status and notes columns are admin-only and the row-level security policy rejects
+                  any client that tries to set them. Nothing is forwarded to a CRM and there is no
+                  mailing list attached.
                 </dd>
               </div>
 
@@ -161,13 +163,6 @@ export default function Contact() {
               >
                 {f.systems} write-ups, {f.challenges} named failures
               </Link>
-            </p>
-
-            <p className="folio mt-8 leading-loose">
-              {list
-                .filter((p) => p.url)
-                .map((p) => liveHost(p))
-                .join(' · ')}
             </p>
           </aside>
         </div>

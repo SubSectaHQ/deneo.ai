@@ -1,43 +1,45 @@
 /**
- * DS: StatusBadge
+ * StatusBadge — a two-state marker for ROADMAP ITEMS. Not for projects.
  *
- * Purpose: Pill badge indicating a system or project's operational status.
+ * This used to render project status, where it was a dead token: all seven
+ * records carry status 'active', so the badge printed the same word seven times
+ * down a page. A pill, a border, a colour and a pulsing dot were spent on zero
+ * bits of information — and the pulse animated a box-shadow on every frame.
  *
- * Variants (status values):
- *   live      — green pulse, "LIVE"
- *   active    — amber pulse, "ACTIVE"
- *   concept   — amber, "CONCEPT"
- *   internal  — purple, "INTERNAL"
- *   offline   — red, "OFFLINE"
- *   archived  — slate, "ARCHIVED"
+ * Roadmap status does carry information: across the register it splits 12 planned
+ * to 3 in progress, and within a record it separates work that is underway from
+ * work that is only intended. That is the only thing this renders now. Passing a
+ * project status is a mistake rather than a styling choice, so `state="active"`
+ * returns null instead of quietly drawing a badge that says nothing.
  *
- * Size: sm (default) | lg
- * States: static — no hover behaviour
- * Mobile: inline, same as desktop
- * Animation: dot pulses via animate-pulse-glow
- * Spacing: px-2.5 py-1
- * Typography: font-mono text-[10px] tracking-widest font-medium
+ * Filled signal square = in progress. Hollow square = planned. An unrecognised
+ * state keeps its own label and the hollow marker rather than being folded into
+ * 'planned' — the same policy as case-study/RoadmapList, which renders this
+ * arrangement inline.
  */
 
-const CONFIG = {
-  live:     { dot: 'bg-emerald-400',   text: 'text-emerald-400',  border: 'border-emerald-400/20', label: 'LIVE'     },
-  active:   { dot: 'bg-amber-400',     text: 'text-amber-400',    border: 'border-amber-400/20',   label: 'ACTIVE'   },
-  concept:  { dot: 'bg-amber-400',     text: 'text-amber-400',    border: 'border-amber-400/20',   label: 'CONCEPT'  },
-  internal: { dot: 'bg-purple-400',    text: 'text-purple-400',   border: 'border-purple-400/20',  label: 'INTERNAL' },
-  offline:  { dot: 'bg-red-400',       text: 'text-red-400',      border: 'border-red-400/20',     label: 'OFFLINE'  },
-  archived: { dot: 'bg-slate-400',     text: 'text-slate-400',    border: 'border-slate-400/20',   label: 'ARCHIVED' },
+const LABELS = {
+  in_progress: 'In progress',
+  planned: 'Planned',
+  completed: 'Completed',
 };
 
-export default function StatusBadge({ status = 'concept', label = '', size = 'sm' }) {
-  const c = CONFIG[status] || CONFIG.concept;
-  const sizeClass = size === 'lg' ? 'px-3 py-1.5 text-[11px] gap-2' : 'px-2.5 py-1 text-[10px] gap-1.5';
+/** Project-level statuses. Rendering one of these would restore the dead token. */
+const NOT_A_ROADMAP_STATE = new Set(['active', 'archived', 'concept', 'live', 'internal', 'offline']);
+
+export default function StatusBadge({ state, className = '' }) {
+  if (!state || NOT_A_ROADMAP_STATE.has(state)) return null;
+
+  const inProgress = state === 'in_progress';
+  const label = LABELS[state] ?? String(state).replace(/_/g, ' ');
 
   return (
-    <span
-      className={`inline-flex items-center rounded-full border ${c.border} font-mono tracking-widest font-medium ${c.text} ${sizeClass}`}
-    >
-      <span className={`rounded-full flex-shrink-0 animate-pulse-glow ${c.dot} ${size === 'lg' ? 'w-2 h-2' : 'w-1.5 h-1.5'}`} />
-      {label || c.label}
+    <span className={`inline-flex items-center gap-2 ${className}`}>
+      <span
+        aria-hidden="true"
+        className={`block h-2 w-2 shrink-0 ${inProgress ? 'bg-signal' : 'border border-rule-strong'}`}
+      />
+      <span className={`folio ${inProgress ? 'folio-signal' : ''}`}>{label}</span>
     </span>
   );
 }
