@@ -1,4 +1,4 @@
-import { facts, liveHost } from '@/lib/derive';
+import { facts, liveHost, NO_PUBLIC_URL } from '@/lib/derive';
 import { PROJECT_SHOTS } from '@/lib/projectShots';
 
 /**
@@ -25,7 +25,7 @@ export default function ProjectStatusBar({ project }) {
     { label: 'Category', value: project.category ?? 'unfiled' },
     {
       label: 'Live at',
-      value: host ?? 'not deployed',
+      value: host ?? NO_PUBLIC_URL,
       href: host ? project.url : null,
     },
     { label: 'Features', value: pad(f.features) },

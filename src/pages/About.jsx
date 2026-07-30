@@ -2,7 +2,7 @@ import { Fragment, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import GlobalLayout from '@/components/layout/GlobalLayout';
 import { fetchProjects, seedProjects, trackPageView } from '@/lib/content';
-import { facts, liveHost, stackUsage } from '@/lib/derive';
+import { facts, liveHost, stackUsage, NO_PUBLIC_URL } from '@/lib/derive';
 import { PROJECT_SHOTS, hasShots } from '@/lib/projectShots';
 import { personJsonLd, useSeo } from '@/lib/seo';
 
@@ -280,7 +280,7 @@ export default function About() {
                 <div key={o.slug}>
                   <dt className="text-[0.8125rem] text-ink">{o.project.title}</dt>
                   <dd className="folio mt-1.5 leading-relaxed">
-                    {liveHost(o.project) ?? 'not public'}
+                    {liveHost(o.project) ?? NO_PUBLIC_URL}
                     <span className="px-1.5" aria-hidden="true">·</span>
                     {o.project.features?.length ?? 0} features
                     <span className="px-1.5" aria-hidden="true">·</span>

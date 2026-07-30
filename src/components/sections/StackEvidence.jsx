@@ -1,63 +1,77 @@
 import { stackUsage } from '@/lib/derive';
 
 /**
- * The stack, as evidence rather than assertion.
+ * The colophon — the stack stated as evidence rather than as a skill.
  *
- * A "skills" list is unfalsifiable — anyone can type React. This states how many
- * of the seven registered systems each technology is actually used on, derived
- * from the project data, so every entry is traceable to shipped work and the
- * ordering is a fact rather than a preference. React on all seven and Stripe on
- * three says something a badge grid cannot.
+ * A skills list is unfalsifiable: anyone can type React. This states how many of
+ * the registered systems each technology is actually carried by, counted from the
+ * project data, so every entry is traceable to shipped work and the ordering is a
+ * fact rather than a preference. React on all seven and Stripe on three says
+ * something a badge grid cannot.
  *
- * Set as one dense ruled run of text on purpose: no icons, no proficiency bars,
- * no cards. A bar chart of self-assessed skill is the canonical portfolio tell.
+ * Deliberately one dense wrapping run of text, hairline-separated: no icons, no
+ * proficiency bars, no cards. A bar chart of self-assessed skill is the canonical
+ * portfolio tell, and a three-column list of technology names is the same tell
+ * with the bars removed.
  */
-export default function StackEvidence({ projects, total }) {
-  const usage = stackUsage(projects);
-  if (usage.length === 0) return null;
 
-  const systemCount = total ?? projects?.length ?? 0;
+/** "React on 7 of 7, Node.js on 6, PostgreSQL on 6" — built from the counts, never typed. */
+function summarise(usage, systemCount) {
+  return usage
+    .slice(0, 3)
+    .map(({ name, projectCount }) => `${name} on ${projectCount} of ${systemCount}`)
+    .join(', ');
+}
+
+export default function StackEvidence({ projects }) {
+  const usage = stackUsage(projects);
+  const systemCount = projects?.length ?? 0;
+  if (usage.length === 0 || systemCount === 0) return null;
 
   return (
-    <div className="mt-16 rule-t pt-8 md:mt-20">
+    <div className="mt-16 rule-t pt-8 md:mt-24">
       <div className="flex items-baseline justify-between gap-6">
-        <h3 className="display-sub">Used on what</h3>
-        <span className="folio shrink-0">{usage.length} technologies</span>
+        {/* The heading is itself a count. Nothing here is a claim about ability. */}
+        <h3 className="display-sub max-w-[30ch]">{summarise(usage, systemCount)}</h3>
+        <span className="folio shrink-0">{usage.length} in use</span>
       </div>
 
-      {/* A definition list: the technology is the term, the count of systems it
-          appears on is the definition. Dotted leaders carry the eye across the
-          gap the way a printed index does. */}
-      <dl className="mt-8 grid gap-x-14 sm:grid-cols-2 lg:grid-cols-3">
-        {usage.map(({ name, projectCount }) => {
-          const isBackbone = systemCount > 0 && projectCount === systemCount;
+      {/* A definition list set as running text rather than as rows: the term and
+          its count share a baseline and the whole set wraps like a colophon.
+          Each group is a dt/dd pair inside a div — the only wrapper a <dl> is
+          allowed — and the separator is that div's left rule rather than a "·"
+          glyph, so it stays a true hairline and adds no element to the tree. */}
+      <dl className="mt-7 flex flex-wrap items-baseline gap-y-3">
+        {usage.map(({ name, projectCount }, i) => {
+          const isBackbone = projectCount === systemCount;
           return (
             <div
               key={name}
-              className="flex items-baseline gap-2 rule-b py-2.5"
+              className={`flex items-baseline gap-1.5 pr-4 ${i > 0 ? 'rule-l pl-4' : ''}`}
             >
               <dt
-                className="shrink-0 text-[0.9375rem]"
+                className="text-[0.9375rem]"
                 style={{
                   color: isBackbone ? 'var(--ink)' : 'var(--ink-2)',
-                  fontVariationSettings: isBackbone ? "'wdth' 100, 'wght' 600" : "'wdth' 100, 'wght' 400",
+                  fontVariationSettings: isBackbone
+                    ? "'wdth' 100, 'wght' 650"
+                    : "'wdth' 100, 'wght' 400",
                 }}
               >
                 {name}
               </dt>
-              {/* The leader. aria-hidden because a screen reader should hear
-                  "React, 7 systems", not a row of full stops. */}
-              <span
-                aria-hidden="true"
-                className="min-w-4 flex-1 translate-y-[-0.2em] border-b border-dotted border-rule"
-              />
-              <dd className="folio shrink-0" style={isBackbone ? { color: 'var(--signal)' } : undefined}>
-                {projectCount} {projectCount === 1 ? 'system' : 'systems'}
+              <dd className="folio" style={isBackbone ? { color: 'var(--signal)' } : undefined}>
+                {projectCount}
               </dd>
             </div>
           );
         })}
       </dl>
+
+      <p className="small-print mt-5">
+        Counted from the {systemCount} systems in the register above. The figure after each name is
+        the number of them it is used on.
+      </p>
     </div>
   );
 }

@@ -2,7 +2,7 @@ import { useCallback, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Shot from '@/components/ui/Shot';
 import { heroShot } from '@/lib/projectShots';
-import { liveHost } from '@/lib/derive';
+import { liveHost, NO_PUBLIC_URL } from '@/lib/derive';
 
 /**
  * THE REGISTER — the site's signature interaction and its primary navigation.
@@ -41,7 +41,7 @@ function RegisterRow({ project, index, isActive, onActivate }) {
       onMouseEnter={() => onActivate(index)}
       onFocus={() => onActivate(index)}
       className="group relative block rule-b"
-      aria-label={`${project.title} — ${host ?? 'not publicly deployed'}`}
+      aria-label={`${project.title} — ${host ?? NO_PUBLIC_URL}`}
     >
       {/* The signal rule that draws across the row. Transform-based so it
           composites on the GPU and never triggers layout. */}
@@ -87,7 +87,7 @@ function RegisterRow({ project, index, isActive, onActivate }) {
             <span className="folio">{project.category}</span>
             <span aria-hidden="true" className="folio opacity-40">·</span>
             <span className="folio" style={isActive ? { color: 'var(--signal)' } : undefined}>
-              {host ?? 'not public'}
+              {host ?? NO_PUBLIC_URL}
             </span>
             {/* The one-liner shows on small screens, where there is no side mount
                 to carry the context. */}

@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { seedProjects } from '@/lib/content';
-import { liveHost } from '@/lib/derive';
+import { liveHost, NO_PUBLIC_URL } from '@/lib/derive';
 
 /**
  * Previous / next record. The behaviour was already right — ordered by the
@@ -54,7 +54,7 @@ function PagerCell({ project, direction }) {
       </span>
 
       <span className="folio mt-3 block">
-        {[project.category, host ?? 'not public'].filter(Boolean).join(' · ')}
+        {[project.category, host ?? NO_PUBLIC_URL].filter(Boolean).join(' · ')}
       </span>
     </Link>
   );

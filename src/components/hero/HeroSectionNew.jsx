@@ -148,8 +148,9 @@ export default function HeroSectionNew({ projects }) {
             One of {count.challenges} failure modes written up across the {count.systems}{' '}
             systems here. {count.liveDomains} run on a domain of their own — ticketing,
             door scanning that keeps working when the venue wifi does not, photography
-            client galleries, coaching programmes. One person wrote all of it, schema
-            through to the scanner the door staff hold.
+            client galleries, coaching programmes. One person wrote all {count.systems} — the
+            PostgreSQL schema, the Stripe webhook handler, and the CANISCAN scanner
+            the door staff hold.
           </p>
 
           <div className="mt-8 flex flex-wrap items-stretch gap-3">
@@ -205,7 +206,7 @@ export default function HeroSectionNew({ projects }) {
 
       {alsoLive.length > 0 && (
         <div className="rule-t mt-8 flex flex-wrap items-baseline gap-x-5 gap-y-2 pt-4">
-          <p className="folio folio-signal">Also live</p>
+          <p className="folio folio-signal">{alsoLive.length} more live domains</p>
           <ul className="flex flex-wrap gap-x-5 gap-y-2">
             {alsoLive.map((p) => (
               <li key={p.host}>

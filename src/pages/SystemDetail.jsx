@@ -164,13 +164,24 @@ export default function SystemDetail() {
     Promise.all([
       fetchProject(slug, { signal: controller.signal }),
       fetchProjects({ signal: controller.signal }),
-    ]).then(([record, all]) => {
-      if (!live) return;
-      setProject(record);
-      setProjects(all);
-      setLoading(false);
-      if (record) trackProjectView(slug);
-    });
+    ])
+      .then(([record, all]) => {
+        if (!live) return;
+        setProject(record);
+        setProjects(all);
+        setLoading(false);
+        if (record) trackProjectView(slug);
+      })
+      // Neither fetch rejects today — both swallow failures and return seed data.
+      // The catch is here so that if one ever does, the page falls back to the
+      // record it can serve offline instead of sitting on the skeleton forever.
+      .catch(() => {
+        if (!live) return;
+        const all = seedProjects();
+        setProjects(all);
+        setProject(all.find((p) => p.slug === slug) ?? null);
+        setLoading(false);
+      });
 
     return () => {
       live = false;
@@ -272,9 +283,12 @@ export default function SystemDetail() {
               <h2 id="closing-heading" className="display-section">
                 Read the other {others} records
               </h2>
+              {/* Deliberately no claim about live hosts here: aftermath-events has
+                  no public URL, so "with the host where it runs" would be false for
+                  one of the seven. What every record does carry is the clause pair. */}
               <p className={`${PROSE} mt-8`}>
-                Each one states the failure it had to survive and the mechanism that
-                solved it, with the host where it runs.
+                Each one is set the same way — the failure it had to survive, then the
+                mechanism that solved it.
               </p>
 
               <div className="mt-10 flex flex-wrap items-baseline gap-x-10 gap-y-4">

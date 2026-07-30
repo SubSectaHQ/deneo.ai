@@ -58,11 +58,23 @@ export function liveHost(project) {
 }
 
 /**
+ * The single phrasing for "this one is not on the public internet".
+ *
+ * It was being said four different ways across five files — "not deployed",
+ * "not public", "No public URL on file for this build", "has no public address
+ * yet" — which reads as four different facts rather than one. One project is
+ * unshipped; it should be described identically everywhere it appears.
+ */
+export const NO_PUBLIC_URL = 'no public URL';
+
+/** A project's live host, or the canonical unshipped phrasing. */
+export const hostOrUnshipped = (project) => liveHost(project) ?? NO_PUBLIC_URL;
+
+/**
  * The per-row meta line for the register. Deliberately NOT status: every project
  * carries 'active', so a status glyph would render identically on all seven rows.
  * Category and live host both vary, so they carry information.
  */
 export function registerMeta(project) {
-  const host = liveHost(project);
-  return [project.category, host ?? 'not public'].filter(Boolean);
+  return [project.category, hostOrUnshipped(project)].filter(Boolean);
 }

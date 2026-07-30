@@ -60,7 +60,11 @@ export default function ChallengeList({ challenges = [], id, num }) {
 
         <div className="min-w-0">
           <div className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2">
-            <h2 id={`${id}-heading`} className="display-sub">
+            {/* The one section heading set a step larger than the rest. Every other
+                clause heading is .display-sub, so the size itself says where the
+                substance of the record is, and the clause titles below can stay at
+                .display-sub without competing with it. */}
+            <h2 id={`${id}-heading`} className="display-section">
               What was hard
             </h2>
             <span className="folio shrink-0">

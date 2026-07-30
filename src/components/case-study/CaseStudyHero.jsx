@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ArrowLeft, ArrowUpRight } from 'lucide-react';
-import { liveHost } from '@/lib/derive';
+import { liveHost, facts, NO_PUBLIC_URL } from '@/lib/derive';
 
 /**
  * The masthead of one record in the register.
@@ -72,7 +72,7 @@ export default function CaseStudyHero({ project, index = -1, total = 0 }) {
             />
           </a>
         ) : (
-          <span className="small-print">No public URL on file for this build.</span>
+          <span className="small-print">{project.title} has {NO_PUBLIC_URL} — it is the 1 of {facts().systems} not on the public internet.</span>
         )}
 
         {tags.length > 0 && <span className="folio">{tags.join(' · ')}</span>}

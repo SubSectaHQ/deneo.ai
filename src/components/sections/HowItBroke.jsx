@@ -53,6 +53,12 @@ const CASES = [
   },
 ];
 
+/** "CANITICK.IT and CANISCAN" — the systems these clauses came from, never typed. */
+function nameSystems(titles) {
+  if (titles.length < 2) return titles[0] ?? '';
+  return `${titles.slice(0, -1).join(', ')} and ${titles[titles.length - 1]}`;
+}
+
 /* The clause grid and the prose pair are shared with the column header row, so
    the header labels stay aligned with the columns they name. */
 const ROW = 'gap-x-8 gap-y-5 lg:grid-cols-[var(--rail)_minmax(0,1fr)]';
@@ -131,12 +137,14 @@ export default function HowItBroke({ projects }) {
   const cases = CASES.filter((c) => bySlug.has(c.slug));
   if (cases.length === 0) return null;
 
+  const systemsNamed = nameSystems([...new Set(cases.map((c) => bySlug.get(c.slug).title))]);
+
   return (
     <section className="register-section" aria-labelledby="failures-heading">
       <div className="shell py-16 md:py-24">
         <div className="flex items-baseline justify-between gap-6">
           <h2 id="failures-heading" className="display-section max-w-[24ch]">
-            What broke in CANITICK.IT and CANISCAN, and what fixed it
+            What broke in {systemsNamed}, and what fixed it
           </h2>
           <span className="folio shrink-0">
             {String(cases.length).padStart(2, '0')} of {f.challenges} logged
@@ -152,7 +160,7 @@ export default function HowItBroke({ projects }) {
         {/* Column header, stated once. Repeating "failure / fix" on every clause
             would be wallpaper; below lg the columns stack and each clause labels
             its own halves instead. */}
-        <div className={`mt-14 hidden rule-b pb-3 lg:grid ${ROW}`} aria-hidden="true">
+        <div className={`mt-14 hidden pb-3 lg:grid ${ROW}`} aria-hidden="true">
           <span />
           <div className={`grid ${PAIR}`}>
             <span className="folio lg:pr-10">The failure</span>
@@ -160,7 +168,9 @@ export default function HowItBroke({ projects }) {
           </div>
         </div>
 
-        <ol className="rule-b lg:rule-t-0">
+        {/* Each clause carries its own top rule, so the list only needs to close
+            itself at the foot. */}
+        <ol className="mt-14 rule-b lg:mt-0">
           {cases.map((entry, i) => (
             <Clause
               key={`${entry.slug}-${entry.title}`}
