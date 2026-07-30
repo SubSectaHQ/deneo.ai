@@ -36,9 +36,11 @@ const ORDINALS = [
 const ordinal = (n) => ORDINALS[n] ?? `number ${n}`;
 
 export default function Contact() {
-  const list = seedProjects();
+  const list = useMemo(() => seedProjects(), []);
   const f = useMemo(() => facts(list), [list]);
 
+  // Slug lookup rather than typed titles: a project that leaves the data takes its
+  // clause out of the lede with it instead of leaving a claim behind.
   const openers = useMemo(
     () =>
       OPENERS.map((o) => ({ ...o, project: list.find((p) => p.slug === o.slug) }))
@@ -49,9 +51,9 @@ export default function Contact() {
   useSeo({
     title: 'Enquiry',
     description:
-      `Send a brief direct to the person who built all ${f.systems} systems in the register — ` +
-      `CANITICK.IT, CANISCAN and five others, ${f.liveDomains} of them live on their own domain. ` +
-      'Five questions, no agency, no account manager.',
+      `Send a brief to the person who built all ${f.systems} systems in the register — ` +
+      `CANITICK.IT, CANISCAN and ${f.systems - 2} more, ${f.liveDomains} of them live on ` +
+      'their own domain.',
     path: '/contact',
   });
 

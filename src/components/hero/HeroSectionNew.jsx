@@ -14,36 +14,36 @@ import { facts, liveHost } from '@/lib/derive';
  * animated constellation canvas, beside a stack of translucent glass cards.
  * Nothing on that surface was checkable and nothing on it was evidence.
  *
- * What replaced it: the hardest real problem in the portfolio stated as the
- * masthead, resolved by the mechanism that actually solves it, with the live
- * hosts underneath as links a visitor can verify in one click, and the one
- * screenshot that exists for the featured entry.
+ * What replaced it: the two named products that make up one job — selling a
+ * ticket and admitting the person holding it — with the live hosts underneath as
+ * links a visitor can verify in one click, and the one screenshot that exists for
+ * the featured entry.
  *
- * The featured entry is CANITICK.IT because it owns the concurrency failure the
- * masthead states — challenges[0] in projectSeedData.js. If that entry ever
- * leaves the data, FEATURED_SLUG stops resolving and the hero degrades to copy
- * without a screenshot rather than to a broken layout.
+ * An earlier draft led on the concurrency failure instead ("Two buyers tap the
+ * same seat."). It was the more arresting line, but it spent the largest type on
+ * the site on a problem rather than on the work, so a visitor learned the scope
+ * only on line two. The failure it named is still on the page, in the evidence
+ * section where it can be read alongside its fix.
+ *
+ * The featured entry is CANITICK.IT because it is the first system in the
+ * register. If that entry ever leaves the data, FEATURED_SLUG stops resolving and
+ * the hero degrades to copy without a screenshot rather than to a broken layout.
  */
 
 const FEATURED_SLUG = 'ticketing-os';
 
 /**
- * The masthead is the only place on the site where type is set large enough to
- * collide with the shell gutters, so the ceiling is lowered from the .display-hero
- * default of 9rem. Everything else about the class is inherited.
+ * Sized against the longest line the masthead actually carries, not against a
+ * number that looked right. That line is "CANISCAN scans it at the door." — 30
+ * characters, where the previous copy was 14, so the old 7.5rem ceiling would set
+ * roughly 2,000px of caps into a 1,152px well.
  *
- * Arithmetic, at the widest case: --measure is 78rem (1248px) and the lg gutter
- * is 3rem a side, so the well is 1152px. Archivo at wdth 92 averages ~0.58em per
- * cap. The longest line here is "the same seat." at 14 characters, which at
- * 7.5rem (120px) sets to ~974px of caps and appreciably less in lowercase — that
- * clears 1152px with room. At the 9rem default it would be ~1169px and would
- * break the line.
- *
- * Below 1280px the 10vw term governs and scales with the well, so the ratio
- * holds all the way down. useMastheadFits() is what catches this if the copy or
- * the measure changes.
+ * Archivo at wdth 92 averages ~0.58em per cap, so the binding constraint is the
+ * 1024px breakpoint: a 928px well needs 30 x 0.58 x F <= 928, i.e. F <= 53px, and
+ * 4.8vw gives 49px there. The DEV assertion below is the backstop if this copy or
+ * the measure ever changes again.
  */
-const MASTHEAD_SIZE = 'clamp(2.25rem, 10vw, 7.5rem)';
+const MASTHEAD_SIZE = 'clamp(2rem, 4.8vw, 3.75rem)';
 
 /**
  * Fails loudly in development when the masthead cannot be broken to fit its well.
@@ -116,17 +116,21 @@ export default function HeroSectionNew({ projects }) {
         </p>
       </div>
 
-      {/* The one dramatic type moment. It states the concurrency failure
-          CANITICK.IT was built to survive, so it is checkable against the entry
-          rather than being an assertion about craft. */}
+      {/* The one dramatic type moment.
+          It leads with what the work IS, not with a failure it survived — a
+          visitor should learn the scope on line one rather than line two. It
+          still satisfies the copy law by naming two real products a visitor can
+          open in one click, so it is checkable rather than a claim about craft.
+          The two systems named are the two halves of one job: selling a ticket
+          and admitting the person holding it. */}
       <h1
         id="masthead"
         ref={mastheadRef}
         className="display-hero mt-6 break-words"
         style={{ fontSize: MASTHEAD_SIZE }}
       >
-        Two buyers tap
-        <br className="hidden sm:inline" /> the same seat.
+        CANITICK sells the ticket.
+        <br className="hidden sm:inline" /> CANISCAN scans it at the door.
       </h1>
 
       {/* The only motion in the hero: the register's line being set, once, on
@@ -140,17 +144,17 @@ export default function HeroSectionNew({ projects }) {
       <div className="mt-8 grid gap-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-end lg:gap-12">
         <div>
           <p className="lede">
-            CANITICK.IT holds that seat with a PostgreSQL advisory lock on a fixed TTL,
-            then releases it if the Stripe payment never completes.
+            Two of the {count.systems} systems in this register.{' '}
+            {count.liveDomains} of them run on a domain of their own.
           </p>
 
           <p className="small-print mt-5 max-w-[58ch]">
-            One of {count.challenges} failure modes written up across the {count.systems}{' '}
-            systems here. {count.liveDomains} run on a domain of their own — ticketing,
-            door scanning that keeps working when the venue wifi does not, photography
-            client galleries, coaching programmes. One person wrote all {count.systems} — the
-            PostgreSQL schema, the Stripe webhook handler, and the CANISCAN scanner
-            the door staff hold.
+            The rest are a fitness platform, a community arts site, a photography studio
+            from booking to final file, and two event sites. One person wrote all{' '}
+            {count.systems} — the PostgreSQL schema, the Stripe webhook handler, and the
+            scanner the door staff hold. Each one is written up with the engineering that
+            decided it: {count.challenges} named failures, including the advisory lock that
+            stops two buyers taking the same seat in the same second.
           </p>
 
           <div className="mt-8 flex flex-wrap items-stretch gap-3">

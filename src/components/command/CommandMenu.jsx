@@ -308,8 +308,13 @@ export default function CommandMenu({ open, onOpenChange }) {
         onKeyDown={onPanelKeyDown}
         className="relative w-full max-w-2xl border border-rule-strong bg-ground-raised animate-in fade-in-0 duration-150"
       >
-        {/* The prompt line */}
-        <div className="flex items-center gap-3 rule-b px-4 py-3.5">
+        {/* The prompt line. The default focus ring is suppressed on the field and
+            re-expressed as the row's own rule going signal on focus-within — a
+            2px offset outline drawn permanently around the input (a text field
+            always matches :focus-visible) would sit there the whole time the
+            palette is open. The state is still unmistakable, and it is drawn in
+            the same vocabulary as the rest of the page. */}
+        <div className="flex items-center gap-3 border-b border-rule px-4 py-3.5 transition-colors duration-150 ease-register focus-within:border-signal">
           <span className="folio folio-signal shrink-0" aria-hidden="true">›</span>
           <input
             ref={inputRef}
@@ -349,10 +354,17 @@ export default function CommandMenu({ open, onOpenChange }) {
               const isActive = i === active;
               const showHeader = cmd.group !== lastGroup;
               lastGroup = cmd.group;
+              // The wrapper and the group rule are role="presentation" so the
+              // listbox still sees an unbroken run of options — a div with an
+              // implicit generic role sitting between listbox and option
+              // invalidates the relationship in several screen readers. The group
+              // name is not lost: it is folded into each option's accessible name.
               return (
-                <div key={cmd.id}>
+                <div key={cmd.id} role="presentation">
                   {showHeader && (
-                    <div className="folio rule-b bg-ground-inset px-4 py-2">{cmd.group}</div>
+                    <div role="presentation" className="folio rule-b bg-ground-inset px-4 py-2">
+                      {cmd.group}
+                    </div>
                   )}
                   <button
                     ref={(el) => { itemRefs.current[i] = el; }}
@@ -361,6 +373,7 @@ export default function CommandMenu({ open, onOpenChange }) {
                     tabIndex={-1}
                     role="option"
                     aria-selected={isActive}
+                    aria-label={`${cmd.group}: ${cmd.label}${cmd.meta ? ` — ${cmd.meta}` : ''}`}
                     onMouseMove={() => setActive(i)}
                     onClick={() => runCommand(cmd)}
                     className="relative flex w-full items-baseline gap-4 rule-b px-4 py-2.5 text-left"

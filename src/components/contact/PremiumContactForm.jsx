@@ -1,4 +1,4 @@
-import { useId, useMemo, useRef, useState } from 'react';
+import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { submitInquiry, trackContactStart, trackContactSubmit } from '@/lib/content';
 import { facts } from '@/lib/derive';
@@ -121,6 +121,8 @@ export default function PremiumContactForm() {
     projectType: useRef(null),
     brief: useRef(null),
   };
+  const doneRef = useRef(null);
+  const failureRef = useRef(null);
 
   const set = (field) => (event) => {
     const next = { ...values, [field]: event.target.value };
@@ -185,12 +187,26 @@ export default function PremiumContactForm() {
     }
   };
 
+  /**
+   * Both outcomes replace or interrupt the thing the visitor was operating, so
+   * both take focus. A live region alone announces the text but leaves the caret
+   * on a control that no longer exists, and the next Tab starts again from the top
+   * of the document.
+   */
+  useEffect(() => {
+    if (done) doneRef.current?.focus();
+  }, [done]);
+
+  useEffect(() => {
+    if (failure) failureRef.current?.focus();
+  }, [failure]);
+
   if (done) {
     return (
       <section aria-labelledby="enquiry-heading">
         {/* role="status" rather than alert: this is a completed action being
             confirmed, not an interruption. */}
-        <div role="status" className="rule-t rule-b py-12">
+        <div role="status" ref={doneRef} tabIndex={-1} className="rule-t rule-b py-12">
           <p className="folio folio-signal">Received</p>
           <h2 id="enquiry-heading" className="display-sub mt-5 break-words">
             Your brief is saved under {values.email}.
@@ -368,7 +384,12 @@ export default function PremiumContactForm() {
           <span aria-hidden="true" className="folio md:pt-2">Send</span>
           <div className="min-w-0">
             {failure && (
-              <div role="alert" className="mb-7 border-l-2 border-signal pl-5">
+              <div
+                role="alert"
+                ref={failureRef}
+                tabIndex={-1}
+                className="mb-7 border-l-2 border-signal pl-5"
+              >
                 <p className="folio folio-signal">Not saved</p>
                 <p className="mt-3 max-w-[54ch] text-[0.9375rem] leading-relaxed text-ink">
                   {failureCopy(failure)} Your answers are still in the form below.
