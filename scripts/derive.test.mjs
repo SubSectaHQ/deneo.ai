@@ -23,8 +23,8 @@ test('system and domain counts', () => {
   assert.equal(SEED_PROJECTS.length, 11, '11 systems in the register');
   assert.equal(
     SEED_PROJECTS.filter((p) => Boolean(p.url)).length,
-    9,
-    '9 of 11 have a live domain; unshipped: aftermath-events, boblet',
+    8,
+    '8 of 11 have a live domain; unshipped: aftermath-events, chookshed-studios, boblet',
   );
 });
 

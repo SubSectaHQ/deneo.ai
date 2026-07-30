@@ -319,7 +319,10 @@ export const SEED_PROJECTS = [
     shortDesc: 'Photography studio management platform covering bookings, client galleries, proofing, and digital product delivery.',
     status: 'active',
     category: 'studio',
-    url: 'https://chookshed.au',
+    // Taken offline by the studio owner. The work still belongs in the register,
+    // so the entry stays and the site renders its honest no-public-URL state
+    // rather than linking a client to a domain that no longer resolves.
+    url: null,
     color: '#F59E0B',
     order: 4,
     tags: ['Photography', 'Bookings', 'Client Portals'],
