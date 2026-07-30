@@ -1,20 +1,18 @@
 {
-  "name": "DENEO.AI — Systems Builder",
+  "name": "DENEO.AI — Systems Register",
   "short_name": "DENEO.AI",
-  "description": "Deneo designs and builds intelligent software systems.",
+  "description": "Seven software systems built solo — event ticketing, door access control, fitness and community platforms.",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
-  "background_color": "#050A14",
-  "theme_color": "#050A14",
-  "orientation": "portrait-primary",
+  "background_color": "#0A0A09",
+  "theme_color": "#0A0A09",
   "icons": [
-    {
-      "src": "https://base44.com/logo_v2.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
-    }
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ],
-  "categories": ["productivity", "business"],
+  "categories": ["business", "productivity"],
   "lang": "en"
 }

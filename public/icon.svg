@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="DENEO.AI">
+  <rect width="64" height="64" fill="#FF4D1C"/>
+  <g fill="#0A0A09">
+    <rect x="10" y="17" width="44" height="5"/>
+    <rect x="10" y="29.5" width="30" height="5"/>
+    <rect x="10" y="42" width="44" height="5"/>
+  </g>
+</svg>

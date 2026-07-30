@@ -1,54 +1,74 @@
 /** @type {import('tailwindcss').Config} */
+/**
+ * DENEO.AI — "The Register".
+ *
+ * The old config carried a navy/electric-blue/cyan palette, glow shadows and
+ * aurora keyframes. All of it is gone: those were the design. What remains is
+ * deliberately austere, because the system separates surfaces with hairline
+ * rules and ground shifts rather than colour and light.
+ *
+ * Radius is 0 across the board. If you find yourself wanting a rounded corner,
+ * the answer is a rule.
+ */
 module.exports = {
   darkMode: ["class"],
   content: ["./index.html", "./src/**/*.{ts,tsx,js,jsx}"],
   theme: {
     extend: {
       borderRadius: {
-        lg: 'var(--radius)',
-        md: 'calc(var(--radius) - 2px)',
-        sm: 'calc(var(--radius) - 4px)'
+        none: '0',
+        sm: '0',
+        DEFAULT: '0',
+        md: '0',
+        lg: '0',
+        xl: '0',
+        '2xl': '0',
+        '3xl': '0',
+        full: '9999px', // only for genuinely circular things: dots, avatars
       },
       colors: {
+        // ── The register palette ─────────────────────────────────────────────
+        ground: {
+          DEFAULT: 'var(--ground)',
+          raised: 'var(--ground-raised)',
+          inset: 'var(--ground-inset)',
+        },
+        ink: {
+          DEFAULT: 'var(--ink)',
+          2: 'var(--ink-2)',
+          3: 'var(--ink-3)',
+        },
+        signal: {
+          DEFAULT: 'var(--signal)',
+          hi: 'var(--signal-hi)',
+        },
+        status: {
+          live: 'var(--status-live)',
+          active: 'var(--status-active)',
+          concept: 'var(--status-concept)',
+        },
+        rule: {
+          DEFAULT: 'var(--rule)',
+          strong: 'var(--rule-strong)',
+          faint: 'var(--rule-faint)',
+        },
+
+        // ── shadcn tokens, still consumed by the admin area ─────────────────
         background: 'hsl(var(--background))',
         foreground: 'hsl(var(--foreground))',
-        card: {
-          DEFAULT: 'hsl(var(--card))',
-          foreground: 'hsl(var(--card-foreground))'
-        },
-        popover: {
-          DEFAULT: 'hsl(var(--popover))',
-          foreground: 'hsl(var(--popover-foreground))'
-        },
-        primary: {
-          DEFAULT: 'hsl(var(--primary))',
-          foreground: 'hsl(var(--primary-foreground))'
-        },
-        secondary: {
-          DEFAULT: 'hsl(var(--secondary))',
-          foreground: 'hsl(var(--secondary-foreground))'
-        },
-        muted: {
-          DEFAULT: 'hsl(var(--muted))',
-          foreground: 'hsl(var(--muted-foreground))'
-        },
-        accent: {
-          DEFAULT: 'hsl(var(--accent))',
-          foreground: 'hsl(var(--accent-foreground))'
-        },
-        destructive: {
-          DEFAULT: 'hsl(var(--destructive))',
-          foreground: 'hsl(var(--destructive-foreground))'
-        },
+        card: { DEFAULT: 'hsl(var(--card))', foreground: 'hsl(var(--card-foreground))' },
+        popover: { DEFAULT: 'hsl(var(--popover))', foreground: 'hsl(var(--popover-foreground))' },
+        primary: { DEFAULT: 'hsl(var(--primary))', foreground: 'hsl(var(--primary-foreground))' },
+        secondary: { DEFAULT: 'hsl(var(--secondary))', foreground: 'hsl(var(--secondary-foreground))' },
+        muted: { DEFAULT: 'hsl(var(--muted))', foreground: 'hsl(var(--muted-foreground))' },
+        accent: { DEFAULT: 'hsl(var(--accent))', foreground: 'hsl(var(--accent-foreground))' },
+        destructive: { DEFAULT: 'hsl(var(--destructive))', foreground: 'hsl(var(--destructive-foreground))' },
         border: 'hsl(var(--border))',
         input: 'hsl(var(--input))',
         ring: 'hsl(var(--ring))',
         chart: {
-          '1': 'hsl(var(--chart-1))',
-          '2': 'hsl(var(--chart-2))',
-          '3': 'hsl(var(--chart-3))',
-          '4': 'hsl(var(--chart-4))',
-          '5': 'hsl(var(--chart-5))'
+          1: 'hsl(var(--chart-1))', 2: 'hsl(var(--chart-2))', 3: 'hsl(var(--chart-3))',
+          4: 'hsl(var(--chart-4))', 5: 'hsl(var(--chart-5))',
         },
         sidebar: {
           DEFAULT: 'hsl(var(--sidebar-background))',
@@ -58,93 +78,50 @@ module.exports = {
           accent: 'hsl(var(--sidebar-accent))',
           'accent-foreground': 'hsl(var(--sidebar-accent-foreground))',
           border: 'hsl(var(--sidebar-border))',
-          ring: 'hsl(var(--sidebar-ring))'
-        },
-        // DENEO.AI extended tokens
-        navy: {
-          deep: '#050A14',
-          card: '#070B18',
-          elevated: '#0D1526',
-          overlay: '#1A2540',
-        },
-        electric: {
-          blue: '#3B82F6',
-          bright: '#60A5FA',
-          dim: '#1D4ED8',
-        },
-        cyan: {
-          accent: '#00D4FF',
-          dim: '#0EA5E9',
-          muted: 'rgba(0, 212, 255, 0.3)',
+          ring: 'hsl(var(--sidebar-ring))',
         },
       },
       fontFamily: {
-        heading: ['Instrument Serif', 'Georgia', 'serif'],
-        body: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-        display: ['Instrument Serif', 'Georgia', 'serif'],
-        mono: ['JetBrains Mono', 'ui-monospace', 'Courier New', 'monospace'],
+        // One family. Hierarchy comes from size, width and weight — not from
+        // pairing a serif against a sans.
+        sans: ['Archivo', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        display: ['Archivo', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        heading: ['Archivo', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        body: ['Archivo', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
       },
       fontSize: {
-        '2xs': ['0.625rem', { lineHeight: '1rem' }],
-        'display-xl': ['4.5rem', { lineHeight: '1.05', letterSpacing: '-0.04em', fontWeight: '800' }],
-        'display-lg': ['3.5rem', { lineHeight: '1.1', letterSpacing: '-0.03em', fontWeight: '800' }],
-        'display-md': ['2.5rem', { lineHeight: '1.15', letterSpacing: '-0.025em', fontWeight: '700' }],
+        folio: ['0.6875rem', { lineHeight: '1', letterSpacing: '0.18em' }],
+        '2xs': ['0.6875rem', { lineHeight: '1rem' }],
       },
       spacing: {
-        '18': '4.5rem',
-        '22': '5.5rem',
-        '26': '6.5rem',
-        '30': '7.5rem',
+        rail: 'var(--rail)',
+        18: '4.5rem',
+        22: '5.5rem',
+        26: '6.5rem',
+        30: '7.5rem',
+      },
+      maxWidth: {
+        measure: 'var(--measure)',
+      },
+      // Deliberately no glow shadows. Surfaces are separated by rules.
+      boxShadow: {
+        none: 'none',
+      },
+      transitionTimingFunction: {
+        register: 'cubic-bezier(0.2, 0, 0, 1)',
       },
       keyframes: {
-        'accordion-down': {
-          from: { height: '0' },
-          to: { height: 'var(--radix-accordion-content-height)' }
-        },
-        'accordion-up': {
-          from: { height: 'var(--radix-accordion-content-height)' },
-          to: { height: '0' }
-        },
-        'aurora': {
-          '0%, 100%': { backgroundPosition: '0% 50%' },
-          '50%': { backgroundPosition: '100% 50%' }
-        },
-        'pulse-glow': {
-          '0%, 100%': { opacity: '0.5' },
-          '50%': { opacity: '1' }
-        },
-        'scan': {
-          '0%': { transform: 'translateY(-100%)' },
-          '100%': { transform: 'translateY(100vh)' }
-        },
-        'float-node': {
-          '0%, 100%': { transform: 'translateY(0px)' },
-          '50%': { transform: 'translateY(-6px)' }
-        },
+        'accordion-down': { from: { height: '0' }, to: { height: 'var(--radix-accordion-content-height)' } },
+        'accordion-up': { from: { height: 'var(--radix-accordion-content-height)' }, to: { height: '0' } },
+        'rule-draw': { from: { transform: 'scaleX(0)' }, to: { transform: 'scaleX(1)' } },
       },
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',
         'accordion-up': 'accordion-up 0.2s ease-out',
-        'aurora': 'aurora 8s ease infinite',
-        'pulse-glow': 'pulse-glow 2s ease-in-out infinite',
-        'scan': 'scan 4s linear infinite',
-        'float-node': 'float-node 3s ease-in-out infinite',
+        'rule-draw': 'rule-draw 500ms cubic-bezier(0.2, 0, 0, 1) both',
       },
-      boxShadow: {
-        'glow-blue': '0 0 20px rgba(59, 130, 246, 0.3)',
-        'glow-cyan': '0 0 20px rgba(0, 212, 255, 0.25)',
-        'glow-blue-lg': '0 0 40px rgba(59, 130, 246, 0.4)',
-        'glow-cyan-lg': '0 0 40px rgba(0, 212, 255, 0.35)',
-        'panel': '0 4px 24px rgba(0, 0, 0, 0.4)',
-        'card-hover': '0 8px 40px rgba(59, 130, 246, 0.15)',
-      },
-      backgroundImage: {
-        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
-        'gradient-conic': 'conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))',
-        'blue-glow': 'radial-gradient(ellipse at center, rgba(59, 130, 246, 0.15) 0%, transparent 70%)',
-        'cyan-glow': 'radial-gradient(ellipse at center, rgba(0, 212, 255, 0.12) 0%, transparent 70%)',
-      },
-    }
+    },
   },
   plugins: [require("tailwindcss-animate")],
 }

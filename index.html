@@ -4,41 +4,59 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 
-    <!-- PWA & iOS native -->
+    <!-- Fonts are the design here, so the connection is opened before the CSS that
+         requests them is even parsed. Archivo's width axis is load-bearing. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <!-- PWA & iOS -->
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="DENEO.AI" />
-    <meta name="theme-color" content="#050A14" />
+    <meta name="theme-color" content="#0A0A09" />
 
-    <!-- Favicon / icons -->
-    <link rel="icon" type="image/png" href="https://media.base44.com/images/public/6a2115025d0d26c68b54b819/4be07ad1c_IMG_4693.png" />
-    <link rel="apple-touch-icon" href="https://media.base44.com/images/public/6a2115025d0d26c68b54b819/4be07ad1c_IMG_4693.png" />
+    <!-- Icons. Previously these pointed at a third-party CDN, and the PWA install
+         icon was another company's logo. All local now. -->
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.json" />
 
-    <!-- SEO -->
-    <title>DENEO.AI — Systems Builder</title>
-    <meta name="description" content="Deneo designs and builds intelligent software systems — event infrastructure, ticketing platforms, automation workflows, and AI-powered operational tools." />
+    <!-- SEO. Per-route titles, descriptions, canonicals and social cards are set
+         at runtime by src/lib/seo.js; these are the defaults and the crawl floor. -->
+    <title>DENEO.AI — Seven systems, six of them shipped</title>
+    <meta
+      name="description"
+      content="Seven software systems built solo — event ticketing, door access control, fitness and community platforms — six of them live on their own domains, each written up with the engineering problems named."
+    />
     <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://www.deneo.ai/" />
 
-    <!-- Open Graph -->
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="DENEO.AI — Systems Builder" />
-    <meta property="og:description" content="Selected systems. Honest status. Built with care." />
     <meta property="og:site_name" content="DENEO.AI" />
-    <meta property="og:image" content="https://media.base44.com/images/public/6a2115025d0d26c68b54b819/4be07ad1c_IMG_4693.png" />
+    <meta property="og:title" content="DENEO.AI — Seven systems, six of them shipped" />
+    <meta
+      property="og:description"
+      content="Event ticketing, door access control, fitness and community platforms. Built solo, written up with the engineering problems named."
+    />
+    <meta property="og:url" content="https://www.deneo.ai/" />
+    <meta property="og:image" content="https://www.deneo.ai/og.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="DENEO.AI — 7 systems, 6 shipped." />
 
-    <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="DENEO.AI — Systems Builder" />
-    <meta name="twitter:description" content="Selected systems. Honest status. Built with care." />
-    <meta name="twitter:image" content="https://media.base44.com/images/public/6a2115025d0d26c68b54b819/4be07ad1c_IMG_4693.png" />
+    <meta name="twitter:title" content="DENEO.AI — Seven systems, six of them shipped" />
+    <meta
+      name="twitter:description"
+      content="Event ticketing, door access control, fitness and community platforms. Built solo, written up with the engineering problems named."
+    />
+    <meta name="twitter:image" content="https://www.deneo.ai/og.png" />
 
-    <!-- Prevent flash of light background -->
+    <!-- Match the app ground so there is no flash before the CSS lands. -->
     <style>
-      html, body { background-color: #050A14; }
+      html, body { background-color: #0A0A09; }
     </style>
   </head>
   <body>
