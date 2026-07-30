@@ -59,9 +59,15 @@ test('every screenshot key resolves to a real optimised file', async () => {
   );
   for (const [slug, entries] of Object.entries(PROJECT_SHOTS)) {
     for (const e of entries) {
-      assert.ok(shots[e.name], `${slug}: missing shot manifest entry for ${e.name}`);
-      assert.ok(shots[e.name].width > 0 && shots[e.name].height > 0, `${e.name}: no dimensions`);
-      assert.ok(shots[e.name].lqip?.startsWith('data:image/'), `${e.name}: no placeholder`);
+      const shot = shots[e.name];
+      assert.ok(shot, `${slug}: missing shot manifest entry for ${e.name}`);
+      // `src` is the field <Shot> actually renders. It was once omitted for 38 of
+      // 39 entries: the files were on disk, they served 200 when requested, the
+      // build passed and this test passed — and every screenshot on the site
+      // rendered as <img src={undefined}>. Nothing else catches that.
+      assert.equal(shot.src, `/shots/${e.name}.webp`, `${e.name}: wrong or missing src`);
+      assert.ok(shot.width > 0 && shot.height > 0, `${e.name}: no dimensions`);
+      assert.ok(shot.lqip?.startsWith('data:image/'), `${e.name}: no placeholder`);
     }
   }
 });

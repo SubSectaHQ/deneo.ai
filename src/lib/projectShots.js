@@ -1,30 +1,23 @@
 /**
  * Which screenshots belong to which project, in the order they should be shown.
  *
- * Every entry here was captured by booting the project's own repository locally
- * and driving a real browser over it at 1440x900, deviceScaleFactor 2 — not
- * scraped, not mocked, not drawn. The captions were written by looking at each
- * image, so they describe what is actually on screen rather than what the page is
- * called. Anything that rendered an empty state, a login wall or a spinner was
- * discarded rather than captioned around.
+ * Every entry was captured by booting that project's own repository locally and
+ * driving a real browser over it at 1440x900, deviceScaleFactor 2 — not scraped,
+ * not mocked, not drawn. Captions were written by looking at each image, so they
+ * describe what is on screen rather than what the page is called. Captures that
+ * showed a spinner, a login wall or an empty content area were discarded rather
+ * than captioned around.
  *
  * aftermath-events is the one legacy entry: there is no repository for it in this
  * workspace, so its original capture is kept.
  *
- * caniscan has no entry at all, and that is deliberate — the site says so rather
- * than substituting an illustration.
+ * caniscan has no entry, deliberately — the site states the absence rather than
+ * substituting an illustration.
  *
- * Keys are the filename stems in src/lib/shots.json (generated from the optimised
- * WebP set in public/shots). The first entry is the one used whenever a single
- * representative image is needed.
+ * Keys are filename stems in src/lib/shots.json. The first entry of each list is
+ * the one used wherever a single representative image is needed.
  */
 
-/**
- * The captures for collaborai, boblet, xert-fitness and thalia-makeup are already
- * in public/shots, but they are not mapped here yet: those four projects are not in
- * the register until their entries land, and derive.test.mjs asserts that this map
- * never points at a project that does not exist.
- */
 export const PROJECT_SHOTS = {
   'ticketing-os': [
     { name: 'ticketing-os-home', caption: 'Marketing landing page with the canitick.it wordmark, \'Manage events. Own your ops.\' headline and a dark product mockup showing the live door scanner, upcoming events list, set times and promoter codes.' },
@@ -59,6 +52,31 @@ export const PROJECT_SHOTS = {
     { name: 'chookshed-studios-booking', caption: 'Book a Session page with a working July 2026 date picker, photo/film service toggles and a client details form ending in a Submit Booking Request button.' },
     { name: 'chookshed-studios-home', caption: 'Dark cinematic landing hero reading \'Visual storytelling built on raw fidelity.\' with full site nav, View Work / Start a Project CTAs and slide indicators; the hero photograph itself fails to load.' },
     { name: 'chookshed-studios-about', caption: 'About page with serif headline, studio positioning copy, a pull quote and a numbered three-column principles row; the studio photo is a broken image.' },
+  ],
+  'collaborai': [
+    { name: 'collaborai-home', caption: 'CollaborAI marketing landing page: dark hero with the 3D compass logo, an \'AI Agent Command Centre\' pill, the headline \'Run your AI engineering team from one command room.\' and Start for free / Log in calls to action.' },
+  ],
+  'boblet': [
+    { name: 'boblet-home', caption: 'Dark purple-on-black landing hero reading \'Production that moves the room.\' with a \'Now booking 2026\' badge, Plan your event / View services CTAs and a full-bleed photo of a live show with pyro and haze.' },
+    { name: 'boblet-services', caption: '\'Our Services\' page with numbered glass cards for Audio (line-array PA, consoles), Lighting (moving heads, washes, beams) and Staging (modular decking, risers), each with a coloured icon tile.' },
+    { name: 'boblet-gallery', caption: 'Gallery page with a FEATURED show photo beside a \'Recent show — One show, every discipline\' panel describing lighting, haze, pyro, staging and sound run as a single production.' },
+    { name: 'boblet-about', caption: 'About page headlined \'Built for events that demand the extraordinary\', with two paragraphs of company copy and a credentials card: 10+ years experience, fully insured & safety certified, in-house crew.' },
+    { name: 'boblet-contact', caption: 'Contact page with a full enquiry form — name, email, company, phone, event type, event date, venue and \'services required\' chips (Audio, Lighting, Staging, Backline, Vision, Cables) — next to contact detail cards.' },
+  ],
+  'xert-fitness': [
+    { name: 'xert-fitness-home', caption: 'Dark marketing homepage with the XERT wordmark, a \'BEAT YOUR BEST.\' hero over a gym photograph, and Book/View Timetable calls to action.' },
+    { name: 'xert-fitness-app', caption: 'iOS app landing page with a six-card feature grid: book classes, session credits, training goals, events, class reminders and offline support.' },
+    { name: 'xert-fitness-timetable', caption: 'Soft-launch timetable page with a live days/hours/mins/secs countdown to opening and a limited foundation capacity badge.' },
+    { name: 'xert-fitness-training-guide', caption: 'Long-form SEO training guide article explaining functional training and how XERT differs from a commercial gym.' },
+    { name: 'xert-fitness-about', caption: 'About page describing the Kingaroy semi-private studio, its programming philosophy and training system.' },
+  ],
+  'thalia-makeup': [
+    { name: 'thalia-makeup-home', caption: 'Landing page hero: \'Luxury Makeup Artistry For Melbourne\'s Special Moments\' with Book Now / View Portfolio CTAs beside a full-bleed bridal makeup photo.' },
+    { name: 'thalia-makeup-portfolio', caption: 'Portfolio \'Selected Work\' gallery with Photos/Reels toggle and category filters (Bridal 4, Bridesmaid 2, Formal 4, Photoshoot 3, Special Occasion 3, Group 1) over a grid of 17 real client photos.' },
+    { name: 'thalia-makeup-services', caption: 'Services page with category pills (Makeup Application, Bridal, Hair Styling, Trial, Touch Up) and priced service rows such as Special Event Glam Makeup from A$150 and Hair & Makeup from A$220.' },
+    { name: 'thalia-makeup-contact', caption: 'Contact page with a makeup inquiry form (name, email, service type, budget range, message) alongside email and Melbourne location details.' },
+    { name: 'thalia-makeup-events', caption: 'Events enquiry page with a multi-section form: About You (name, email, phone) and Your Event (date, location, venue, estimated guests).' },
+    { name: 'thalia-makeup-booking', caption: 'Booking page: a single \'Ready to book?\' CTA that hands off to the external Fresha booking system — intentionally minimal, mostly empty space.' },
   ],
 };
 

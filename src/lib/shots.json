@@ -6,191 +6,229 @@
   "lqip": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAADwAwCdASoYAAsAPu1Ct1apoqakGAEwHYliAMTYaGHTIkJCRIw66YCAAP78ZJm/59YLtuhMUTuOZO9hY6xiSZtqYMRzXmD1N9DDgAAA"
  },
  "subsecta-arts-home": {
+  "src": "/shots/subsecta-arts-home.webp",
   "width": 1600,
   "height": 1000,
   "lqip": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAADQAQCdASoQAAoABIByJaQAAlvVdbgoAAD+8ro4ph8iBkww6YoVdV5lbfqjziG/rtRtIXpz3pNpI9M5bkeAAA=="
  },
  "subsecta-arts-gallery": {
+  "src": "/shots/subsecta-arts-gallery.webp",
   "width": 1600,
   "height": 1000,
   "lqip": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAADwAQCdASoQAAoABIByJaQAAup4sXdwygAA/u+Nnb2GorYSRvorXKYlg3atFSM2b7dDC5Xtn5rqeJIR846wbJcfxm9GLAAA"
  },
  "subsecta-arts-music": {
+  "src": "/shots/subsecta-arts-music.webp",
   "width": 1600,
   "height": 1000,
   "lqip": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAACwAQCdASoQAAoABIByJaQAAqGW8a0AAP7yuji2+vQoTuWI/VA2JCnV055HxizI2bBf69L3dvnMySOzrinQUpkoYAA="
  },
  "subsecta-arts-opendecks": {
+  "src": "/shots/subsecta-arts-opendecks.webp",
   "width": 1600,
   "height": 1000,
   "lqip": "data:image/webp;base64,UklGRkAAAABXRUJQVlA4IDQAAABwAQCdASoQAAoABIByJaQAApWGAAD+7y1a99fXQLHi+FFZonn4kIqtf77akQK+z3jzoAAA"
  },
  "msgains-equipmenthire": {
+  "src": "/shots/msgains-equipmenthire.webp",
   "width": 1600,
   "height": 1000,
   "lqip": "data:image/webp;base64,UklGRjIAAABXRUJQVlA4ICYAAACwAQCdASoQAAoABIByJZwAAugvYmagAP70ISYQOljHsaWYOsgAAA=="
  },
  "msgains-djhire": {
+  "src": "/shots/msgains-djhire.webp",
   "width": 1600,
   "height": 1000,
   "lqip": "data:image/webp;base64,UklGRjYAAABXRUJQVlA4ICoAAABwAQCdASoQAAoABIByJaWVuAGIAAD+8OoCLxlruv9n6829N6cdnKyoAAA="
  },
  "msgains-home": {
+  "src": "/shots/msgains-home.webp",
   "width": 1600,
   "height": 1000,
   "lqip": "data:image/webp;base64,UklGRjgAAABXRUJQVlA4ICwAAADQAQCdASoQAAoABIByJZQAAugv8GzkEAD+9CHMh7nyyKEypBBvI7ADf+8cAA=="
  },
  "msgains-personaltraining": {
+  "src": "/shots/msgains-personaltraining.webp",
   "width": 1600,
   "height": 1000,
   "lqip": "data:image/webp;base64,UklGRjgAAABXRUJQVlA4ICwAAACwAQCdASoQAAoABIByJZwAAp/K3qaAAP7xpkdb6Mj8yVUx+rnytrW/kbPoAA=="
  },
  "msgains-mix-request": {
+  "src": "/shots/msgains-mix-request.webp",
   "width": 1600,
   "height": 1000,
   "lqip": "data:image/webp;base64,UklGRjQAAABXRUJQVlA4ICgAAABQAQCdASoQAAoABIByJZwABDOAAP7w2LN6Xe/cECSeuf1mxmIXIAAA"
  },
  "msgains-aboutvideo": {
+  "src": "/shots/msgains-aboutvideo.webp",
   "width": 1600,
   "height": 1000,
   "lqip": "data:image/webp;base64,UklGRjgAAABXRUJQVlA4ICwAAACwAQCdASoQAAoABIByJZwAApMc4YvgAP70MpXyHle9UjfFeyR/lKs1dAAAAA=="
  },
  "ticketing-os-home": {
+  "src": "/shots/ticketing-os-home.webp",
   "width": 1600,
   "height": 1000,
   "lqip": "data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAACwAQCdASoQAAoABIByJZwAAt4kAbVQAP7xz+OamelRQLvv0RMZ+WtL8OYNOGQyxVrF6mRTjZ/gAA=="
  },
  "ticketing-os-demoworkspace": {
+  "src": "/shots/ticketing-os-demoworkspace.webp",
   "width": 1600,
   "height": 1000,
   "lqip": "data:image/webp;base64,UklGRiwAAABXRUJQVlA4ICAAAABQAQCdASoQAAoABIByJZwABAAAAP7wkp9gIyqpi/MAAA=="
  },
  "ticketing-os-about": {
+  "src": "/shots/ticketing-os-about.webp",
   "width": 1600,
   "height": 1000,
   "lqip": "data:image/webp;base64,UklGRi4AAABXRUJQVlA4ICIAAAAwAQCdASoQAAoABIByJaQAA3AA/vB/8XdTDky+jEU/AAAA"
  },
  "ticketing-os-demoworkspace-tab-purchase": {
+  "src": "/shots/ticketing-os-demoworkspace-tab-purchase.webp",
   "width": 1600,
   "height": 1000,
   "lqip": "data:image/webp;base64,UklGRioAAABXRUJQVlA4IB4AAAAwAQCdASoQAAoABIByJZwAA3AA/vC9bCrfb5z6EAA="
  },
  "ticketing-os-contact": {
+  "src": "/shots/ticketing-os-contact.webp",
   "width": 1600,
   "height": 1000,
   "lqip": "data:image/webp;base64,UklGRjAAAABXRUJQVlA4ICQAAABQAQCdASoQAAoABIByJZwABAAAAP7wvYudp6UUPSzojbml0AA="
  },
  "rugby-league-takeover-home": {
+  "src": "/shots/rugby-league-takeover-home.webp",
   "width": 1600,
   "height": 1000,
   "lqip": "data:image/webp;base64,UklGRj4AAABXRUJQVlA4IDIAAACwAQCdASoQAAoABIByJZwAAudcQfvAAP70G/5hUSuVq7jMJCVRZo2bAUSjHtW6FAAAAA=="
  },
  "rugby-league-takeover-faq": {
+  "src": "/shots/rugby-league-takeover-faq.webp",
   "width": 1600,
   "height": 1000,
   "lqip": "data:image/webp;base64,UklGRjoAAABXRUJQVlA4IC4AAACwAQCdASoQAAoABIByJZQAAufzJCeQAP7zKIZc7HL0TylP72MTbMki/w5iXgAA"
  },
  "rugby-league-takeover-terms": {
+  "src": "/shots/rugby-league-takeover-terms.webp",
   "width": 1600,
   "height": 1000,
   "lqip": "data:image/webp;base64,UklGRi4AAABXRUJQVlA4ICIAAABwAQCdASoQAAoABIByJZwC7AFAAAD+8Mf2ZCBTGDa+dQAA"
  },
  "chookshed-studios-booking": {
+  "src": "/shots/chookshed-studios-booking.webp",
   "width": 1600,
   "height": 1000,
   "lqip": "data:image/webp;base64,UklGRjAAAABXRUJQVlA4ICQAAABwAQCdASoQAAoABIByJYwC7AF1AAD+74I7m9bstKEM61UAAAA="
  },
  "chookshed-studios-home": {
+  "src": "/shots/chookshed-studios-home.webp",
   "width": 1600,
   "height": 1000,
   "lqip": "data:image/webp;base64,UklGRjIAAABXRUJQVlA4ICYAAACQAQCdASoQAAoABIByJZQAAudFrAAA/uxBPqaj3Uw45ucp9KgAAA=="
  },
  "chookshed-studios-about": {
+  "src": "/shots/chookshed-studios-about.webp",
   "width": 1600,
   "height": 1000,
   "lqip": "data:image/webp;base64,UklGRjAAAABXRUJQVlA4ICQAAABQAQCdASoQAAoABIByJZwABAAAAP7v4gL3XnPNlZgsw24oAAA="
  },
  "collaborai-home": {
+  "src": "/shots/collaborai-home.webp",
   "width": 1600,
   "height": 1000,
   "lqip": "data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAADwAQCdASoQAAoABIByJZQCw7EPS4b36wAA/vKqnyDqO/YQ33o/z0L/83FtYAuJEbtEI4leAAA="
  },
  "boblet-home": {
+  "src": "/shots/boblet-home.webp",
   "width": 1600,
   "height": 1000,
   "lqip": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAADwAQCdASoQAAoABIByJQBdgCHaBfiKKEAA/vQk7RU7XRSzKh+Jg5aWxkviS8yZT6xgKt2ULlocixKLpfVvmyAA"
  },
  "boblet-services": {
+  "src": "/shots/boblet-services.webp",
   "width": 1600,
   "height": 1000,
   "lqip": "data:image/webp;base64,UklGRjAAAABXRUJQVlA4ICQAAACwAQCdASoQAAoABIByJaQAAxe5YuMAAP7ytSEXnkSHy/RsAAA="
  },
  "boblet-gallery": {
+  "src": "/shots/boblet-gallery.webp",
   "width": 1600,
   "height": 1000,
   "lqip": "data:image/webp;base64,UklGRkAAAABXRUJQVlA4IDQAAADwAQCdASoQAAoABIByJZQC7AED/M44MoAA/vGE5w5fy1NWHkmNRUcgeRDduWOOAloz8AAA"
  },
  "boblet-about": {
+  "src": "/shots/boblet-about.webp",
   "width": 1600,
   "height": 1000,
   "lqip": "data:image/webp;base64,UklGRjYAAABXRUJQVlA4ICoAAACwAQCdASoQAAoABIByJZwAAurYCe8AAP7xgh1RL7sb90veaLI6PhHAAAA="
  },
  "boblet-contact": {
+  "src": "/shots/boblet-contact.webp",
   "width": 1600,
   "height": 1000,
   "lqip": "data:image/webp;base64,UklGRjQAAABXRUJQVlA4ICgAAABwAQCdASoQAAoABIByJZ2R5AGIAAD+8LG2MbiBR84NlWt6U7RHAAAA"
  },
  "xert-fitness-home": {
+  "src": "/shots/xert-fitness-home.webp",
   "width": 1600,
   "height": 1000,
   "lqip": "data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAADQAQCdASoQAAoABIByJYwCdADhenK0AAD+5oREWht/ZFnmTRGaaTz8S2CzV/KN6Fs4iGvF1i7UAA=="
  },
  "xert-fitness-app": {
+  "src": "/shots/xert-fitness-app.webp",
   "width": 1600,
   "height": 1000,
   "lqip": "data:image/webp;base64,UklGRi4AAABXRUJQVlA4ICIAAABwAQCdASoQAAoABIByJZwCdAFAAAD+8FZi2DrO01wBIAAA"
  },
  "xert-fitness-timetable": {
+  "src": "/shots/xert-fitness-timetable.webp",
   "width": 1600,
   "height": 1000,
   "lqip": "data:image/webp;base64,UklGRjQAAABXRUJQVlA4ICgAAADwAQCdASoQAAoABIByJZQCdAEUVA8vnAAA/vDNBMTjpm6otkyK2cAA"
  },
  "xert-fitness-training-guide": {
+  "src": "/shots/xert-fitness-training-guide.webp",
   "width": 1600,
   "height": 1000,
   "lqip": "data:image/webp;base64,UklGRjQAAABXRUJQVlA4ICgAAACwAQCdASoQAAoABIByJZwCdADheJYAAP7w3sYZWbITFIbMwtcVX0AA"
  },
  "xert-fitness-about": {
+  "src": "/shots/xert-fitness-about.webp",
   "width": 1600,
   "height": 1000,
   "lqip": "data:image/webp;base64,UklGRjAAAABXRUJQVlA4ICQAAADQAQCdASoQAAoABIByJZwCdAEVz00QAAD+8NOb8s/zmAMIAAA="
  },
  "thalia-makeup-home": {
+  "src": "/shots/thalia-makeup-home.webp",
   "width": 1600,
   "height": 1000,
   "lqip": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAAAQAgCdASoQAAoABIByJYgC7AEP0N3cbLIAAP7zdO1ZTgZuxxpqRh459CKA5/C6RJLafpKxU5zM3+Ou71ybeqMugAA="
  },
  "thalia-makeup-portfolio": {
+  "src": "/shots/thalia-makeup-portfolio.webp",
   "width": 1600,
   "height": 1000,
   "lqip": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAADwAQCdASoQAAoABIByJYgCdAD0Mhr3SGAA/vB7nC5eLtQRJLmcHne+1FOQ+Rw8yKoxbercuMrxGQ/fCP3BNjDwTlL/ryR6+kYfnQAA"
  },
  "thalia-makeup-services": {
+  "src": "/shots/thalia-makeup-services.webp",
   "width": 1600,
   "height": 1000,
   "lqip": "data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAACwAQCdASoQAAoABIByJZQAAvrdOhTAAP7yJE4jrcIVP2pjY20NvKHn94TdVbNWK2zIompTyG4AAA=="
  },
  "thalia-makeup-contact": {
+  "src": "/shots/thalia-makeup-contact.webp",
   "width": 1600,
   "height": 1000,
   "lqip": "data:image/webp;base64,UklGRjAAAABXRUJQVlA4ICQAAAAwAQCdASoQAAoABIByJZQAA3AA/vCqhbfBRYRfxjX1/EFgFAA="
  },
  "thalia-makeup-events": {
+  "src": "/shots/thalia-makeup-events.webp",
   "width": 1600,
   "height": 1000,
   "lqip": "data:image/webp;base64,UklGRiYAAABXRUJQVlA4IBoAAAAwAQCdASoQAAoABIByJZwAA3AA/vDhFdhAAA=="
  },
  "thalia-makeup-booking": {
+  "src": "/shots/thalia-makeup-booking.webp",
   "width": 1600,
   "height": 1000,
   "lqip": "data:image/webp;base64,UklGRigAAABXRUJQVlA4IBwAAAAwAQCdASoQAAoABIByJZwAA3AA/vDipAPTwgAA"
