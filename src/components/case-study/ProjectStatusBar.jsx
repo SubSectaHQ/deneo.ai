@@ -1,35 +1,69 @@
-import { motion } from 'framer-motion';
-import { ExternalLink } from 'lucide-react';
-import StatusBadge from '@/components/ds/StatusBadge';
+import { facts, liveHost } from '@/lib/derive';
+import { PROJECT_SHOTS } from '@/lib/projectShots';
 
+/**
+ * The record ledger: the figures that describe this system, as a framed table.
+ *
+ * This file used to render project.status. Every project in the data carries
+ * status 'active', so that section printed the word "Active" on all seven records
+ * and told a visitor nothing they could not have assumed. It has been replaced by
+ * the fields that actually differ between records — category, live host, and the
+ * size of the record itself — every one of them counted by derive.js rather than
+ * typed here. derive.test.mjs is what fails if status ever becomes meaningful.
+ *
+ * The cells are separated by a 1px grid gap over --rule rather than per-cell
+ * borders, so the hairlines stay single-width at every breakpoint the column count
+ * changes at, with no first-child exceptions to get wrong.
+ */
 export default function ProjectStatusBar({ project }) {
+  const f = facts([project]);
+  const host = liveHost(project);
+  const shots = PROJECT_SHOTS[project.slug]?.length ?? 0;
+  const pad = (n) => String(n).padStart(2, '0');
+
+  const cells = [
+    { label: 'Category', value: project.category ?? 'unfiled' },
+    {
+      label: 'Live at',
+      value: host ?? 'not deployed',
+      href: host ? project.url : null,
+    },
+    { label: 'Features', value: pad(f.features) },
+    { label: 'Challenges', value: pad(f.challenges) },
+    {
+      label: 'Roadmap',
+      value: pad(f.roadmapItems),
+      note: f.inProgress > 0 ? `${f.inProgress} in progress` : null,
+    },
+    { label: 'Screenshots', value: pad(shots), note: shots === 0 ? 'none on file' : null },
+  ];
+
+  // The bottom padding is load-bearing: without it the table's own bottom border
+  // and the top hairline of the next band stack into an unintended double rule.
   return (
-    <motion.section
-      initial={{ opacity: 0, y: 16 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-60px' }}
-      transition={{ duration: 0.5 }}
-      className="px-6 py-12 border-b border-[rgba(255,255,255,0.05)]"
-    >
-      <div className="max-w-5xl mx-auto">
-        <span className="font-mono text-[11px] text-[#475569] tracking-widest uppercase block mb-6">
-          Project Status
-        </span>
-        <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
-          <StatusBadge status={project.status} />
-          {project.url && (
-            <a
-              href={project.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-sm text-[#3B82F6] hover:text-[#00D4FF] transition-colors"
-            >
-              {project.url.replace(/^https?:\/\//, '')}
-              <ExternalLink className="w-3.5 h-3.5" />
-            </a>
-          )}
-        </div>
-      </div>
-    </motion.section>
+    <div className="shell pb-12 md:pb-16">
+      <dl className="grid grid-cols-2 gap-px border border-rule bg-rule md:grid-cols-3 lg:grid-cols-6">
+        {cells.map((cell) => (
+          <div key={cell.label} className="bg-ground px-5 py-5">
+            <dt className="folio">{cell.label}</dt>
+            <dd className="mt-3 text-[1.0625rem] leading-tight text-ink">
+              {cell.href ? (
+                <a
+                  href={cell.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rule-in pb-0.5 transition-colors duration-200 ease-register hover:text-signal focus-visible:text-signal"
+                >
+                  {cell.value}
+                </a>
+              ) : (
+                cell.value
+              )}
+              {cell.note && <span className="small-print mt-1 block">{cell.note}</span>}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </div>
   );
 }

@@ -1,38 +1,50 @@
-import { motion } from 'framer-motion';
-
-export default function FeatureList({ features }) {
-  if (!features || features.length === 0) return null;
+/**
+ * The feature schedule, set as a definition list.
+ *
+ * Previously a three-up grid of bordered cards with a min-height, which forced
+ * six items of wildly different length into six identical rectangles and left
+ * ragged dead space in every one. A schedule of term-and-definition is what this
+ * content actually is, so it is set as a <dl>: term in the left column, its
+ * definition ranged beside it, rows separated by a dotted leader rule.
+ *
+ * The dots are the only place in the register where a rule is not solid. They
+ * mark this list as a schedule rather than a sequence of clauses — the numbered
+ * challenge clauses above it use solid hairlines.
+ */
+export default function FeatureList({ features = [], id, num }) {
+  if (features.length === 0) return null;
 
   return (
-    <motion.section
-      initial={{ opacity: 0, y: 16 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-60px' }}
-      transition={{ duration: 0.5 }}
-      className="px-6 py-16 border-b border-[rgba(255,255,255,0.05)]"
-    >
-      <div className="max-w-5xl mx-auto">
-        <span className="font-mono text-[11px] text-[#475569] tracking-widest uppercase block mb-8">
-          Core Features
-        </span>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {features.map((f, i) => (
-            <motion.div
-              key={i}
-              initial={{ opacity: 0, y: 12 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: i * 0.05 }}
-              className="group relative min-h-40 overflow-hidden border border-[rgba(59,130,246,0.14)] bg-[#070B18]/90 p-5 transition-colors hover:border-cyan-400/25"
-            >
-              <span className="absolute left-0 top-0 h-full w-px bg-gradient-to-b from-cyan-400/60 to-transparent opacity-0 transition-opacity group-hover:opacity-100" />
-              <span className="font-mono text-[9px] text-[#475569] tracking-widest">{String(i + 1).padStart(2, '0')}</span>
-              <h3 className="text-sm font-semibold text-white mt-4 mb-2">{f.title}</h3>
-              <p className="text-xs text-[#64748B] leading-relaxed">{f.desc}</p>
-            </motion.div>
-          ))}
+    <section id={id} className="register-section" aria-labelledby={`${id}-heading`}>
+      <div className="shell grid gap-y-6 py-12 md:grid-cols-[var(--rail)_minmax(0,1fr)] md:gap-x-8 md:py-20">
+        <span className="folio folio-signal md:pt-2">{num}</span>
+
+        <div className="min-w-0">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2">
+            <h2 id={`${id}-heading`} className="display-sub">
+              Features
+            </h2>
+            <span className="folio shrink-0">{String(features.length).padStart(2, '0')} entries</span>
+          </div>
+
+          <dl className="mt-8 border-t border-dotted border-rule-strong md:mt-10">
+            {features.map((f, i) => (
+              <div
+                key={f.title ?? i}
+                className="grid gap-x-8 gap-y-1 border-b border-dotted border-rule-strong py-5 md:grid-cols-[minmax(0,16rem)_minmax(0,1fr)]"
+              >
+                <dt className="flex items-baseline gap-3">
+                  <span className="folio shrink-0">{String(i + 1).padStart(2, '0')}</span>
+                  <span className="text-ink wd-normal text-[1.0625rem] leading-snug">{f.title}</span>
+                </dt>
+                <dd className="max-w-[62ch] text-[0.9375rem] leading-relaxed text-ink-2 md:pt-0.5">
+                  {f.desc}
+                </dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </div>
-    </motion.section>
+    </section>
   );
 }

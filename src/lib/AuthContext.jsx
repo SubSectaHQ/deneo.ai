@@ -14,8 +14,21 @@ export const AuthProvider = ({ children }) => {
   const [authChecked, setAuthChecked] = useState(false);
   const [appPublicSettings, setAppPublicSettings] = useState(null); // Contains only { id, public_settings }
 
+  /**
+   * The app-state probe is deliberately NOT run on mount.
+   *
+   * It requests /api/apps/public/... which only exists inside the Base44 runtime.
+   * Served from anywhere else it 404s, so every public visitor paid for a round
+   * trip that could not succeed and got two red errors in the console for it.
+   *
+   * Nothing on the public site consumes this state, and the admin area does its
+   * own check in AdminProtectedRoute, so the probe is now opt-in: call
+   * checkAppState() from a surface that actually needs it.
+   */
   useEffect(() => {
-    checkAppState();
+    setIsLoadingAuth(false);
+    setIsLoadingPublicSettings(false);
+    setAuthChecked(true);
   }, []);
 
   const checkAppState = async () => {

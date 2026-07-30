@@ -10,43 +10,45 @@ import { facts, liveHost } from '@/lib/derive';
  * THE MASTHEAD — the front page of the register.
  *
  * What was here: an Instrument Serif line reading "I build software that runs
- * real operations", with two words gradient-clipped cyan-to-indigo, over an
+ * real operations", two of its words gradient-clipped cyan-to-indigo, over an
  * animated constellation canvas, beside a stack of translucent glass cards.
- * Nothing on that surface was falsifiable and nothing on it was evidence.
+ * Nothing on that surface was checkable and nothing on it was evidence.
  *
- * What replaced it: the hardest real problem in the portfolio, stated as the
- * masthead, resolved by the actual mechanism that solves it, with the live
- * domains listed underneath as links a visitor can check in one click. The only
- * image is the one screenshot that exists for CANITICK.IT.
+ * What replaced it: the hardest real problem in the portfolio stated as the
+ * masthead, resolved by the mechanism that actually solves it, with the live
+ * hosts underneath as links a visitor can verify in one click, and the one
+ * screenshot that exists for the featured entry.
  *
- * The featured entry is CANITICK.IT because it owns the concurrency problem that
- * the headline states — see challenges[0] in projectSeedData.js. If that entry is
- * ever removed from the data, FEATURED_SLUG below stops resolving and the hero
- * degrades to the copy without the screenshot rather than to a broken layout.
+ * The featured entry is CANITICK.IT because it owns the concurrency failure the
+ * masthead states — challenges[0] in projectSeedData.js. If that entry ever
+ * leaves the data, FEATURED_SLUG stops resolving and the hero degrades to copy
+ * without a screenshot rather than to a broken layout.
  */
 
 const FEATURED_SLUG = 'ticketing-os';
 
 /**
- * The masthead is the one place on the site where type is set large enough to
+ * The masthead is the only place on the site where type is set large enough to
  * collide with the shell gutters, so the ceiling is lowered from the .display-hero
- * default of 9rem.
+ * default of 9rem. Everything else about the class is inherited.
  *
- * Arithmetic, at the widest case: --measure is 78rem (1248px) and the lg gutter is
- * 3rem a side, so the well is 1152px. Archivo at wdth 92 averages ~0.58em per
- * cap; the longest line here is "the same seat." at 14 characters, which at 8rem
- * (128px) sets to ~1039px of caps and rather less in lowercase. That clears 1152px
- * with slack. At 9rem it would be ~1169px and would break the line.
+ * Arithmetic, at the widest case: --measure is 78rem (1248px) and the lg gutter
+ * is 3rem a side, so the well is 1152px. Archivo at wdth 92 averages ~0.58em per
+ * cap. The longest line here is "the same seat." at 14 characters, which at
+ * 7.5rem (120px) sets to ~974px of caps and appreciably less in lowercase — that
+ * clears 1152px with room. At the 9rem default it would be ~1169px and would
+ * break the line.
  *
- * Below 1280px the 10vw term governs and scales with the well, so the ratio holds.
- * The dev assertion in useMastheadFits() is what catches this if the copy changes.
+ * Below 1280px the 10vw term governs and scales with the well, so the ratio
+ * holds all the way down. useMastheadFits() is what catches this if the copy or
+ * the measure changes.
  */
-const MASTHEAD_SIZE = 'clamp(2.25rem, 10vw, 8rem)';
+const MASTHEAD_SIZE = 'clamp(2.25rem, 10vw, 7.5rem)';
 
 /**
- * Fails loudly in development if the masthead cannot be broken to fit its well.
- * A silently clipped or hyphen-broken headline is the failure mode that survives
- * to production, because it only appears at particular viewport widths.
+ * Fails loudly in development when the masthead cannot be broken to fit its well.
+ * Silent clipping is the failure mode that reaches production, because it only
+ * appears at particular viewport widths that nobody happens to test at.
  */
 function useMastheadFits(ref) {
   useEffect(() => {
@@ -61,8 +63,8 @@ function useMastheadFits(ref) {
       if (overflow > 1) {
         console.error(
           `[hero] masthead overflows its well by ${overflow}px at ${window.innerWidth}px ` +
-            `viewport (computed ${getComputedStyle(el).fontSize}). Shorten the longest word, ` +
-            `lower the MASTHEAD_SIZE ceiling, or narrow the wdth axis.`,
+            `viewport (computed ${getComputedStyle(el).fontSize}). Shorten the longest ` +
+            `word, lower the MASTHEAD_SIZE ceiling, or narrow the wdth axis.`,
         );
       }
     };
@@ -77,14 +79,18 @@ function useMastheadFits(ref) {
 
 export default function HeroSectionNew({ projects }) {
   const list = useMemo(() => (projects?.length ? projects : seedProjects()), [projects]);
-  const f = useMemo(() => facts(list), [list]);
+  const count = useMemo(() => facts(list), [list]);
 
-  const featured = list.find((p) => p.slug === FEATURED_SLUG) ?? null;
+  const featuredIndex = list.findIndex((p) => p.slug === FEATURED_SLUG);
+  const featured = featuredIndex === -1 ? null : list[featuredIndex];
+  const featuredHost = liveHost(featured);
   const shot = featured ? heroShot(featured.slug) : null;
 
-  // Every live domain except the featured one, which already has its own button.
+  // Every other live host. The featured one has its own button, and the register
+  // below links inward to the write-ups — this row is the only outbound path to
+  // the running products, so it is not a restatement of the register.
   const alsoLive = list
-    .filter((p) => p.slug !== FEATURED_SLUG && p.url)
+    .filter((p) => p.slug !== FEATURED_SLUG)
     .map((p) => ({ title: p.title, url: p.url, host: liveHost(p) }))
     .filter((p) => p.host);
 
@@ -92,46 +98,46 @@ export default function HeroSectionNew({ projects }) {
   useMastheadFits(mastheadRef);
 
   return (
-    <section className="shell pb-8 pt-8 md:pb-12 md:pt-12" aria-labelledby="masthead">
-      {/* Masthead slug line. Category and live-domain count both vary across the
-          data, so both carry information; status does not and is not shown. */}
+    <section className="shell pb-8 pt-8 md:pb-10 md:pt-10" aria-labelledby="masthead">
+      {/* The slug line. Entry number and category vary across the data; status is
+          'active' on all seven and is deliberately absent. */}
       <div className="rule-b flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 pb-3">
+        {featured && (
+          <p className="folio">
+            Entry {String(featuredIndex + 1).padStart(2, '0')}
+            <span className="text-ink-2"> — {featured.title}</span>
+            {featured.category && <span> / {featured.category}</span>}
+          </p>
+        )}
         <p className="folio">
-          Entry 01
-          {featured ? <span className="text-ink-2"> — {featured.title}</span> : null}
-          {featured?.category ? <span> / {featured.category}</span> : null}
-        </p>
-        <p className="folio">
-          {String(f.systems).padStart(2, '0')} systems
+          {String(count.systems).padStart(2, '0')} systems
           <span className="px-2" aria-hidden="true">·</span>
-          {String(f.liveDomains).padStart(2, '0')} live domains
-          <span className="px-2" aria-hidden="true">·</span>
-          {f.challenges} write-ups
+          {String(count.liveDomains).padStart(2, '0')} live domains
         </p>
       </div>
 
-      {/* The one dramatic type moment. The line states the actual concurrency
-          failure CANITICK.IT was built to survive, so it is checkable against
-          the entry rather than being a claim about craft. */}
+      {/* The one dramatic type moment. It states the concurrency failure
+          CANITICK.IT was built to survive, so it is checkable against the entry
+          rather than being an assertion about craft. */}
       <h1
         id="masthead"
         ref={mastheadRef}
-        className="display-hero mt-6 break-words md:mt-8"
+        className="display-hero mt-6 break-words"
         style={{ fontSize: MASTHEAD_SIZE }}
       >
         Two buyers tap
-        <br className="hidden sm:block" /> the same seat.
+        <br className="hidden sm:inline" /> the same seat.
       </h1>
 
-      {/* The only motion in the hero: the register's line being set. Animates
-          transform only, and the global reduced-motion rule collapses it to the
-          finished state rather than to nothing. */}
+      {/* The only motion in the hero: the register's line being set, once, on
+          load. Transform-only, so it composites and never triggers layout; the
+          global reduced-motion rule collapses it to the finished state. */}
       <span
         aria-hidden="true"
-        className="mt-6 block h-px origin-left animate-rule-draw bg-signal md:mt-8"
+        className="mt-6 block h-px origin-left animate-rule-draw bg-signal"
       />
 
-      <div className="mt-8 grid gap-10 md:mt-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-end lg:gap-12">
+      <div className="mt-8 grid gap-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-end lg:gap-12">
         <div>
           <p className="lede">
             CANITICK.IT holds that seat with a PostgreSQL advisory lock on a fixed TTL,
@@ -139,33 +145,36 @@ export default function HeroSectionNew({ projects }) {
           </p>
 
           <p className="small-print mt-5 max-w-[58ch]">
-            One of {f.challenges} failure modes written up across the {f.systems} systems in
-            this register. {f.liveDomains} of them run on a domain of their own: event
-            ticketing, door scanning that works when the venue wifi does not, photography
-            client galleries, coaching programmes. Schema, Stripe integration and the
-            scanner the door staff actually hold — one person wrote all of it.
+            One of {count.challenges} failure modes written up across the {count.systems}{' '}
+            systems here. {count.liveDomains} run on a domain of their own — ticketing,
+            door scanning that keeps working when the venue wifi does not, photography
+            client galleries, coaching programmes. One person wrote all of it, schema
+            through to the scanner the door staff hold.
           </p>
 
           <div className="mt-8 flex flex-wrap items-stretch gap-3">
             <Link
               to="/systems"
-              className="folio flex items-center bg-signal px-5 py-3.5 transition-colors duration-150 ease-register hover:bg-signal-hi"
-              /* --ink-on-signal has no Tailwind colour token; the var is the source of truth. */
+              /* Focus resolves to the same visual state as hover, not a description
+                 of it — the outline ring comes from index.css on top. */
+              className="folio flex items-center bg-signal px-5 py-3.5 transition-colors duration-150 ease-register hover:bg-signal-hi focus-visible:bg-signal-hi"
+              /* --ink-on-signal deliberately has no Tailwind token: it is only ever
+                 correct on top of --signal, so it is read from the var directly. */
               style={{ color: 'var(--ink-on-signal)' }}
             >
-              Read all {f.systems} entries
+              Read all {count.systems} entries
             </Link>
-            {featured?.url && (
+            {featuredHost && (
               <a
                 href={featured.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="folio group flex items-center gap-2 border border-rule px-5 py-3.5 transition-colors duration-150 ease-register hover:border-rule-strong hover:text-ink"
-                aria-label={`${featured.title} — opens ${liveHost(featured)} in a new tab`}
+                className="folio group flex items-center gap-2 border border-rule px-5 py-3.5 transition-colors duration-150 ease-register hover:border-rule-strong hover:text-ink focus-visible:border-rule-strong focus-visible:text-ink"
+                aria-label={`${featured.title} — opens ${featuredHost} in a new tab`}
               >
-                Open {liveHost(featured)}
+                Open {featuredHost}
                 <ArrowUpRight
-                  className="h-3.5 w-3.5 transition-transform duration-150 ease-register group-hover:-translate-y-px group-hover:translate-x-px"
+                  className="h-3.5 w-3.5 transition-transform duration-150 ease-register group-hover:-translate-y-px group-hover:translate-x-px group-focus-visible:-translate-y-px group-focus-visible:translate-x-px"
                   aria-hidden="true"
                 />
               </a>
@@ -173,10 +182,11 @@ export default function HeroSectionNew({ projects }) {
           </div>
         </div>
 
-        {/* One real screenshot, the only one on file for this entry. The mount is
-            set to the image's own 1024×472 ratio so nothing is cropped and the
-            slot never shifts once the file lands. */}
-        {shot ? (
+        {/* The one screenshot on file for this entry. The mount carries the image's
+            own 1024×472 ratio so nothing is cropped and the slot never reflows
+            once the file lands. No mount is rendered if the shot is missing —
+            a drawn stand-in would be a fabricated screenshot. */}
+        {shot && (
           <figure className="m-0">
             <div className="mount aspect-[1024/472] overflow-hidden">
               <Shot
@@ -187,16 +197,14 @@ export default function HeroSectionNew({ projects }) {
               />
             </div>
             <figcaption className="folio mt-3">
-              {liveHost(featured)} — {shot.caption}
+              {featuredHost} — {shot.caption}
             </figcaption>
           </figure>
-        ) : null}
+        )}
       </div>
 
-      {/* Evidence rather than assertion: the remaining live hosts, each a link a
-          visitor can check without leaving a trail through the site first. */}
       {alsoLive.length > 0 && (
-        <div className="rule-t mt-10 flex flex-wrap items-baseline gap-x-5 gap-y-2 pt-4">
+        <div className="rule-t mt-8 flex flex-wrap items-baseline gap-x-5 gap-y-2 pt-4">
           <p className="folio folio-signal">Also live</p>
           <ul className="flex flex-wrap gap-x-5 gap-y-2">
             {alsoLive.map((p) => (

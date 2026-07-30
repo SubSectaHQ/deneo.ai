@@ -4,7 +4,6 @@ import { QueryClientProvider } from '@tanstack/react-query'
 import { queryClientInstance } from '@/lib/query-client'
 import { BrowserRouter as Router, Route, Routes, useLocation } from 'react-router-dom';
 import PageNotFound from './lib/PageNotFound';
-import { AuthProvider } from '@/lib/AuthContext';
 import PWAUpdatePrompt from '@/components/ui/PWAUpdatePrompt';
 import RouteFallback from '@/components/ui/RouteFallback';
 
@@ -39,15 +38,21 @@ const ScrollReset = () => {
 };
 
 /**
- * Note on auth: public routes are no longer gated on an app-level auth probe.
- * The probe cannot succeed outside the Base44 runtime, so gating first paint on
- * it meant every visitor watched a loader until a request failed. The admin
- * routes do their own check in AdminProtectedRoute, which is the only place it
- * was ever load-bearing.
+ * Note on auth: the public routes carry no auth provider at all.
+ *
+ * Two problems came from wrapping the whole app in one. First, it gated first
+ * paint on an app-level probe that cannot succeed outside the Base44 runtime, so
+ * every visitor watched a loader until a request failed. Second — and less
+ * obvious — importing the provider pulled the Base44 SDK into the entry chunk,
+ * and merely constructing that client starts a telemetry batch that POSTs to
+ * /api/apps/null/analytics/track/batch. A 404 per visitor for a service this
+ * deployment does not use.
+ *
+ * Nothing public consumes auth state, and AdminProtectedRoute does its own check,
+ * so the SDK now only reaches the browser inside the lazily-loaded admin chunks.
  */
 function App() {
   return (
-    <AuthProvider>
       <QueryClientProvider client={queryClientInstance}>
         <Router>
           <ScrollReset />
@@ -72,7 +77,6 @@ function App() {
         <Toaster />
         <PWAUpdatePrompt />
       </QueryClientProvider>
-    </AuthProvider>
   )
 }
 

@@ -1,7 +1,54 @@
-/* Archivo carries both a weight and a WIDTH axis. The width axis is what makes
-   the register interaction possible, so the variable ranges are load-bearing —
-   do not swap this for a static-weight import. */
-@import url('https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=JetBrains+Mono:wght@400;500;700&display=swap');
+/* ══════════════════════════════════════════════════════════════════════════
+   Fonts are self-hosted, not pulled from fonts.googleapis.com.
+
+   Three reasons: an @import of a cross-origin stylesheet is render-blocking and
+   costs a DNS lookup plus a TLS handshake to a second origin before a single
+   glyph can be requested; the site should not hand every visitor's IP to a third
+   party to render its own text; and these files are versioned with the build, so
+   the design cannot change underneath it.
+
+   These are the VARIABLE files — note font-stretch: 62% 125% on Archivo. That
+   width axis is what the register interaction interpolates, so a static-weight
+   substitution would silently break the signature.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+  src: url('/fonts/Archivo-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+  src: url('/fonts/Archivo-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('/fonts/JetBrainsMono-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('/fonts/JetBrainsMono-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
 
 @tailwind base;
 @tailwind components;
@@ -100,6 +147,8 @@
 
   html {
     color-scheme: dark;
+    /* Clear the sticky masthead when an in-page anchor is targeted. */
+    scroll-padding-top: 4.5rem;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     /* Smooth scroll is opt-in per interaction, not global: making every anchor
@@ -283,6 +332,18 @@
       linear-gradient(var(--rule-faint) 1px, transparent 1px),
       linear-gradient(90deg, var(--rule-faint) 1px, transparent 1px);
     background-size: 88px 88px;
+  }
+
+  /* .grid-bg / .grid-bg-dense were the old blue-tinted grid textures. They are
+     still applied by the admin surfaces, which are not part of this rebuild, so
+     they alias onto .ruled rather than silently becoming no-ops and leaving those
+     screens flat. Public components should use .ruled directly. */
+  .grid-bg { @apply ruled; }
+  .grid-bg-dense {
+    background-image:
+      linear-gradient(var(--rule-faint) 1px, transparent 1px),
+      linear-gradient(90deg, var(--rule-faint) 1px, transparent 1px);
+    background-size: 24px 24px;
   }
 
   @keyframes route-fallback-in { from { opacity: 0 } to { opacity: 1 } }

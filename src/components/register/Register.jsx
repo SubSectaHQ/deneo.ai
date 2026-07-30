@@ -51,38 +51,50 @@ function RegisterRow({ project, index, isActive, onActivate }) {
         style={{ transform: `scaleX(${isActive ? 1 : 0})` }}
       />
 
-      <div className="flex items-baseline gap-4 py-5 md:gap-8 md:py-7">
+      <div className="flex items-baseline gap-4 py-5 md:gap-8 md:py-6">
         <span className="folio w-8 shrink-0 pt-1 md:w-12" style={isActive ? { color: 'var(--signal)' } : undefined}>
           {String(index + 1).padStart(2, '0')}
         </span>
 
         <span className="min-w-0 flex-1">
+          {/* The title owns the full width of the row and the metadata hangs
+              beneath it, rather than the two competing for one line.
+              This is not cosmetic. Going active interpolates wdth 72 → 100,
+              which widens the set line by roughly a quarter, so the longest
+              title ("AFTERMATH EVENTS WEBSITE", 24 characters) needs that slack
+              or it truncates mid-word the moment you point at it. The size
+              ceiling is set against the same worst case, measured at every
+              breakpoint: 24 characters at wdth 100 must fit the column at 1440,
+              1024 and 390 alike, which caps the step at 2.5rem / 2.8vw. The
+              fallback is break-words rather than truncate, because an ellipsis on
+              a project's name is worse than a second line. */}
           <span
-            className="block truncate transition-[font-variation-settings,color] duration-[350ms] ease-register"
+            className="block break-words transition-[font-variation-settings,color] [transition-duration:350ms] ease-register"
             style={{
-              fontSize: 'clamp(1.5rem, 4.2vw, 3.25rem)',
-              lineHeight: 1,
+              fontSize: 'clamp(1.125rem, 2.8vw, 2.5rem)',
+              lineHeight: 1.02,
               letterSpacing: '-0.03em',
               color: isActive ? 'var(--ink)' : 'var(--ink-3)',
               fontVariationSettings: isActive
-                ? "'wdth' 118, 'wght' 700"
-                : "'wdth' 78, 'wght' 500",
+                ? "'wdth' 100, 'wght' 700"
+                : "'wdth' 72, 'wght' 500",
             }}
           >
             {project.title}
           </span>
 
-          {/* The one-liner is present at all times on small screens, where there
-              is no room for a preview mount to carry the context. */}
-          <span className="mt-2 block max-w-xl text-[0.8125rem] leading-snug text-ink-3 md:hidden">
-            {project.shortDesc}
+          <span className="mt-2.5 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+            <span className="folio">{project.category}</span>
+            <span aria-hidden="true" className="folio opacity-40">·</span>
+            <span className="folio" style={isActive ? { color: 'var(--signal)' } : undefined}>
+              {host ?? 'not public'}
+            </span>
+            {/* The one-liner shows on small screens, where there is no side mount
+                to carry the context. */}
+            <span className="mt-1 block w-full max-w-xl text-[0.8125rem] leading-snug text-ink-3 lg:hidden">
+              {project.shortDesc}
+            </span>
           </span>
-        </span>
-
-        <span className="folio hidden shrink-0 pt-1 lg:block">{project.category}</span>
-
-        <span className="folio shrink-0 pt-1 text-right" style={isActive ? { color: 'var(--ink-2)' } : undefined}>
-          {host ?? <span className="opacity-50">not public</span>}
         </span>
       </div>
 
@@ -90,7 +102,7 @@ function RegisterRow({ project, index, isActive, onActivate }) {
           side mount to swap. */}
       {shot && (
         <div
-          className={`mount overflow-hidden transition-all duration-300 ease-register md:hidden ${
+          className={`mount overflow-hidden transition-all duration-300 ease-register lg:hidden ${
             isActive ? 'mb-5 max-h-56 opacity-100' : 'max-h-0 opacity-0'
           }`}
         >
@@ -125,9 +137,13 @@ export default function Register({ projects = [], heading = 'Selected systems' }
           <span className="folio shrink-0">{String(projects.length).padStart(2, '0')} entries</span>
         </div>
 
-        <div className="grid gap-12 lg:grid-cols-[1fr_22rem] lg:gap-16">
-          {/* The register itself. */}
-          <div className="rule-t" onMouseLeave={() => onActivate(0)}>
+        <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-16">
+          {/* The register itself.
+              min-w-0 is load-bearing: a grid item defaults to min-width:auto, so
+              without it the widest row title ("RUGBY LEAGUE TAKEOVER" at up to
+              52px) sets the column's floor, the 1fr refuses to shrink, and the
+              sticky mount is pushed off the right edge of the viewport. */}
+          <div className="min-w-0 rule-t" onMouseLeave={() => onActivate(0)}>
             {projects.map((p, i) => (
               <RegisterRow
                 key={p.slug}
