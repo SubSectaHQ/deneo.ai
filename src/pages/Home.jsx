@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { trackPageView } from '@/lib/analytics';
+import { trackPageView } from '@/lib/content';
 import GlobalLayout from '../components/layout/GlobalLayout';
 import HeroSectionNew from '../components/hero/HeroSectionNew';
 import WhatIBuildNew from '../components/home/WhatIBuildNew';

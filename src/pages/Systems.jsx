@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
-import { trackPageView } from '@/lib/analytics';
+import { trackPageView } from '@/lib/content';
 import GlobalLayout from '../components/layout/GlobalLayout';
 import PremiumCTASection from '@/components/sections/PremiumCTASection';
 import CanitickRichMockup from '@/components/showcase/CanitickRichMockup';

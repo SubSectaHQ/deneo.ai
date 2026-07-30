@@ -16,5 +16,21 @@ export default defineConfig({
       visualEditAgent: true
     }),
     react(),
-  ]
+  ],
+  build: {
+    target: 'es2020',
+    cssCodeSplit: true,
+    // The public site and the gated admin area share almost nothing. Splitting
+    // the long-lived vendor code out of the route chunks means a content change
+    // no longer invalidates React/framer for returning visitors.
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          'react-vendor': ['react', 'react-dom', 'react-router-dom'],
+          motion: ['framer-motion'],
+        },
+      },
+    },
+    chunkSizeWarningLimit: 700,
+  },
 });

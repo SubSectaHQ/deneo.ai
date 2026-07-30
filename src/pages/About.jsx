@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { trackPageView } from '@/lib/analytics';
+import { trackPageView } from '@/lib/content';
 import GlobalLayout from '../components/layout/GlobalLayout';
 import SectionHeading from '../components/ui/SectionHeading';
 import { Link } from 'react-router-dom';

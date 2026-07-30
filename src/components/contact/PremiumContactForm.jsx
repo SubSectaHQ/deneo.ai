@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { base44 } from '@/api/base44Client';
+import { submitInquiry, trackContactSubmit } from '@/lib/content';
 import { Send, Terminal } from 'lucide-react';
 
 const PROJECT_TYPES = [
@@ -62,19 +62,21 @@ export default function PremiumContactForm() {
     setSubmitting(true);
     setError(false);
     try {
-      // Only safe fields are sent; status/notes are admin-only (server-side ACL).
-      await base44.entities.Inquiry.create({
-        name: data.name.trim(),
-        email: data.email.trim(),
-        organisation: data.organisation?.trim() || undefined,
+      // Only safe fields are sent; status and notes are admin-only and rejected
+      // by the row-level security policy if a client tries to set them.
+      await submitInquiry({
+        name: data.name,
+        email: data.email,
+        organisation: data.organisation,
         projectType: data.projectType,
-        brief: data.brief.trim(),
+        brief: data.brief,
       });
+      trackContactSubmit();
       setSubmitting(false);
       setDone(true);
     } catch (e) {
       // Surface a real failure instead of a false success.
-      console.log('Inquiry submission error', e);
+      console.error('Inquiry submission failed', e);
       setSubmitting(false);
       setError(true);
     }
