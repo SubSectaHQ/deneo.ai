@@ -1,5 +1,4 @@
 import { Suspense, lazy, useEffect } from 'react';
-import { Toaster } from "@/components/ui/toaster"
 import { QueryClientProvider } from '@tanstack/react-query'
 import { queryClientInstance } from '@/lib/query-client'
 import { BrowserRouter as Router, Route, Routes, useLocation } from 'react-router-dom';
@@ -74,7 +73,10 @@ function App() {
             </Routes>
           </Suspense>
         </Router>
-        <Toaster />
+        {/* No <Toaster />. Its only caller was the unrouted Register page, so on
+            every public route it mounted an empty `fixed top-0 w-full` viewport
+            that overhung the right edge by the scrollbar width — the phantom
+            overflow the responsive sweep kept reporting at 390px. */}
         <PWAUpdatePrompt />
       </QueryClientProvider>
   )
