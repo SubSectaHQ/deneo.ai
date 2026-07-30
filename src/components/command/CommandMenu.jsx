@@ -1,32 +1,43 @@
-/**
- * CommandMenu — global ⌘K / Ctrl+K command palette.
- *
- * A keyboard-first navigation + action overlay in the DENEO.AI terminal aesthetic.
- * Fully keyboard navigable (↑ ↓ Home End Enter Esc), fuzzy filtered, grouped, and
- * accessible (combobox + listbox semantics). Truth-safe: every command is a real
- * navigation target, an external project URL, or a real utility action.
- *
- * Usage (mounted once, site-wide, in GlobalLayout):
- *   <CommandMenu open={open} onOpenChange={setOpen} />
- *
- * It also installs its own global shortcuts:
- *   - ⌘K / Ctrl+K   toggle
- *   - /             open (when not typing in a field)
- */
-
 import { useState, useEffect, useMemo, useRef, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
-import {
-  Search, CornerDownLeft, ArrowUp, ArrowDown, Command as CommandIcon,
-  Home, FolderGit2, User, Mail, ExternalLink, Copy, Link2, ArrowUpToLine, Check,
-} from 'lucide-react';
-import { SEED_PROJECTS } from '@/lib/projectSeedData';
+import { seedProjects, fetchProjects } from '@/lib/content';
+import { liveHost } from '@/lib/derive';
+
+/**
+ * The command menu — ⌘K / Ctrl+K.
+ *
+ * A ruled index you can type at. Every entry is a real destination: one of the
+ * seven systems, one of the six live domains, one of the four routes, or an
+ * action that does something verifiable.
+ *
+ * Rebuilt for the register. What went: a frosted translucent panel with a 2xl
+ * radius, a cyan ring, an 80px drop shadow, rounded rows with a cyan wash, and a
+ * lucide icon on every single line. Nine of those rows were the same icon, so the
+ * icon column carried no information at all and cost a component render each.
+ * Rows are now type on a hairline grid, and the right-hand column carries the one
+ * thing that actually differs per row — the category, or the hostname.
+ *
+ * The catalogue is seeded synchronously from the bundled project data so the
+ * palette is fully populated on the first frame it is opened, then reconciled
+ * against the live records in the background. A palette that opens empty and
+ * fills in a moment later is worse than one that never had a network call.
+ */
 
 const EMAIL = 'hello@deneo.ai';
 
-const isMac = typeof navigator !== 'undefined' && /mac|iphone|ipad|ipod/i.test(navigator.platform || navigator.userAgent);
-const MOD = isMac ? '⌘' : 'Ctrl';
+/**
+ * navigator.platform is deprecated and several browsers freeze or spoof it.
+ * The userAgent test is the pragmatic one, and Ctrl is the safer default when
+ * the answer is unclear — a Mac user shown "Ctrl K" still finds ⌘K by muscle
+ * memory, whereas a Windows user shown "⌘ K" is told to press a key they do not
+ * have. Matches the same test in NavBar so the hint and the trigger agree.
+ */
+const isApple = typeof navigator !== 'undefined' && /mac|iphone|ipad|ipod/i.test(navigator.userAgent);
+const MOD = isApple ? '⌘' : 'Ctrl';
+
+const prefersReducedMotion = () =>
+  typeof window !== 'undefined' &&
+  window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
 const copyText = async (text) => {
   try {
@@ -34,7 +45,7 @@ const copyText = async (text) => {
       await navigator.clipboard.writeText(text);
       return true;
     }
-  } catch { /* fall through */ }
+  } catch { /* clipboard API is origin- and permission-gated; fall through */ }
   try {
     const el = document.createElement('textarea');
     el.value = text;
@@ -52,13 +63,13 @@ const copyText = async (text) => {
 
 export default function CommandMenu({ open, onOpenChange }) {
   const navigate = useNavigate();
-  const reduceMotion = useReducedMotion();
   const [query, setQuery] = useState('');
   const [active, setActive] = useState(0);
   const [feedback, setFeedback] = useState(null);
+  const [projects, setProjects] = useState(seedProjects);
 
   const inputRef = useRef(null);
-  const listRef = useRef(null);
+  const panelRef = useRef(null);
   const itemRefs = useRef([]);
   const triggerRef = useRef(null);
   const feedbackTimer = useRef(null);
@@ -68,110 +79,136 @@ export default function CommandMenu({ open, onOpenChange }) {
   const flash = useCallback((msg) => {
     setFeedback(msg);
     clearTimeout(feedbackTimer.current);
-    feedbackTimer.current = setTimeout(() => setFeedback(null), 1600);
+    feedbackTimer.current = setTimeout(() => setFeedback(null), 1800);
   }, []);
 
-  // ---- Command catalogue (all real, truth-safe) -------------------------
+  useEffect(() => () => clearTimeout(feedbackTimer.current), []);
+
+  // Reconcile the seeded catalogue against the live records once, on first open.
+  // Deferred until the palette is actually wanted so the request never competes
+  // with the initial page render.
+  const hydrated = useRef(false);
+  useEffect(() => {
+    if (!open || hydrated.current) return;
+    hydrated.current = true;
+    const ac = new AbortController();
+    fetchProjects({ signal: ac.signal })
+      .then((rows) => { if (rows?.length) setProjects(rows); })
+      .catch(() => { /* seed data is the guaranteed floor */ });
+    return () => ac.abort();
+  }, [open]);
+
+  // ── The catalogue ────────────────────────────────────────────────────────
   const commands = useMemo(() => {
     const go = (to) => () => { setOpen(false); navigate(to); };
 
-    const nav = [
-      { id: 'nav-home', group: 'Navigate', label: 'Home', icon: Home, keywords: 'index start landing', run: go('/') },
-      { id: 'nav-systems', group: 'Navigate', label: 'Projects', icon: FolderGit2, keywords: 'systems work portfolio builds', run: go('/systems') },
-      { id: 'nav-about', group: 'Navigate', label: 'About', icon: User, keywords: 'bio profile deneo who', run: go('/about') },
-      { id: 'nav-contact', group: 'Navigate', label: 'Contact', icon: Mail, keywords: 'inquiry email hire get in touch', run: go('/contact') },
-    ];
+    const systems = projects.map((p) => ({
+      id: `sys-${p.slug}`,
+      group: 'Systems',
+      label: p.title,
+      meta: p.category,
+      terms: `${p.title} ${p.slug} ${p.category ?? ''} ${(p.tags ?? []).join(' ')} ${(p.techStack ?? []).join(' ')} case study`,
+      run: go(`/systems/${p.slug}`),
+    }));
 
-    const projects = [];
-    (SEED_PROJECTS || []).forEach((p) => {
-      projects.push({
-        id: `proj-${p.slug}`,
-        group: 'Projects',
-        label: `View ${p.title}`,
-        icon: FolderGit2,
-        keywords: `${p.title} ${(p.tags || []).join(' ')} ${p.category || ''} case study`,
-        run: go(`/systems/${p.slug}`),
-      });
-      if (p.url) {
-        projects.push({
-          id: `live-${p.slug}`,
-          group: 'Projects',
-          label: `Open ${p.title} external site`,
-          icon: ExternalLink,
-          keywords: `${p.title} website url visit external ${p.url}`,
-          hint: '↗',
-          closeOnRun: false,
-          run: () => { window.open(p.url, '_blank', 'noopener,noreferrer'); flash(`Opened ${p.title}`); },
-        });
-      }
-    });
+    // Only projects with a URL appear here, so the group is exactly as long as
+    // the number of shipped domains — six of seven, without asserting six.
+    const live = projects
+      .filter((p) => p.url)
+      .map((p) => ({
+        id: `live-${p.slug}`,
+        group: 'Live sites',
+        label: liveHost(p),
+        meta: p.title,
+        hint: '↗',
+        terms: `${p.title} ${p.slug} ${p.url} open visit external live site`,
+        closeOnRun: false,
+        run: () => {
+          window.open(p.url, '_blank', 'noopener,noreferrer');
+          flash(`Opened ${liveHost(p)}`);
+        },
+      }));
+
+    const pages = [
+      { id: 'go-index', group: 'Pages', label: 'Index', meta: '/', terms: 'home landing start', run: go('/') },
+      { id: 'go-systems', group: 'Pages', label: 'Systems', meta: '/systems', terms: 'projects work portfolio builds register', run: go('/systems') },
+      { id: 'go-about', group: 'Pages', label: 'About', meta: '/about', terms: 'bio who profile deneo background', run: go('/about') },
+      { id: 'go-contact', group: 'Pages', label: 'Contact', meta: '/contact', terms: 'brief enquiry inquiry email hire', run: go('/contact') },
+    ];
 
     const actions = [
       {
-        id: 'act-copy-email', group: 'Actions', label: 'Copy email address', icon: Copy,
-        keywords: 'mail contact hello clipboard', closeOnRun: false,
-        run: async () => { (await copyText(EMAIL)) ? flash(`Copied ${EMAIL}`) : flash('Copy failed'); },
+        id: 'do-email', group: 'Actions', label: 'Copy email address', meta: EMAIL,
+        terms: 'mail contact hello clipboard', closeOnRun: false,
+        run: async () => flash((await copyText(EMAIL)) ? `Copied ${EMAIL}` : 'Copy failed'),
       },
       {
-        id: 'act-copy-link', group: 'Actions', label: 'Copy link to this page', icon: Link2,
-        keywords: 'url share clipboard current', closeOnRun: false,
-        run: async () => { (await copyText(window.location.href)) ? flash('Page link copied') : flash('Copy failed'); },
+        id: 'do-link', group: 'Actions', label: 'Copy link to this page', meta: 'clipboard',
+        terms: 'url share current address', closeOnRun: false,
+        run: async () => flash((await copyText(window.location.href)) ? 'Page link copied' : 'Copy failed'),
       },
       {
-        id: 'act-start', group: 'Actions', label: 'Start a project', icon: Mail,
-        keywords: 'hire brief inquiry work together contact', run: go('/contact'),
-      },
-      {
-        id: 'act-top', group: 'Actions', label: 'Scroll to top', icon: ArrowUpToLine,
-        keywords: 'back up beginning', closeOnRun: false,
-        run: () => { window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' }); flash('Back to top'); },
+        id: 'do-top', group: 'Actions', label: 'Scroll to top', meta: 'Home key',
+        terms: 'back up beginning', closeOnRun: false,
+        run: () => {
+          window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+          flash('Back to top');
+        },
       },
     ];
 
-    return [...nav, ...projects, ...actions];
-  }, [navigate, setOpen, flash, reduceMotion]);
+    return [...systems, ...live, ...pages, ...actions];
+  }, [projects, navigate, setOpen, flash]);
 
-  // ---- Fuzzy-ish filtering ----------------------------------------------
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     if (!q) return commands;
     const terms = q.split(/\s+/);
     return commands.filter((c) => {
-      const hay = `${c.label} ${c.keywords || ''} ${c.group}`.toLowerCase();
+      const hay = `${c.label} ${c.meta ?? ''} ${c.terms ?? ''} ${c.group}`.toLowerCase();
       return terms.every((t) => hay.includes(t));
     });
   }, [query, commands]);
 
-  // Reset selection when the result set changes.
   useEffect(() => { setActive(0); }, [query]);
   useEffect(() => {
     if (active > filtered.length - 1) setActive(Math.max(0, filtered.length - 1));
   }, [filtered, active]);
 
-  // ---- Open / close side-effects ----------------------------------------
+  // ── Open / close side-effects ────────────────────────────────────────────
   useEffect(() => {
-    if (open) {
-      triggerRef.current = document.activeElement;
-      setQuery('');
-      setActive(0);
-      const prevOverflow = document.body.style.overflow;
-      document.body.style.overflow = 'hidden';
-      const t = setTimeout(() => inputRef.current?.focus(), 30);
-      return () => {
-        clearTimeout(t);
-        document.body.style.overflow = prevOverflow;
-        if (triggerRef.current?.focus) triggerRef.current.focus();
-      };
-    }
+    if (!open) return;
+    triggerRef.current = document.activeElement;
+    setQuery('');
+    setActive(0);
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    // One frame, not a fixed delay: the panel only has to exist before it can
+    // take focus, and a 30ms timer is a race on a slow first paint.
+    const raf = requestAnimationFrame(() => inputRef.current?.focus());
+    return () => {
+      cancelAnimationFrame(raf);
+      document.body.style.overflow = prevOverflow;
+      // Focus goes back where it came from, so closing the palette from the
+      // keyboard does not dump the caret at the top of the document.
+      triggerRef.current?.focus?.();
+    };
   }, [open]);
 
-  // ---- Global shortcuts (toggle / quick-open) ---------------------------
+  // ── Global shortcuts ─────────────────────────────────────────────────────
   useEffect(() => {
     const onKey = (e) => {
       const mod = e.metaKey || e.ctrlKey;
       if (mod && (e.key === 'k' || e.key === 'K')) {
         e.preventDefault();
         setOpen(!open);
+        return;
+      }
+      // Escape lives here as well as on the panel: if focus ever ends up
+      // outside the panel, Escape must still close the thing covering the page.
+      if (open && e.key === 'Escape') {
+        e.preventDefault();
+        setOpen(false);
         return;
       }
       if (!open && e.key === '/') {
@@ -188,14 +225,13 @@ export default function CommandMenu({ open, onOpenChange }) {
     return () => window.removeEventListener('keydown', onKey);
   }, [open, setOpen]);
 
-  // ---- In-palette navigation keys ---------------------------------------
   const runCommand = useCallback((cmd) => {
     if (!cmd) return;
     if (cmd.closeOnRun !== false) setOpen(false);
     cmd.run?.();
   }, [setOpen]);
 
-  const onListKeyDown = useCallback((e) => {
+  const onPanelKeyDown = useCallback((e) => {
     if (e.key === 'ArrowDown') {
       e.preventDefault();
       setActive((i) => (filtered.length ? (i + 1) % filtered.length : 0));
@@ -214,165 +250,168 @@ export default function CommandMenu({ open, onOpenChange }) {
     } else if (e.key === 'Escape') {
       e.preventDefault();
       setOpen(false);
+    } else if (e.key === 'Tab') {
+      // Focus trap. aria-modal alone is a promise to assistive tech, not a
+      // behaviour — without this, Tab walks straight out of the dialog and into
+      // the page underneath while the overlay still covers it. The result rows
+      // are tabIndex -1 (they are driven by the arrow keys and reported via
+      // aria-activedescendant), so in practice this cycles the search field back
+      // onto itself; it is written generically so adding a focusable control to
+      // the panel later cannot silently break the trap.
+      const focusable = panelRef.current?.querySelectorAll(
+        'a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])',
+      );
+      if (!focusable?.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
     }
   }, [filtered, active, runCommand, setOpen]);
 
-  // Keep the active row scrolled into view.
+  // Keep the highlighted row in view when the arrow keys walk past the fold.
   useEffect(() => {
-    const node = itemRefs.current[active];
-    if (node) node.scrollIntoView({ block: 'nearest' });
+    itemRefs.current[active]?.scrollIntoView({ block: 'nearest' });
   }, [active]);
 
   if (!open) return null;
 
-  const panelMotion = reduceMotion
-    ? { initial: { opacity: 0 }, animate: { opacity: 1 }, exit: { opacity: 0 } }
-    : {
-        initial: { opacity: 0, scale: 0.97, y: -10 },
-        animate: { opacity: 1, scale: 1, y: 0 },
-        exit: { opacity: 0, scale: 0.97, y: -10 },
-        transition: { duration: 0.18, ease: [0.25, 0.46, 0.45, 0.94] },
-      };
+  // Every figure the palette states about itself is counted off the catalogue it
+  // just built. Typing "7 systems" here would be a claim that goes stale the day
+  // an eighth record lands.
+  const count = (group) => commands.filter((c) => c.group === group).length;
+  const liveHosts = commands.filter((c) => c.group === 'Live sites').map((c) => c.label);
 
   let lastGroup = null;
 
   return (
-    <AnimatePresence>
-      <motion.div
-        key="cmd-root"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        exit={{ opacity: 0 }}
-        className="fixed inset-0 z-[100] flex items-start justify-center px-4 pt-[14vh]"
-        aria-hidden={false}
+    <div className="fixed inset-0 z-[100] flex items-start justify-center px-4 pt-[10vh] sm:pt-[14vh]">
+      {/* Opaque ground at 92%, not a frosted pane: the page behind is dimmed to
+          a shadow of itself rather than smeared, and there is no per-frame blur
+          pass over a full-viewport layer. */}
+      <div
+        className="absolute inset-0 bg-ground opacity-[0.92]"
+        onClick={() => setOpen(false)}
+        aria-hidden="true"
+      />
+
+      <div
+        ref={panelRef}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Command menu"
+        onKeyDown={onPanelKeyDown}
+        className="relative w-full max-w-2xl border border-rule-strong bg-ground-raised animate-in fade-in-0 duration-150"
       >
-        {/* Backdrop */}
+        {/* The prompt line. The default focus ring is suppressed on the field and
+            re-expressed as the row's own rule going signal on focus-within — a
+            2px offset outline drawn permanently around the input (a text field
+            always matches :focus-visible) would sit there the whole time the
+            palette is open. The state is still unmistakable, and it is drawn in
+            the same vocabulary as the rest of the page. */}
+        <div className="flex items-center gap-3 border-b border-rule px-4 py-3.5 transition-colors duration-150 ease-register focus-within:border-signal">
+          <span className="folio folio-signal shrink-0" aria-hidden="true">›</span>
+          <input
+            ref={inputRef}
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder={`Search ${count('Systems')} systems, ${count('Live sites')} live sites, ${count('Pages')} pages`}
+            role="combobox"
+            aria-expanded="true"
+            aria-controls="cmd-listbox"
+            aria-activedescendant={filtered[active]?.id}
+            autoComplete="off"
+            autoCorrect="off"
+            spellCheck={false}
+            className="min-w-0 flex-1 bg-transparent font-mono text-sm text-ink placeholder:text-ink-3 outline-none focus-visible:outline-none"
+          />
+          <span className="folio shrink-0">
+            {filtered.length} / {commands.length}
+          </span>
+        </div>
+
+        {/* Results */}
         <div
-          className="absolute inset-0 bg-[rgba(3,6,14,0.78)] backdrop-blur-md"
-          onClick={() => setOpen(false)}
-        />
-
-        {/* Panel */}
-        <motion.div
-          {...panelMotion}
-          role="dialog"
-          aria-modal="true"
-          aria-label="Command menu"
-          onKeyDown={onListKeyDown}
-          className="relative w-full max-w-xl overflow-hidden rounded-2xl border border-[rgba(0,212,255,0.18)]
-                     bg-[rgba(9,13,24,0.96)] shadow-[0_32px_80px_-12px_rgba(0,0,0,0.8)]
-                     ring-1 ring-[rgba(59,130,246,0.06)]"
+          id="cmd-listbox"
+          role="listbox"
+          aria-label="Commands"
+          className="max-h-[min(58vh,26rem)] overflow-y-auto"
         >
-          {/* Search row */}
-          <div className="flex items-center gap-3 border-b border-[rgba(59,130,246,0.12)] px-4 py-3.5">
-            <Search className="h-4 w-4 shrink-0 text-cyan-400/70" />
-            <input
-              ref={inputRef}
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search projects, pages, actions…"
-              role="combobox"
-              aria-expanded="true"
-              aria-controls="cmd-listbox"
-              aria-activedescendant={filtered[active]?.id}
-              autoComplete="off"
-              autoCorrect="off"
-              spellCheck={false}
-              className="flex-1 bg-transparent font-mono text-sm text-white placeholder-[#475569] outline-none"
-            />
-            <kbd className="hidden select-none rounded border border-[rgba(59,130,246,0.18)] bg-[rgba(59,130,246,0.06)]
-                            px-1.5 py-0.5 font-mono text-[10px] tracking-widest text-[#64748B] sm:block">
-              ESC
-            </kbd>
-          </div>
-
-          {/* Results */}
-          <div
-            ref={listRef}
-            id="cmd-listbox"
-            role="listbox"
-            aria-label="Commands"
-            className="max-h-[min(56vh,420px)] overflow-y-auto py-2"
-          >
-            {filtered.length === 0 ? (
-              <div className="px-4 py-10 text-center">
-                <p className="font-mono text-xs tracking-widest text-[#475569]">NO MATCHING COMMANDS</p>
-                <p className="mt-2 font-mono text-[11px] text-[#334155]">try “contact”, “canitick”, or “email”</p>
-              </div>
-            ) : (
-              filtered.map((cmd, i) => {
-                const Icon = cmd.icon || CommandIcon;
-                const isActive = i === active;
-                const showHeader = cmd.group !== lastGroup;
-                lastGroup = cmd.group;
-                return (
-                  <div key={cmd.id}>
-                    {showHeader && (
-                      <div className="px-4 pb-1 pt-3 font-mono text-[10px] uppercase tracking-[0.2em] text-[#475569]">
-                        {cmd.group}
-                      </div>
-                    )}
-                    <button
-                      ref={(el) => (itemRefs.current[i] = el)}
-                      id={cmd.id}
-                      tabIndex={-1}
-                      role="option"
-                      aria-selected={isActive}
-                      onMouseMove={() => setActive(i)}
-                      onClick={() => runCommand(cmd)}
-                      className={`group relative mx-2 flex w-[calc(100%-1rem)] items-center gap-3 rounded-lg px-3 py-2.5 text-left transition-colors duration-100 ${
-                        isActive ? 'bg-[rgba(0,212,255,0.08)]' : 'hover:bg-[rgba(59,130,246,0.05)]'
+          {filtered.length === 0 ? (
+            <div className="px-4 py-12">
+              <p className="folio">No entry matches “{query.trim()}”</p>
+              <p className="mt-3 max-w-[52ch] text-[0.8125rem] leading-relaxed text-ink-3">
+                Indexed hostnames: {liveHosts.join(', ')}.
+              </p>
+            </div>
+          ) : (
+            filtered.map((cmd, i) => {
+              const isActive = i === active;
+              const showHeader = cmd.group !== lastGroup;
+              lastGroup = cmd.group;
+              // The wrapper and the group rule are role="presentation" so the
+              // listbox still sees an unbroken run of options — a div with an
+              // implicit generic role sitting between listbox and option
+              // invalidates the relationship in several screen readers. The group
+              // name is not lost: it is folded into each option's accessible name.
+              return (
+                <div key={cmd.id} role="presentation">
+                  {showHeader && (
+                    <div role="presentation" className="folio rule-b bg-ground-inset px-4 py-2">
+                      {cmd.group}
+                    </div>
+                  )}
+                  <button
+                    ref={(el) => { itemRefs.current[i] = el; }}
+                    id={cmd.id}
+                    type="button"
+                    tabIndex={-1}
+                    role="option"
+                    aria-selected={isActive}
+                    aria-label={`${cmd.group}: ${cmd.label}${cmd.meta ? ` — ${cmd.meta}` : ''}`}
+                    onMouseMove={() => setActive(i)}
+                    onClick={() => runCommand(cmd)}
+                    className="relative flex w-full items-baseline gap-4 rule-b px-4 py-2.5 text-left"
+                  >
+                    {/* The highlight is a drawn signal rule down the left edge,
+                        scaled on the Y axis so it composites without layout. */}
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-y-0 left-0 w-0.5 origin-top bg-signal transition-transform duration-150 ease-register"
+                      style={{ transform: `scaleY(${isActive ? 1 : 0})` }}
+                    />
+                    <span
+                      className={`min-w-0 flex-1 truncate text-[0.9375rem] transition-colors duration-100 ${
+                        isActive ? 'text-ink' : 'text-ink-2'
                       }`}
                     >
-                      {/* Active accent bar */}
-                      <span
-                        className={`absolute left-0 top-1/2 h-5 w-0.5 -translate-y-1/2 rounded-full bg-cyan-400 transition-opacity ${
-                          isActive ? 'opacity-100' : 'opacity-0'
-                        }`}
-                      />
-                      <Icon className={`h-4 w-4 shrink-0 transition-colors ${isActive ? 'text-cyan-300' : 'text-[#64748B]'}`} />
-                      <span className={`flex-1 truncate text-sm transition-colors ${isActive ? 'text-white' : 'text-[#94A3B8]'}`}>
-                        {cmd.label}
-                      </span>
-                      {cmd.hint && (
-                        <span className="font-mono text-xs text-[#475569]">{cmd.hint}</span>
-                      )}
-                      {isActive && (
-                        <CornerDownLeft className="h-3.5 w-3.5 text-cyan-400/70" />
-                      )}
-                    </button>
-                  </div>
-                );
-              })
-            )}
-          </div>
+                      {cmd.label}
+                    </span>
+                    {cmd.hint && <span className="folio shrink-0" aria-hidden="true">{cmd.hint}</span>}
+                    {cmd.meta && (
+                      <span className={`folio shrink-0 ${isActive ? 'folio-signal' : ''}`}>{cmd.meta}</span>
+                    )}
+                  </button>
+                </div>
+              );
+            })
+          )}
+        </div>
 
-          {/* Footer */}
-          <div className="flex items-center justify-between border-t border-[rgba(59,130,246,0.1)] px-4 py-2.5">
-            <div className="flex items-center gap-3 font-mono text-[10px] tracking-widest text-[#475569]">
-              <span className="flex items-center gap-1"><ArrowUp className="h-3 w-3" /><ArrowDown className="h-3 w-3" /> NAVIGATE</span>
-              <span className="flex items-center gap-1"><CornerDownLeft className="h-3 w-3" /> SELECT</span>
-            </div>
-            <AnimatePresence mode="wait">
-              {feedback ? (
-                <motion.span
-                  key={feedback}
-                  initial={{ opacity: 0, y: 4 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -4 }}
-                  className="flex items-center gap-1.5 font-mono text-[10px] tracking-widest text-emerald-400"
-                >
-                  <Check className="h-3 w-3" /> {feedback.toUpperCase()}
-                </motion.span>
-              ) : (
-                <span className="flex items-center gap-1.5 font-mono text-[10px] tracking-widest text-[#475569]">
-                  <CommandIcon className="h-3 w-3" /> {MOD} K
-                </span>
-              )}
-            </AnimatePresence>
-          </div>
-        </motion.div>
-      </motion.div>
-    </AnimatePresence>
+        {/* Footer */}
+        <div className="flex items-center justify-between gap-4 px-4 py-2.5">
+          <span className="folio">↑↓ move · ↩ open · esc close</span>
+          {/* aria-live so a copy confirmation is announced, not just shown. */}
+          <span className={`folio shrink-0 ${feedback ? 'folio-signal' : ''}`} aria-live="polite">
+            {feedback ?? `${MOD} K`}
+          </span>
+        </div>
+      </div>
+    </div>
   );
 }

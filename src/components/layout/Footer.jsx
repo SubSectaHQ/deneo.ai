@@ -1,87 +1,94 @@
-import { Link, useLocation } from 'react-router-dom';
+import { Link } from 'react-router-dom';
+import { SEED_PROJECTS } from '@/lib/projectSeedData';
+import { facts, liveHost } from '@/lib/derive';
 
-const isMac = typeof navigator !== 'undefined' && /mac|iphone|ipad|ipod/i.test(navigator.platform || navigator.userAgent);
+/**
+ * The colophon.
+ *
+ * Rather than a three-column sitemap of four links, the footer states what the
+ * site is a record of: the systems, their live hostnames, and the counts — all
+ * derived, so none of it can drift out of true. The live domains are the most
+ * useful outbound links on the page and they were previously nowhere in the
+ * footer at all.
+ */
 
-const EXPLORE = [
-  { label: 'Home', to: '/' },
-  { label: 'Projects', to: '/systems' },
+const isApple = typeof navigator !== 'undefined' && /mac|iphone|ipad|ipod/i.test(navigator.userAgent);
+
+const PAGES = [
+  { label: 'Index', to: '/' },
+  { label: 'Systems', to: '/systems' },
   { label: 'About', to: '/about' },
   { label: 'Contact', to: '/contact' },
 ];
 
 export default function Footer() {
-  const location = useLocation();
+  const f = facts();
+  const shipped = SEED_PROJECTS.filter((p) => p.url);
 
   return (
-    <footer className="relative z-10 mt-24 border-t border-white/[0.06]">
-      <div className="mx-auto grid max-w-7xl gap-10 px-6 py-14 md:grid-cols-[1.6fr_1fr_1fr] md:px-12">
-        {/* Brand */}
-        <div>
-          <img
-            src="https://media.base44.com/images/public/6a2115025d0d26c68b54b819/4be07ad1c_IMG_4693.png"
-            alt="DENEO.AI"
-            className="h-6 w-auto object-contain brightness-0 invert opacity-80"
-          />
-          <p className="mt-5 max-w-xs text-sm leading-relaxed text-[#64748B]">
-            Software built around how people actually work — designed properly, end to end.
-          </p>
-          <div className="mt-6 flex items-center gap-2">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(16,185,129,0.6)]" />
-            <span className="font-mono text-[10px] uppercase tracking-widest text-[#475569]">
-              Available for new projects
-            </span>
+    <footer className="rule-t">
+      <div className="shell py-14">
+        <div className="grid gap-12 md:grid-cols-[1fr_1fr] lg:grid-cols-[1.2fr_1fr_1fr]">
+          {/* Deployed work. The most useful links on the page. */}
+          <div className="lg:col-span-1">
+            <p className="folio">Deployed · {f.liveDomains} of {f.systems}</p>
+            <ul className="mt-5 space-y-2">
+              {shipped.map((p) => (
+                <li key={p.slug}>
+                  <a
+                    href={p.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="rule-in inline-block text-[0.9375rem] text-ink-2 transition-colors hover:text-ink"
+                  >
+                    {liveHost(p)}
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
-        </div>
 
-        {/* Explore */}
-        <div>
-          <p className="mb-5 font-mono text-[10px] uppercase tracking-[0.24em] text-[#475569]">Explore</p>
-          <ul className="space-y-3">
-            {EXPLORE.map((item) => {
-              const isActive = item.to === '/'
-                ? location.pathname === '/'
-                : location.pathname === item.to || location.pathname.startsWith(item.to + '/');
-              return (
+          <div>
+            <p className="folio">Pages</p>
+            <ul className="mt-5 space-y-2">
+              {PAGES.map((item) => (
                 <li key={item.to}>
                   <Link
                     to={item.to}
-                    aria-current={isActive ? 'page' : undefined}
-                    className={`text-sm transition-colors hover:text-cyan-300 ${
-                      isActive ? 'text-cyan-accent' : 'text-[#94A3B8]'
-                    }`}
+                    className="rule-in inline-block text-[0.9375rem] text-ink-2 transition-colors hover:text-ink"
                   >
                     {item.label}
                   </Link>
                 </li>
-              );
-            })}
-          </ul>
-        </div>
+              ))}
+            </ul>
+          </div>
 
-        {/* Contact */}
-        <div>
-          <p className="mb-5 font-mono text-[10px] uppercase tracking-[0.24em] text-[#475569]">Get in touch</p>
-          <a
-            href="mailto:hello@deneo.ai"
-            className="text-sm text-[#94A3B8] transition-colors hover:text-cyan-300"
-          >
-            hello@deneo.ai
-          </a>
-          <p className="mt-4 font-mono text-[11px] text-[#475569]">
-            Press{' '}
-            <kbd className="rounded border border-[rgba(59,130,246,0.2)] bg-[rgba(59,130,246,0.06)] px-1.5 py-0.5 text-[#94A3B8]">
-              {isMac ? '⌘' : 'Ctrl'} K
-            </kbd>{' '}
-            to search
-          </p>
+          <div>
+            <p className="folio">Direct</p>
+            <a
+              href="mailto:hello@deneo.ai"
+              className="rule-in mt-5 inline-block text-[0.9375rem] text-ink-2 transition-colors hover:text-ink"
+            >
+              hello@deneo.ai
+            </a>
+            <p className="small-print mt-6">
+              Press{' '}
+              <kbd className="border border-rule px-1.5 py-0.5 font-mono text-[0.6875rem] text-ink-2">
+                {isApple ? '⌘' : 'Ctrl'} K
+              </kbd>{' '}
+              to search this site.
+            </p>
+          </div>
         </div>
       </div>
 
-      <div className="border-t border-white/[0.05] px-6 py-6 md:px-12">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 sm:flex-row">
-          <span className="text-xs text-[#334155]">© 2026 DENEO.AI</span>
-          <span className="font-mono text-[10px] uppercase tracking-widest text-[#334155]">
-            Designed &amp; built end to end
+      <div className="rule-t">
+        <div className="shell flex flex-col gap-2 py-6 sm:flex-row sm:items-center sm:justify-between">
+          <span className="folio">© {new Date().getFullYear()} DENEO.AI</span>
+          {/* A colophon states facts about the artefact. These are derived. */}
+          <span className="folio">
+            {f.systems} systems · {f.features} features · {f.challenges} write-ups · Archivo &amp; JetBrains Mono
           </span>
         </div>
       </div>

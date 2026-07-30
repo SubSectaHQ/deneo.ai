@@ -1,117 +1,95 @@
-import { motion } from 'framer-motion';
-import { ArrowLeft, Database, ExternalLink, Layers3, LockKeyhole, Workflow } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import StatusBadge from '@/components/ds/StatusBadge';
-import TechBadge from '@/components/ds/TechBadge';
+import { ArrowLeft, ArrowUpRight } from 'lucide-react';
+import { liveHost, facts, NO_PUBLIC_URL } from '@/lib/derive';
 
-export default function CaseStudyHero({ project }) {
-  const blueprint = [
-    { label: 'Surface', value: project.category?.replace('_', ' ') || 'system', icon: Layers3 },
-    { label: 'Workflow', value: project.features?.[0]?.title || 'Project flow', icon: Workflow },
-    { label: 'Data', value: project.techStack?.[0] || 'Structured model', icon: Database },
-    { label: 'Access', value: project.url ? 'Public URL' : 'Portfolio record', icon: LockKeyhole },
-  ];
+/**
+ * The masthead of one record in the register.
+ *
+ * What was here: a status badge (identical on all seven projects), a second copy
+ * of that same badge inside a translucent blurred "System Blueprint" panel, a
+ * four-up icon grid whose "Workflow" cell rendered features[0].title as though it
+ * were metadata, and a cyan-to-emerald diagonal wash over an animated grid.
+ *
+ * A record header only has to state which record this is and what it is for. The
+ * figures that describe it are set as a real table underneath, in the ledger.
+ *
+ * The title is capped well below the .display-hero ceiling of 9rem: the longest,
+ * "AFTERMATH EVENTS WEBSITE", is 24 characters, and at 9rem it cannot break
+ * inside the 1152px well without hyphenating. h1 carries text-wrap: balance from
+ * index.css, so at the 5.25rem cap the long titles set as two even lines.
+ */
+export default function CaseStudyHero({ project, projects = [] }) {
+  const host = liveHost(project);
+  const tags = project.tags ?? [];
+
+  // Position in the register and the register's shipping figures, both read off
+  // the loaded set. Passing undefined lets facts() fall back to its seed-data
+  // default, which is the correct floor — a count is never typed into this file.
+  const loaded = projects.length > 0;
+  const f = facts(loaded ? projects : undefined);
+  const index = loaded ? projects.findIndex((p) => p.slug === project.slug) : -1;
+  const total = loaded ? projects.length : 0;
 
   return (
-    <div className="relative overflow-hidden border-b border-[rgba(255,255,255,0.06)] px-6 pt-12 pb-20 md:px-12">
-      <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute inset-0 grid-bg opacity-20" />
-        <div className="absolute inset-0 bg-[linear-gradient(120deg,rgba(0,212,255,0.08),transparent_34%,rgba(16,185,129,0.06)_76%,transparent)]" />
+    <section className="shell pb-12 pt-8 md:pb-16 md:pt-10" aria-labelledby="record-title">
+      <div className="flex items-baseline justify-between gap-6 rule-b pb-4">
+        <Link
+          to="/systems"
+          className="group folio inline-flex items-center gap-2 transition-colors duration-200 ease-register hover:text-ink-2 focus-visible:text-ink-2"
+        >
+          <ArrowLeft
+            aria-hidden="true"
+            className="h-3 w-3 transition-transform duration-200 ease-register group-hover:-translate-x-1 group-focus-visible:-translate-x-1"
+          />
+          <span className="rule-in pb-0.5">All systems</span>
+        </Link>
+
+        {index >= 0 && total > 0 && (
+          <span className="folio shrink-0">
+            Record {String(index + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
+          </span>
+        )}
       </div>
 
-      <div className="relative z-10 mx-auto grid max-w-7xl gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-end">
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-        >
-          <Link
-            to="/systems"
-            className="inline-flex items-center gap-2 text-[#334155] hover:text-[#64748B] transition-colors text-xs font-mono tracking-widest uppercase mb-14"
+      <h1
+        id="record-title"
+        className="display-hero mt-10 md:mt-16"
+        style={{ fontSize: 'clamp(2.25rem, 7.5vw, 5.25rem)' }}
+      >
+        {project.title}
+      </h1>
+
+      {project.summary && (
+        <p className="mt-8 max-w-[64ch] text-[1.0625rem] leading-[1.7] text-ink-2 md:text-[1.1875rem]">
+          {project.summary}
+        </p>
+      )}
+
+      <div className="mt-10 flex flex-wrap items-baseline justify-between gap-x-8 gap-y-3">
+        {host ? (
+          <a
+            href={project.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group inline-flex items-baseline gap-2 text-[1.0625rem] text-ink transition-colors duration-200 ease-register hover:text-signal focus-visible:text-signal"
           >
-            <ArrowLeft className="w-3 h-3" />
-            All projects
-          </Link>
+            <span className="rule-in pb-1">{host}</span>
+            <ArrowUpRight
+              aria-hidden="true"
+              className="h-4 w-4 shrink-0 self-center transition-transform duration-200 ease-register group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-focus-visible:-translate-y-0.5 group-focus-visible:translate-x-0.5"
+            />
+          </a>
+        ) : (
+          /* Both figures are counted, not asserted: "the 1 of 7" was typed here
+             and would have gone silently wrong the day this project shipped. */
+          <span className="small-print max-w-[54ch]">
+            {f.liveDomains} of {f.systems} systems in the register answer on a live
+            domain. {project.title} is not one of them — {NO_PUBLIC_URL}.
+          </span>
+        )}
 
-          <div className="flex items-center gap-3 mb-6">
-            <StatusBadge status={project.status} />
-            {project.category && (
-              <span className="font-mono text-[10px] text-[#334155] tracking-[0.2em] uppercase">
-                {project.category.replace('_', ' ')}
-              </span>
-            )}
-          </div>
-
-          <h1 className="text-[clamp(2.5rem,6vw,4.5rem)] font-black text-white tracking-normal leading-[1.05] mb-6">
-            {project.title}
-          </h1>
-
-          {project.summary && (
-            <p className="text-base text-[#64748B] leading-relaxed max-w-2xl mb-8">
-              {project.summary}
-            </p>
-          )}
-
-          {project.url && (
-            <a
-              href={project.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-xs font-mono text-[#475569] hover:text-[#94A3B8] transition-colors tracking-widest uppercase"
-            >
-              Visit site
-              <ExternalLink className="w-3 h-3" />
-            </a>
-          )}
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.12, duration: 0.55 }}
-          className="relative overflow-hidden border border-cyan-400/15 bg-[#07111F]/80 p-5 backdrop-blur-xl"
-        >
-          <div className="absolute inset-0 bg-[linear-gradient(rgba(59,130,246,0.08)_1px,transparent_1px),linear-gradient(90deg,rgba(59,130,246,0.08)_1px,transparent_1px)] bg-[size:28px_28px] opacity-35" />
-          <div className="relative">
-            <div className="flex items-center justify-between gap-4 border-b border-white/[0.06] pb-4">
-              <div>
-                <p className="font-mono text-[9px] uppercase tracking-[0.28em] text-cyan-300">
-                  System Blueprint
-                </p>
-                <p className="mt-2 text-sm text-[#94A3B8]">How this project is framed inside DENEO.AI</p>
-              </div>
-              <StatusBadge status={project.status} />
-            </div>
-
-            <div className="mt-5 grid gap-3 sm:grid-cols-2">
-              {blueprint.map((item, index) => {
-                const Icon = item.icon;
-                return (
-                  <motion.div
-                    key={item.label}
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.2 + index * 0.05, duration: 0.35 }}
-                    className="border border-white/10 bg-white/[0.04] p-4"
-                  >
-                    <div className="flex items-center gap-2">
-                      <Icon className="h-4 w-4 text-cyan-300" />
-                      <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-[#64748B]">{item.label}</span>
-                    </div>
-                    <p className="mt-3 text-sm font-black capitalize text-white">{item.value}</p>
-                  </motion.div>
-                );
-              })}
-            </div>
-
-            <div className="mt-5 flex flex-wrap gap-2">
-              {(project.tags || []).map((tag) => (
-                <TechBadge key={tag} tech={tag} variant="mono" />
-              ))}
-            </div>
-          </div>
-        </motion.div>
+        {tags.length > 0 && <span className="folio">{tags.join(' · ')}</span>}
       </div>
-    </div>
+    </section>
   );
 }

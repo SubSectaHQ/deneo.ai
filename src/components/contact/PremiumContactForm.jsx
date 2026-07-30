@@ -1,314 +1,445 @@
-import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { base44 } from '@/api/base44Client';
-import { Send, Terminal } from 'lucide-react';
+import { useEffect, useId, useMemo, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { submitInquiry, trackContactStart, trackContactSubmit } from '@/lib/content';
+import { facts } from '@/lib/derive';
 
+/**
+ * THE ENQUIRY DOCKET.
+ *
+ * What was here: a five-step conversational wizard inside a fake macOS terminal
+ * window — traffic-light dots, a `$` prompt, `transmit_inquiry.sh`, emoji-labelled
+ * project types, and a glassy cyan panel. One question at a time meant a visitor
+ * could not see what they had already answered, could not go back without losing
+ * the field they were on, and could not paste a brief and leave. This is the form
+ * that gets the owner work; costume was the wrong trade.
+ *
+ * It is now one ruled docket: five numbered rows, every field visible and
+ * editable at once, validated on submit and re-validated live afterwards so a
+ * corrected field stops complaining as you fix it.
+ *
+ * The submit path is unchanged and deliberately so: submitInquiry() throws rather
+ * than resolving on failure, so a rejected write can never render as a success.
+ * When it does throw, the answers stay in the form and the same text is offered
+ * as a pre-filled mailto — nobody is ever left holding a brief with nowhere to
+ * put it.
+ */
+
+const CONTACT_EMAIL = 'hello@deneo.ai';
+
+/**
+ * The four values are pinned by a CHECK constraint on inquiries.project_type, and
+ * content.js coerces anything it does not recognise to 'other'. The labels are
+ * free to change; the values are not.
+ */
 const PROJECT_TYPES = [
-  { value: 'event_tech', label: 'Event Technology', icon: '🎟️' },
-  { value: 'automation', label: 'Automation & Workflows', icon: '⚙️' },
-  { value: 'ai_system', label: 'AI / Intelligent Systems', icon: '🧠' },
-  { value: 'other', label: 'Something else', icon: '✨' },
+  { value: 'event_tech', label: 'Ticketing, door access, live event operations' },
+  { value: 'automation', label: 'Automation and internal tooling' },
+  { value: 'ai_system', label: 'An AI-assisted system' },
+  { value: 'other', label: 'Something else' },
 ];
 
-const STEPS = [
-  { id: 'name', prompt: 'Your name?', field: 'name', type: 'text', placeholder: 'John Doe', autoComplete: 'name' },
-  { id: 'email', prompt: 'Your email address?', field: 'email', type: 'text', placeholder: 'your@email.com', autoComplete: 'email' },
-  { id: 'org', prompt: 'Company or context?', field: 'organisation', type: 'text', placeholder: 'Your company', autoComplete: 'organization' },
-  { id: 'type', prompt: 'What kind of project?', field: 'projectType', type: 'select' },
-  { id: 'brief', prompt: 'Describe what you need built.', field: 'brief', type: 'multiline', placeholder: 'Tell me about the challenge...', autoComplete: 'off' },
-];
+/* Mirrors the slice in content.js submitInquiry — the server truncates at 5000,
+   so the counter states the real ceiling rather than a decorative one. */
+const MAX_BRIEF = 5000;
+const MIN_BRIEF = 20;
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+const EMPTY = { name: '', email: '', organisation: '', projectType: '', brief: '' };
+
+/** Fields in the order they are asked, which is also the order errors are focused in. */
+const ORDER = ['name', 'email', 'projectType', 'brief'];
+
+function validate(v) {
+  const e = {};
+  if (!v.name.trim()) e.name = 'Enter the name a reply should be addressed to.';
+  if (!v.email.trim()) e.email = 'Enter an email address, or a reply has nowhere to go.';
+  else if (!EMAIL_RE.test(v.email.trim())) e.email = 'That address is missing an @ or a domain after it.';
+  if (!v.projectType) e.projectType = 'Pick the closest one — "Something else" is a real answer.';
+  if (!v.brief.trim()) e.brief = 'Describe what the system has to do.';
+  else if (v.brief.trim().length < MIN_BRIEF) {
+    e.brief = `At least ${MIN_BRIEF} characters — enough to name the system or the problem.`;
+  }
+  return e;
+}
+
+/**
+ * Why the write failed, stated accurately. A single "something went wrong" would
+ * hide the one case a visitor can act on: a build with no backend configured, where
+ * retrying will fail forever and email is the only path that works.
+ */
+function failureCopy(err) {
+  switch (err?.message) {
+    case 'contact-not-configured':
+      return 'This build has no enquiry store attached, so nothing was written and retrying will not help.';
+    case 'invalid-inquiry':
+      return 'The server rejected the brief before saving it.';
+    default:
+      return 'The enquiry did not save. Nothing was sent.';
+  }
+}
+
+/** One numbered row of the docket. The number is decorative; the label carries the name. */
+function DocketRow({ n, children }) {
+  return (
+    <div className="grid gap-x-8 gap-y-4 rule-t py-8 md:grid-cols-[var(--rail)_minmax(0,1fr)] md:py-9">
+      <span aria-hidden="true" className="folio md:pt-2">{n}</span>
+      <div className="min-w-0">{children}</div>
+    </div>
+  );
+}
+
+/* Shared so a text input and a textarea are unmistakably the same object: a
+   recessed well with a hairline edge that goes signal under the cursor. The
+   global focus-visible ring in index.css is left intact on top of it. */
+const FIELD =
+  'mt-4 block w-full border border-rule bg-ground-inset px-4 py-3 text-[1rem] text-ink ' +
+  'transition-colors duration-200 ease-register hover:border-rule-strong focus:border-signal';
+
+const LABEL = 'folio transition-colors duration-200 ease-register group-focus-within:text-signal';
+
+const ERROR = 'mt-3 block text-[0.8125rem] leading-snug text-signal';
 
 export default function PremiumContactForm() {
-  const [step, setStep] = useState(0);
-  const [values, setValues] = useState({ name: '', email: '', organisation: '', projectType: '', brief: '' });
-  const [current, setCurrent] = useState('');
+  const uid = useId();
+  const f = facts();
+
+  const [values, setValues] = useState(EMPTY);
+  const [errors, setErrors] = useState({});
   const [submitting, setSubmitting] = useState(false);
+  const [failure, setFailure] = useState(null);
   const [done, setDone] = useState(false);
-  const [error, setError] = useState(false);
-  const [fieldError, setFieldError] = useState('');
 
-  const completedSteps = STEPS.slice(0, step);
-  const currentStep = STEPS[step];
+  // Validation is silent until the first submit, then live: a field that is being
+  // corrected should stop complaining while you correct it, not after you leave it.
+  const submitted = useRef(false);
+  const started = useRef(false);
 
-  const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  const refs = {
+    name: useRef(null),
+    email: useRef(null),
+    projectType: useRef(null),
+    brief: useRef(null),
+  };
+  const doneRef = useRef(null);
+  const failureRef = useRef(null);
 
-  const advance = () => {
-    if (!current.trim()) {
-      setFieldError('Required');
-      return;
+  const set = (field) => (event) => {
+    const next = { ...values, [field]: event.target.value };
+    setValues(next);
+    if (!started.current) {
+      started.current = true;
+      trackContactStart();
     }
-    // Inline validation for the email step.
-    if (currentStep.field === 'email' && !EMAIL_RE.test(current.trim())) {
-      setFieldError('Please enter a valid email address.');
-      return;
-    }
-    setFieldError('');
-    const updated = { ...values, [currentStep.field]: current.trim() };
-    setValues(updated);
-    setCurrent('');
-    if (step < STEPS.length - 1) {
-      setStep(step + 1);
-    } else {
-      submit(updated);
-    }
+    if (submitted.current) setErrors(validate(next));
   };
 
-  const submit = async (data) => {
-    if (!data.name?.trim() || !data.email?.trim() || !data.brief?.trim() || !EMAIL_RE.test(data.email)) {
-      setError(true);
+  /**
+   * The escape hatch. If the write fails, the visitor's own words are already
+   * encoded into a mailto so the fallback costs them nothing to retype. Bodies are
+   * clipped because mailto: URLs are length-limited in several mail clients and a
+   * truncated draft is recoverable in a way a dropped one is not.
+   */
+  const mailtoHref = useMemo(() => {
+    const lines = [
+      values.name && `Name: ${values.name}`,
+      values.organisation && `Organisation: ${values.organisation}`,
+      values.projectType && `Type: ${PROJECT_TYPES.find((t) => t.value === values.projectType)?.label}`,
+      '',
+      values.brief,
+    ].filter((l) => l !== undefined && l !== false && l !== null);
+    const subject = values.name ? `Project brief — ${values.name}` : 'Project brief';
+    const body = lines.join('\n').slice(0, 1500);
+    return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  }, [values]);
+
+  const onSubmit = async (event) => {
+    event.preventDefault();
+    submitted.current = true;
+
+    const found = validate(values);
+    setErrors(found);
+    if (Object.keys(found).length > 0) {
+      // Send the caret to the first thing that is wrong, in reading order.
+      refs[ORDER.find((k) => found[k])]?.current?.focus();
       return;
     }
 
     setSubmitting(true);
-    setError(false);
+    setFailure(null);
     try {
-      // Only safe fields are sent; status/notes are admin-only (server-side ACL).
-      await base44.entities.Inquiry.create({
-        name: data.name.trim(),
-        email: data.email.trim(),
-        organisation: data.organisation?.trim() || undefined,
-        projectType: data.projectType,
-        brief: data.brief.trim(),
+      // Only these five fields are sent. `status` and `notes` are admin columns and
+      // the row-level security policy rejects a client that tries to set them.
+      await submitInquiry({
+        name: values.name,
+        email: values.email,
+        organisation: values.organisation,
+        projectType: values.projectType,
+        brief: values.brief,
       });
-      setSubmitting(false);
+      trackContactSubmit();
       setDone(true);
-    } catch (e) {
-      // Surface a real failure instead of a false success.
-      console.log('Inquiry submission error', e);
+    } catch (err) {
+      console.error('Inquiry submission failed', err);
+      setFailure(err);
+    } finally {
       setSubmitting(false);
-      setError(true);
     }
   };
 
+  /**
+   * Both outcomes replace or interrupt the thing the visitor was operating, so
+   * both take focus. A live region alone announces the text but leaves the caret
+   * on a control that no longer exists, and the next Tab starts again from the top
+   * of the document.
+   */
+  useEffect(() => {
+    if (done) doneRef.current?.focus();
+  }, [done]);
+
+  useEffect(() => {
+    if (failure) failureRef.current?.focus();
+  }, [failure]);
+
+  if (done) {
+    return (
+      <section aria-labelledby="enquiry-heading">
+        {/* role="status" rather than alert: this is a completed action being
+            confirmed, not an interruption. */}
+        <div role="status" ref={doneRef} tabIndex={-1} className="rule-t rule-b py-12">
+          <p className="folio folio-signal">Received</p>
+          <h2 id="enquiry-heading" className="display-sub mt-5 break-words">
+            Your brief is saved under {values.email}.
+          </h2>
+          <p className="mt-5 max-w-[52ch] text-[1.0625rem] leading-relaxed text-ink-2">
+            I read every one of these myself — there is no triage queue and nobody else has the
+            inbox. If you want to add to it, reply to{' '}
+            <a
+              href={`mailto:${CONTACT_EMAIL}`}
+              className="rule-in text-ink transition-colors duration-200 hover:text-signal"
+            >
+              {CONTACT_EMAIL}
+            </a>{' '}
+            and it reaches the same place.
+          </p>
+          <p className="mt-8">
+            <Link
+              to="/systems"
+              className="rule-in text-[0.9375rem] text-ink-2 transition-colors duration-200 hover:text-ink"
+            >
+              Read the {f.systems} write-ups in the meantime
+            </Link>
+          </p>
+        </div>
+      </section>
+    );
+  }
+
   return (
-    <div className="w-full">
-      {/* Form container */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.2, duration: 0.6 }}
-        className="relative rounded-xl overflow-hidden bg-[#020810] border border-[rgba(0,212,255,0.15)] shadow-2xl shadow-cyan-500/10"
-      >
-        {/* Terminal title bar */}
-        <div className="flex items-center gap-2 px-4 py-3 border-b border-[rgba(0,212,255,0.1)] bg-[#030C18]">
-          <div className="flex gap-1.5">
-            <div className="w-3 h-3 rounded-full bg-[#FF5F57]" />
-            <div className="w-3 h-3 rounded-full bg-[#FFBD2E]" />
-            <div className="w-3 h-3 rounded-full bg-[#28C840]" />
+    <section aria-labelledby="enquiry-heading">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+        <h2 id="enquiry-heading" className="display-sub max-w-[22ch]">
+          Five questions, and I read the answers myself
+        </h2>
+        <span className="folio shrink-0">Docket 01 — 05</span>
+      </div>
+
+      <form onSubmit={onSubmit} noValidate className="mt-10 rule-b">
+        <DocketRow n="01">
+          <div className="group">
+            <label htmlFor={`${uid}-name`} className={LABEL}>Your name</label>
+            <input
+              id={`${uid}-name`}
+              ref={refs.name}
+              type="text"
+              name="name"
+              autoComplete="name"
+              maxLength={120}
+              value={values.name}
+              onChange={set('name')}
+              aria-required="true"
+              aria-invalid={errors.name ? 'true' : undefined}
+              aria-describedby={errors.name ? `${uid}-name-err` : undefined}
+              className={FIELD}
+            />
+            {errors.name && <span id={`${uid}-name-err`} className={ERROR}>{errors.name}</span>}
           </div>
-          <div className="flex-1 flex items-center justify-center gap-2">
-            <Terminal className="w-3 h-3 text-[#475569]" />
-            <span className="font-mono text-[10px] text-[#475569] tracking-widest">deneo.ai — inquiry</span>
+        </DocketRow>
+
+        <DocketRow n="02">
+          <div className="group">
+            <label htmlFor={`${uid}-email`} className={LABEL}>Email</label>
+            <input
+              id={`${uid}-email`}
+              ref={refs.email}
+              type="email"
+              name="email"
+              autoComplete="email"
+              inputMode="email"
+              maxLength={200}
+              value={values.email}
+              onChange={set('email')}
+              aria-required="true"
+              aria-invalid={errors.email ? 'true' : undefined}
+              aria-describedby={errors.email ? `${uid}-email-err` : undefined}
+              className={FIELD}
+            />
+            {errors.email && <span id={`${uid}-email-err`} className={ERROR}>{errors.email}</span>}
           </div>
-        </div>
+        </DocketRow>
 
-        <div className="relative z-10 p-6 md:p-8 min-h-[480px] flex flex-col font-mono">
-          <AnimatePresence mode="wait">
-            {!done && !error ? (
-              <div key="form" className="flex-1 flex flex-col">
-                {/* Completed steps as terminal output */}
-                <div className="space-y-3 mb-6">
-                  {completedSteps.map((s) => (
-                    <motion.div
-                      key={s.id}
-                      initial={{ opacity: 0, x: -8 }}
-                      animate={{ opacity: 1, x: 0 }}
-                    >
-                      <div className="flex items-center gap-2">
-                        <span className="text-[#28C840] text-xs">✓</span>
-                        <span className="text-[10px] text-[#334155] tracking-widest uppercase">{s.prompt}</span>
-                      </div>
-                      <div className="flex items-center gap-2 mt-0.5 ml-4">
-                        <span className="text-xs text-cyan-400">
-                          {s.id === 'type'
-                            ? PROJECT_TYPES.find(t => t.value === values[s.field])?.label
-                            : values[s.field]}
-                        </span>
-                      </div>
-                    </motion.div>
-                  ))}
-                </div>
+        <DocketRow n="03">
+          <div className="group">
+            <span className="flex flex-wrap items-baseline gap-x-3">
+              <label htmlFor={`${uid}-org`} className={LABEL}>Organisation</label>
+              <span className="folio opacity-60">optional</span>
+            </span>
+            <input
+              id={`${uid}-org`}
+              type="text"
+              name="organisation"
+              autoComplete="organization"
+              maxLength={200}
+              value={values.organisation}
+              onChange={set('organisation')}
+              className={FIELD}
+            />
+          </div>
+        </DocketRow>
 
-                {/* Divider if there are completed steps */}
-                {completedSteps.length > 0 && (
-                  <div className="border-t border-[rgba(0,212,255,0.08)] mb-6" />
-                )}
-
-                {/* Current step */}
-                {!submitting && currentStep && (
-                  <motion.div
-                    key={currentStep.id}
-                    initial={{ opacity: 0, y: 8 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0 }}
-                    className="flex-1 flex flex-col"
-                  >
-                    {/* Prompt line */}
-                    <div className="flex items-center gap-2 mb-4">
-                      <span className="text-cyan-400 text-sm">$</span>
-                      <span className="text-white text-sm font-mono">{currentStep.prompt}</span>
-                    </div>
-
-                    {currentStep.type === 'select' ? (
-                      <div className="space-y-2 mb-6" role="radiogroup" aria-label={currentStep.prompt}>
-                        {PROJECT_TYPES.map((opt, i) => (
-                          <motion.button
-                            key={opt.value}
-                            role="radio"
-                            aria-checked={values.projectType === opt.value}
-                            aria-label={opt.label}
-                            initial={{ opacity: 0, x: -8 }}
-                            animate={{ opacity: 1, x: 0 }}
-                            transition={{ delay: i * 0.06 }}
-                            whileTap={{ scale: 0.98 }}
-                            onClick={() => {
-                              const updated = { ...values, projectType: opt.value };
-                              setValues(updated);
-                              setCurrent('');
-                              setStep(step + 1);
-                            }}
-                            className="w-full flex items-center gap-3 px-4 py-3 rounded border border-[rgba(0,212,255,0.12)] bg-[#030C18] hover:border-cyan-500/40 hover:bg-cyan-500/5 transition-all duration-150 text-left group"
-                          >
-                            <span className="text-[#334155] text-xs font-mono">[{i + 1}]</span>
-                            <span className="text-sm font-mono text-[#94A3B8] group-hover:text-cyan-300 transition-colors">{opt.label}</span>
-                          </motion.button>
-                        ))}
-                      </div>
-                    ) : (
-                      <div className="flex-1 flex flex-col">
-                        {/* Terminal input line */}
-                        <div className={`flex items-start gap-2 border rounded bg-[#030C18] px-4 py-3 focus-within:border-cyan-400/50 transition-colors ${fieldError ? 'border-[#FF5F57]/60' : 'border-[rgba(0,212,255,0.2)]'}`}>
-                          <span className="text-cyan-400 text-sm mt-0.5 select-none">›</span>
-                          {currentStep.type === 'multiline' ? (
-                            <textarea
-                              value={current}
-                              onChange={(e) => { setCurrent(e.target.value); if (fieldError) setFieldError(''); }}
-                              placeholder={currentStep.placeholder}
-                              aria-label={currentStep.prompt}
-                              autoComplete={currentStep.autoComplete}
-                              autoFocus
-                              rows={4}
-                              className="flex-1 bg-transparent text-white placeholder-[#2A3A50] focus:outline-none resize-none text-sm font-mono leading-relaxed"
-                            />
-                          ) : (
-                            <input
-                              type="text"
-                              value={current}
-                              onChange={(e) => { setCurrent(e.target.value); if (fieldError) setFieldError(''); }}
-                              placeholder={currentStep.placeholder}
-                              aria-label={currentStep.prompt}
-                              autoComplete={currentStep.autoComplete}
-                              autoFocus
-                              onKeyDown={(e) => e.key === 'Enter' && advance()}
-                              className="flex-1 bg-transparent text-white placeholder-[#2A3A50] focus:outline-none text-sm font-mono"
-                            />
-                          )}
-                        </div>
-
-                        {fieldError && (
-                          <p className="mt-2 font-mono text-[11px] text-[#FF5F57]">{fieldError}</p>
-                        )}
-
-                        <motion.button
-                          whileTap={{ scale: current.trim() ? 0.97 : 1 }}
-                          onClick={advance}
-                          disabled={!current.trim()}
-                          className="mt-4 px-5 py-2.5 rounded border border-[rgba(0,212,255,0.25)] bg-[#030C18] text-cyan-400 text-sm font-mono font-semibold flex items-center justify-center gap-2 hover:border-cyan-400/60 hover:bg-cyan-500/8 hover:text-cyan-300 disabled:opacity-25 disabled:cursor-not-allowed transition-all duration-150"
-                        >
-                          {step === STEPS.length - 1 ? (
-                            <><Send className="w-3.5 h-3.5" /> transmit_inquiry.sh</>
-                          ) : (
-                            <><span className="text-[#475569]">$</span> continue →</>
-                          )}
-                        </motion.button>
-                      </div>
-                    )}
-                  </motion.div>
-                )}
-
-                {/* Submitting */}
-                {submitting && (
-                  <motion.div
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    className="flex-1 flex items-center gap-3"
-                  >
-                    <div className="w-2 h-2 rounded-full border border-cyan-500/40 border-t-cyan-400 animate-spin" />
-                    <span className="font-mono text-xs text-cyan-400 tracking-widest">transmitting<span className="animate-pulse">...</span></span>
-                  </motion.div>
-                )}
-              </div>
-            ) : error ? (
-              <motion.div
-                key="error"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                className="flex-1 flex flex-col justify-center py-12"
-              >
-                <div className="space-y-2">
-                  <p className="font-mono text-xs text-[#334155]">$ transmit_inquiry.sh --send</p>
-                  <p className="font-mono text-xs text-[#FF5F57]">✗ transmission failed</p>
-                  <p className="font-mono text-xs text-[#94A3B8]">I couldn't save your inquiry just now.</p>
-                  <div className="pt-5 flex flex-col gap-4">
-                    <div className="flex flex-wrap gap-3">
-                      <button
-                        onClick={() => submit(values)}
-                        className="self-start px-5 py-2.5 rounded border border-[rgba(0,212,255,0.25)] bg-[#030C18] text-cyan-400 text-sm font-mono font-semibold hover:border-cyan-400/60 hover:bg-cyan-500/8 hover:text-cyan-300 transition-all duration-150"
-                      >
-                        ↻ Try again
-                      </button>
-                      <button
-                        onClick={() => {
-                          setError(false);
-                          setFieldError('');
-                          setStep(0);
-                          setCurrent(values.name);
-                        }}
-                        className="self-start px-5 py-2.5 rounded border border-[rgba(0,212,255,0.12)] bg-[#030C18] text-[#94A3B8] text-sm font-mono hover:border-cyan-500/40 hover:text-cyan-300 transition-all duration-150"
-                      >
-                        ← Edit answers
-                      </button>
-                    </div>
-                    <p className="font-mono text-xs text-[#475569]">
-                      Or email <span className="text-cyan-400">hello@deneo.ai</span> directly.
-                    </p>
-                  </div>
-                </div>
-              </motion.div>
-            ) : (
-              <motion.div
-                key="done"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                className="flex-1 flex flex-col justify-center py-12"
-              >
-                <div className="space-y-2">
-                  <p className="font-mono text-xs text-[#334155]">$ transmit_inquiry.sh --send</p>
-                  <p className="font-mono text-xs text-[#28C840]">✓ connection established</p>
-                  <p className="font-mono text-xs text-[#28C840]">✓ inquiry received</p>
-                  <p className="font-mono text-xs text-[#28C840]">✓ inquiry captured</p>
-                  <div className="pt-4 border-t border-[rgba(0,212,255,0.08)] mt-4">
-                    <p className="font-mono text-sm text-white">I'll review your brief.</p>
-                    <p className="font-mono text-xs text-[#475569] mt-1">// explore the work while you wait</p>
-                  </div>
-                </div>
-              </motion.div>
+        <DocketRow n="04">
+          {/* A fieldset rather than a div with role=radiogroup: native radios give
+              arrow-key roving and a single tab stop for free, and the legend is the
+              group's accessible name without any wiring. */}
+          <fieldset
+            className="group min-w-0"
+            aria-invalid={errors.projectType ? 'true' : undefined}
+            aria-describedby={errors.projectType ? `${uid}-type-err` : undefined}
+          >
+            <legend className={LABEL}>What kind of system</legend>
+            <div className="mt-4 space-y-1">
+              {PROJECT_TYPES.map((opt, i) => (
+                /* The marker and the text are direct siblings of the input, not
+                   nested inside a wrapper: peer-* compiles to a sibling combinator,
+                   so a wrapper would silently break every checked and focus state. */
+                <label key={opt.value} className="flex cursor-pointer items-start gap-3 py-2">
+                  <input
+                    ref={i === 0 ? refs.projectType : undefined}
+                    type="radio"
+                    name="projectType"
+                    value={opt.value}
+                    checked={values.projectType === opt.value}
+                    onChange={set('projectType')}
+                    className="peer sr-only"
+                  />
+                  {/* A filled square, not a dot: radius is 0 everywhere in this system. */}
+                  <span
+                    aria-hidden="true"
+                    className="mt-[0.4375rem] h-2.5 w-2.5 shrink-0 border border-rule-strong transition-colors duration-150 ease-register peer-checked:border-signal peer-checked:bg-signal peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-signal peer-focus-visible:[outline-offset:3px]"
+                  />
+                  <span className="text-[0.9375rem] leading-relaxed text-ink-2 transition-colors duration-150 ease-register peer-checked:text-ink">
+                    {opt.label}
+                  </span>
+                </label>
+              ))}
+            </div>
+            {errors.projectType && (
+              <span id={`${uid}-type-err`} className={ERROR}>{errors.projectType}</span>
             )}
-          </AnimatePresence>
-        </div>
-      </motion.div>
+          </fieldset>
+        </DocketRow>
 
-      {/* Email fallback */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 0.6 }}
-        className="mt-8 text-center"
-      >
-        <p className="text-[#475569] text-sm font-mono tracking-wider">
-          Or email directly: <span className="text-cyan-400 hover:text-cyan-300 transition-colors cursor-pointer">hello@deneo.ai</span>
-        </p>
-      </motion.div>
-    </div>
+        <DocketRow n="05">
+          <div className="group">
+            <label htmlFor={`${uid}-brief`} className={LABEL}>The brief</label>
+            <p id={`${uid}-brief-hint`} className="small-print mt-3 max-w-[58ch]">
+              The most useful version names what must not go wrong before it names features —
+              a seat sold to two buyers at once, a scanner that says yes to the same QR code at
+              two doors, a payment that took the money and issued no ticket. Up to{' '}
+              {MAX_BRIEF.toLocaleString('en-GB')} characters.
+            </p>
+            <textarea
+              id={`${uid}-brief`}
+              ref={refs.brief}
+              name="brief"
+              rows={8}
+              maxLength={MAX_BRIEF}
+              value={values.brief}
+              onChange={set('brief')}
+              aria-required="true"
+              aria-invalid={errors.brief ? 'true' : undefined}
+              aria-describedby={
+                errors.brief ? `${uid}-brief-hint ${uid}-brief-err` : `${uid}-brief-hint`
+              }
+              className={`${FIELD} resize-y leading-relaxed`}
+            />
+            <span className="folio mt-3 block text-right" aria-hidden="true">
+              {values.brief.length} / {MAX_BRIEF}
+            </span>
+            {errors.brief && <span id={`${uid}-brief-err`} className={ERROR}>{errors.brief}</span>}
+          </div>
+        </DocketRow>
+
+        <div className="grid gap-x-8 gap-y-6 rule-t py-8 md:grid-cols-[var(--rail)_minmax(0,1fr)]">
+          <span aria-hidden="true" className="folio md:pt-2">Send</span>
+          <div className="min-w-0">
+            {failure && (
+              <div
+                role="alert"
+                ref={failureRef}
+                tabIndex={-1}
+                className="mb-7 border-l-2 border-signal pl-5"
+              >
+                <p className="folio folio-signal">Not saved</p>
+                <p className="mt-3 max-w-[54ch] text-[0.9375rem] leading-relaxed text-ink">
+                  {failureCopy(failure)} Your answers are still in the form below.
+                </p>
+                <p className="mt-3 max-w-[54ch] text-[0.9375rem] leading-relaxed text-ink-2">
+                  Try again, or{' '}
+                  <a
+                    href={mailtoHref}
+                    className="rule-in text-ink transition-colors duration-200 hover:text-signal"
+                  >
+                    send the same text to {CONTACT_EMAIL}
+                  </a>{' '}
+                  — the draft is already filled in for you.
+                </p>
+              </div>
+            )}
+
+            {/* Never disabled on incomplete input: a dead button explains nothing.
+                It submits, validation runs, and the caret lands on what is wrong. */}
+            <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
+              <button
+                type="submit"
+                disabled={submitting}
+                aria-busy={submitting || undefined}
+                className="bg-signal px-8 py-4 font-mono text-[0.6875rem] font-bold uppercase tracking-[0.18em] text-[color:var(--ink-on-signal)] transition-colors duration-200 ease-register hover:bg-signal-hi disabled:cursor-not-allowed disabled:bg-ink-3"
+              >
+                {submitting ? 'Sending' : failure ? 'Try again' : 'Send the brief'}
+              </button>
+
+              <p className="small-print">
+                Or write to{' '}
+                <a
+                  href={`mailto:${CONTACT_EMAIL}`}
+                  className="rule-in text-ink-2 transition-colors duration-200 hover:text-ink"
+                >
+                  {CONTACT_EMAIL}
+                </a>
+              </p>
+            </div>
+
+            {Object.keys(errors).length > 0 && (
+              <p role="alert" className="mt-6 text-[0.8125rem] text-signal">
+                {Object.keys(errors).length === 1
+                  ? 'One answer needs fixing above.'
+                  : `${Object.keys(errors).length} answers need fixing above.`}
+              </p>
+            )}
+          </div>
+        </div>
+      </form>
+    </section>
   );
 }

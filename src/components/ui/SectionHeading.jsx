@@ -1,46 +1,61 @@
 /**
- * SectionHeading — the one canonical section header for the site.
+ * SectionHeading — the one section header in the system.
  *
- * Editorial treatment in the DENEO.AI language: a mono eyebrow, an
- * Instrument-Serif display headline at its correct (single) weight, and an
- * optional lede. Using one component keeps every section's rhythm, type scale,
- * and entrance motion consistent instead of bespoke per-section markup.
+ * There were two: this file and components/ds/SectionHeader.jsx. They took
+ * different props, set different type, and animated differently, which is the
+ * mechanical reason the old site's sections never lined up with each other.
+ * ds/SectionHeader is deleted; this is the survivor.
  *
- * Props:
- *   eyebrow    — small mono kicker (string)
- *   title      — headline (string or node; pass a <span className="text-gradient"> for accents)
- *   subtext    — supporting lede (string or node)
- *   align      — 'left' | 'center'
- *   accent     — tint the eyebrow cyan
- *   className  — extra classes on the wrapper
+ * It sets the register's header row: a hanging folio number in the rail, the
+ * heading, an optional right-aligned count, and an optional lede. That is exactly
+ * the arrangement the case-study sections (ChallengeList, RoadmapList, TechStack)
+ * already hand-build, so adopting this changes nothing visually and stops the
+ * next section from inventing a fourth variant.
+ *
+ * No entrance animation. The previous version fired a whileInView fade-up on
+ * every heading on every page, which is motion that no user asked for and that
+ * delays the one thing a reader is trying to reach.
+ *
+ * Props
+ *   num      folio marker for the rail — '03', 'A', anything short
+ *   title    the heading text
+ *   id       anchor id; the heading itself gets `${id}-heading` for aria-labelledby
+ *   meta     right-aligned mono fact (a derived count, a hostname). Never a status.
+ *   lede     one supporting sentence
+ *   as       'h2' (default) or 'h3' — headings must descend in order
+ *   size     'sub' (default, .display-sub) or 'section' (.display-section)
  */
-
-import { motion } from 'framer-motion';
-
 export default function SectionHeading({
-  eyebrow,
+  num,
   title,
-  subtext = '',
-  align = 'left',
-  accent = false,
+  id,
+  meta,
+  lede,
+  as: Tag = 'h2',
+  size = 'sub',
   className = '',
 }) {
-  const alignCls =
-    align === 'center' ? 'items-center text-center mx-auto' : 'items-start text-left';
-
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 16 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-80px' }}
-      transition={{ duration: 0.5, ease: [0.25, 0.46, 0.45, 0.94] }}
-      className={`flex max-w-3xl flex-col ${alignCls} ${className}`}
+    <div
+      className={`grid gap-y-4 md:grid-cols-[var(--rail)_minmax(0,1fr)] md:gap-x-8 ${className}`}
     >
-      {eyebrow && (
-        <span className={`eyebrow mb-5 block ${accent ? 'eyebrow-accent' : ''}`}>{eyebrow}</span>
-      )}
-      {title && <h2 className="display-2 text-white">{title}</h2>}
-      {subtext && <p className="lede mt-5 max-w-2xl">{subtext}</p>}
-    </motion.div>
+      {/* The rail column is always present on desktop so headings align down the
+          page whether or not a given section is numbered. */}
+      <span className="folio folio-signal md:pt-2">{num}</span>
+
+      <div className="min-w-0">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2">
+          <Tag
+            id={id ? `${id}-heading` : undefined}
+            className={size === 'section' ? 'display-section' : 'display-sub'}
+          >
+            {title}
+          </Tag>
+          {meta && <span className="folio shrink-0">{meta}</span>}
+        </div>
+
+        {lede && <p className="lede mt-5">{lede}</p>}
+      </div>
+    </div>
   );
 }

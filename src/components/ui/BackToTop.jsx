@@ -1,40 +1,51 @@
-/**
- * BackToTop — a floating button that fades in after scrolling and smoothly
- * returns the visitor to the top. Sits below the nav (z-40) and command menu.
- */
-
 import { useEffect, useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowUp } from 'lucide-react';
 
+/**
+ * Return to the top of a long document.
+ *
+ * Was a 44px cyan circle with a backdrop blur and two stacked shadows, one of
+ * them a cyan glow. It is now a square with a hairline, like everything else.
+ *
+ * Behaviour changes worth noting:
+ * - The scroll listener called setState on every scroll event. It now writes only
+ *   when the threshold is actually crossed, so scrolling a 4,700px page no longer
+ *   schedules a render per frame.
+ * - The smooth scroll is skipped under prefers-reduced-motion, where a 4,000px
+ *   animated jump is precisely the thing being opted out of.
+ * - Focus moves to the top of the document afterwards. Previously it was left on
+ *   a button that unmounts the moment the scroll completes, stranding keyboard
+ *   focus on a detached element.
+ */
 export default function BackToTop() {
   const [show, setShow] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setShow(window.scrollY > 700);
+    const onScroll = () => {
+      const next = window.scrollY > 700;
+      setShow((prev) => (prev === next ? prev : next));
+    };
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  const toTop = () => {
+    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+    document.getElementById('main-content')?.focus({ preventScroll: true });
+  };
+
+  if (!show) return null;
+
   return (
-    <AnimatePresence>
-      {show && (
-        <motion.button
-          initial={{ opacity: 0, scale: 0.8, y: 10 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          exit={{ opacity: 0, scale: 0.8, y: 10 }}
-          transition={{ duration: 0.2, ease: 'easeOut' }}
-          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-          aria-label="Back to top"
-          className="fixed bottom-6 right-6 z-40 flex h-11 w-11 items-center justify-center rounded-full
-                     border border-cyan-400/30 bg-[rgba(9,13,24,0.82)] text-cyan-300 backdrop-blur-md
-                     shadow-[0_8px_30px_rgba(0,0,0,0.5)] transition-colors duration-200
-                     hover:border-cyan-400/60 hover:text-cyan-200 hover:shadow-[0_0_22px_rgba(0,212,255,0.28)]"
-        >
-          <ArrowUp className="h-4 w-4" />
-        </motion.button>
-      )}
-    </AnimatePresence>
+    <button
+      type="button"
+      onClick={toTop}
+      aria-label="Back to top"
+      className="fixed bottom-6 right-6 z-40 flex h-10 w-10 items-center justify-center border border-rule-strong bg-ground text-ink-3 transition-colors duration-150 ease-register hover:border-signal hover:text-signal focus-visible:border-signal focus-visible:text-signal"
+    >
+      <ArrowUp className="h-4 w-4" aria-hidden="true" />
+    </button>
   );
 }

@@ -1,377 +1,354 @@
-@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap');
+/* ══════════════════════════════════════════════════════════════════════════
+   Fonts are self-hosted, not pulled from fonts.googleapis.com.
+
+   Three reasons: an @import of a cross-origin stylesheet is render-blocking and
+   costs a DNS lookup plus a TLS handshake to a second origin before a single
+   glyph can be requested; the site should not hand every visitor's IP to a third
+   party to render its own text; and these files are versioned with the build, so
+   the design cannot change underneath it.
+
+   These are the VARIABLE files — note font-stretch: 62% 125% on Archivo. That
+   width axis is what the register interaction interpolates, so a static-weight
+   substitution would silently break the signature.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+  src: url('/fonts/Archivo-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+  src: url('/fonts/Archivo-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('/fonts/JetBrainsMono-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('/fonts/JetBrainsMono-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+/* ═══════════════════════════════════════════════════════════════════════════
+   DENEO.AI — "The Register"
+
+   The rule that settles arguments: this is a printed engineering register that
+   happens to be on a screen. Structure is the decoration.
+
+   Consequences, all of them deliberate:
+   - Radius is 0. Everywhere. No exceptions.
+   - Nothing glows. Surfaces are separated by hairline rules and ground shifts,
+     never by box-shadow or backdrop-blur.
+   - No gradient is ever clipped onto text.
+   - The ground is neutral-warm ink black, not navy. There is no cyan.
+   - One signal colour (vermilion). If everything is emphasised, nothing is.
+   - Type does the work: one family, set very large against very small.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
 @layer base {
   :root {
-    /* DENEO.AI Design Token System */
+    /* ── Ground: neutral, faintly warm. Never blue. ───────────────────────── */
+    --ground:        #0A0A09;  /* page */
+    --ground-raised: #131311;  /* cards, panels */
+    --ground-inset:  #050504;  /* wells, code, screenshot mounts */
 
-    /* Background layers */
-    --bg-base: 222 84% 5%;
-    --bg-card: 222 80% 7%;
-    --bg-elevated: 222 70% 9%;
-    --bg-overlay: 222 60% 12%;
+    /* ── Ink. Contrast measured against --ground. ─────────────────────────── */
+    --ink:       #EDEAE4;  /* 16.50:1 — headings, emphasis */
+    --ink-2:     #A8A29A;  /*  7.83:1 — body copy */
+    --ink-3:     #8A837B;  /*  5.29:1 — labels, small print, folios */
+    --ink-on-signal: #0A0A09;
 
-    /* Primary electric blue */
-    --primary: 217 91% 60%;
-    --primary-foreground: 222 84% 5%;
+    /* ── The one signal colour. ───────────────────────────────────────────── */
+    --signal:    #FF4D1C;  /*  5.97:1 */
+    --signal-hi: #FF6A3D;  /*  6.96:1 — hover only */
 
-    /* Cyan accent */
-    --accent: 189 100% 50%;
-    --accent-foreground: 222 84% 5%;
+    /* ── Status. Only ever used to state a fact about a project. ──────────── */
+    --status-live:    #5BD08A;  /* 10.22:1 */
+    --status-active:  #E8B23A;  /* 10.24:1 */
+    --status-concept: #8A837B;
 
-    /* UI tokens mapped to shadcn */
-    --background: 222 84% 5%;
-    --foreground: 210 40% 96%;
-    --card: 222 80% 7%;
-    --card-foreground: 210 40% 96%;
-    --popover: 222 80% 7%;
-    --popover-foreground: 210 40% 96%;
-    --secondary: 222 70% 12%;
-    --secondary-foreground: 210 40% 85%;
-    --muted: 222 60% 12%;
-    --muted-foreground: 217 30% 55%;
-    --destructive: 0 62% 45%;
-    --destructive-foreground: 210 40% 96%;
-    --border: 222 50% 15%;
-    --input: 222 50% 15%;
-    --ring: 217 91% 60%;
-    --radius: 0.375rem;
+    /* ── Rules. The primary structural device. ────────────────────────────── */
+    --rule:        rgba(237, 234, 228, 0.14);
+    --rule-strong: rgba(237, 234, 228, 0.28);
+    --rule-faint:  rgba(237, 234, 228, 0.07);
 
-    /* Chart colours */
-    --chart-1: 217 91% 60%;
-    --chart-2: 189 100% 50%;
-    --chart-3: 260 60% 65%;
-    --chart-4: 142 71% 45%;
-    --chart-5: 38 92% 50%;
+    /* ── Measure. The folio rail is the spine of every page. ──────────────── */
+    --rail:    5.5rem;  /* 88px — hanging section numbers live here */
+    --measure: 78rem;   /* content max-width */
+    --gutter:  1.5rem;
 
-    /* Sidebar (unused but required) */
-    --sidebar-background: 222 80% 7%;
-    --sidebar-foreground: 210 40% 85%;
-    --sidebar-primary: 217 91% 60%;
-    --sidebar-primary-foreground: 222 84% 5%;
-    --sidebar-accent: 222 70% 12%;
-    --sidebar-accent-foreground: 210 40% 85%;
-    --sidebar-border: 222 50% 15%;
-    --sidebar-ring: 217 91% 60%;
+    /* shadcn compatibility — the admin area still consumes these. Mapped onto
+       the register palette so the back office does not look like a stranger. */
+    --background: 60 6% 4%;
+    --foreground: 40 21% 91%;
+    --card: 60 6% 7%;
+    --card-foreground: 40 21% 91%;
+    --popover: 60 6% 7%;
+    --popover-foreground: 40 21% 91%;
+    --primary: 13 100% 55%;
+    --primary-foreground: 60 6% 4%;
+    --secondary: 60 4% 12%;
+    --secondary-foreground: 40 12% 71%;
+    --muted: 60 4% 12%;
+    --muted-foreground: 40 6% 51%;
+    --accent: 13 100% 55%;
+    --accent-foreground: 60 6% 4%;
+    --destructive: 8 72% 48%;
+    --destructive-foreground: 40 21% 91%;
+    --border: 40 10% 18%;
+    --input: 40 10% 18%;
+    --ring: 13 100% 55%;
+    --radius: 0rem;
 
-    /* Typography */
-    --font-heading: 'Instrument Serif', Georgia, serif;
-    --font-body: 'Inter', ui-sans-serif, system-ui, sans-serif;
-    --font-display: 'Instrument Serif', Georgia, serif;
-    --font-mono: 'JetBrains Mono', ui-monospace, 'Courier New', monospace;
+    --chart-1: 13 100% 55%;
+    --chart-2: 40 21% 91%;
+    --chart-3: 148 54% 59%;
+    --chart-4: 42 79% 57%;
+    --chart-5: 40 6% 51%;
 
-    /* Custom DENEO tokens */
-    --blue-primary: #3B82F6;
-    --blue-bright: #60A5FA;
-    --cyan-accent: #00D4FF;
-    --cyan-dim: #0EA5E9;
-    --navy-deep: #050A14;
-    --navy-card: #070B18;
-    --navy-elevated: #0D1526;
-    --text-primary: #F0F4FF;
-    --text-secondary: #94A3B8;
-    --text-muted: #475569;
-    --border-subtle: rgba(59, 130, 246, 0.15);
-    --border-active: rgba(0, 212, 255, 0.4);
-    --glow-blue: 0 0 20px rgba(59, 130, 246, 0.3);
-    --glow-cyan: 0 0 20px rgba(0, 212, 255, 0.25);
-    
-    /* Rich accent colors — project-specific palettes */
-    --accent-emerald: #10B981;
-    --accent-teal: #14B8A6;
-    --accent-violet: #A78BFA;
-    --accent-indigo: #6366F1;
-    --accent-amber: #F59E0B;
-    --accent-rose: #F43F5E;
-    --accent-pink: #EC4899;
-    
-    /* Project brand colors */
-    --project-canitick-primary: #34D399;
-    --project-canitick-accent: #1F3A4D;
-    --project-caniscan-primary: #06B6D4;
-    --project-msgains-primary: #3B82F6;
-    --project-msgains-accent: #EC4899;
-    --project-subsecta-primary: #8B5CF6;
-    --project-chookshed-primary: #F59E0B;
-    --project-rugby-primary: #EF4444;
+    --sidebar-background: 60 6% 7%;
+    --sidebar-foreground: 40 12% 71%;
+    --sidebar-primary: 13 100% 55%;
+    --sidebar-primary-foreground: 60 6% 4%;
+    --sidebar-accent: 60 4% 12%;
+    --sidebar-accent-foreground: 40 12% 71%;
+    --sidebar-border: 40 10% 18%;
+    --sidebar-ring: 13 100% 55%;
   }
 
-  /* No .dark override — DENEO.AI is always dark */
-}
-
-@layer base {
   * {
-    @apply border-border outline-ring/50;
+    @apply border-border;
   }
 
   html {
     color-scheme: dark;
-    scroll-behavior: smooth;
+    /* Clear the sticky masthead when an in-page anchor is targeted. */
+    scroll-padding-top: 4.5rem;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    /* Smooth scroll is opt-in per interaction, not global: making every anchor
+       and every route change animate its scroll makes the site feel slower. */
   }
 
   body {
-    background-color: #050A14;
-    color: #F0F4FF;
-    font-family: var(--font-body);
+    background-color: var(--ground);
+    color: var(--ink-2);
+    font-family: 'Archivo', ui-sans-serif, system-ui, sans-serif;
+    font-variation-settings: 'wdth' 100;
+    font-size: 1rem;
+    line-height: 1.6;
     overflow-x: hidden;
+    /* Tabular figures everywhere by default: this site is full of counts,
+       years and identifiers, and proportional digits make columns wobble. */
+    font-variant-numeric: tabular-nums;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: var(--font-heading);
-    font-weight: 400;
-    letter-spacing: -0.02em;
+    color: var(--ink);
+    font-family: 'Archivo', ui-sans-serif, system-ui, sans-serif;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
   }
 
   ::selection {
-    background: rgba(0, 212, 255, 0.25);
-    color: #F0F4FF;
+    background: var(--signal);
+    color: var(--ink-on-signal);
   }
 
-  ::-webkit-scrollbar {
-    width: 4px;
+  /* Focus is a visible, high-contrast offset ring. Never removed, never subtle:
+     the whole register is keyboard-operable and you must be able to see where
+     you are. */
+  :where(a, button, input, textarea, select, [tabindex]):focus-visible {
+    outline: 2px solid var(--signal);
+    outline-offset: 3px;
   }
 
-  ::-webkit-scrollbar-track {
-    background: #050A14;
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: var(--ground-inset); }
+  ::-webkit-scrollbar-thumb { background: #2A2926; border: 3px solid var(--ground-inset); }
+  ::-webkit-scrollbar-thumb:hover { background: var(--signal); }
+
+  /* Honour the OS setting globally, then let components opt back in only for
+     motion that carries meaning. */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  /* ── Folio: the hanging mono label. The register's counting device. ─────── */
+  .folio {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 0.6875rem;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    font-variant-numeric: tabular-nums;
+  }
+  .folio-signal { color: var(--signal); }
+
+  /* ── Display type. One dramatic step, then a fast fall-off. ─────────────── */
+  .display-hero {
+    font-size: clamp(3rem, 11vw, 9rem);
+    line-height: 0.86;
+    letter-spacing: -0.045em;
+    font-variation-settings: 'wdth' 92, 'wght' 700;
+    color: var(--ink);
+  }
+  .display-section {
+    font-size: clamp(2rem, 5.5vw, 4rem);
+    line-height: 0.94;
+    letter-spacing: -0.035em;
+    font-variation-settings: 'wdth' 95, 'wght' 650;
+    color: var(--ink);
+  }
+  .display-sub {
+    font-size: clamp(1.25rem, 2.4vw, 1.875rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    font-variation-settings: 'wdth' 100, 'wght' 600;
+    color: var(--ink);
+  }
+  .lede {
+    font-size: clamp(1.0625rem, 1.5vw, 1.3125rem);
+    line-height: 1.55;
+    font-variation-settings: 'wdth' 100, 'wght' 400;
+    color: var(--ink-2);
+    max-width: 46ch;
+  }
+  .small-print {
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    color: var(--ink-3);
   }
 
-  ::-webkit-scrollbar-thumb {
-    background: rgba(59, 130, 246, 0.3);
-    border-radius: 2px;
+  /* ── Structure ───────────────────────────────────────────────────────────── */
+  .shell {
+    width: 100%;
+    max-width: var(--measure);
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+  @media (min-width: 1024px) {
+    .shell { padding-inline: 3rem; }
   }
 
-  ::-webkit-scrollbar-thumb:hover {
-    background: rgba(59, 130, 246, 0.6);
+  /* A section whose number hangs in the rail to the left of its content. */
+  .register-section {
+    border-top: 1px solid var(--rule);
   }
+
+  /* ── The screenshot mount. A recessed well, never a floating card. ──────── */
+  .mount {
+    background: var(--ground-inset);
+    border: 1px solid var(--rule);
+  }
+
+  /* ── Signal underline: the only decorative flourish in the system. Grows
+     from the left on hover/focus and is drawn, not glowed. ───────────────── */
+  .rule-in {
+    background-image: linear-gradient(var(--signal), var(--signal));
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 0% 1px;
+    transition: background-size 240ms cubic-bezier(0.2, 0, 0, 1);
+  }
+  .rule-in:hover,
+  .rule-in:focus-visible {
+    background-size: 100% 1px;
+  }
+
+  .skip-link {
+    position: fixed;
+    top: 0.5rem;
+    left: 0.5rem;
+    z-index: 200;
+    transform: translateY(-200%);
+    transition: transform 160ms ease;
+    background: var(--signal);
+    color: var(--ink-on-signal);
+    padding: 0.625rem 1rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .skip-link:focus { transform: translateY(0); }
 }
 
 @layer utilities {
-  /* ── Design system: typographic primitives ─────────────────────────────
-     Instrument Serif is a single-weight (400) display face. Use size, color
-     and letter-spacing for hierarchy — never synthetic bold on the serif. */
-  .eyebrow {
-    font-family: var(--font-mono);
-    font-size: 0.625rem;
-    line-height: 1;
-    letter-spacing: 0.28em;
-    text-transform: uppercase;
-    color: var(--text-secondary);
-  }
-  .eyebrow-accent {
-    color: rgba(103, 232, 249, 0.85);
-  }
-  .display-1 {
-    font-family: var(--font-heading);
-    font-weight: 400;
-    font-size: clamp(2.75rem, 7vw, 5rem);
-    line-height: 1.02;
-    letter-spacing: -0.02em;
-  }
-  .display-2 {
-    font-family: var(--font-heading);
-    font-weight: 400;
-    font-size: clamp(2.25rem, 4.5vw, 3.5rem);
-    line-height: 1.05;
-    letter-spacing: -0.02em;
-  }
-  .lede {
-    font-family: var(--font-body);
-    font-weight: 300;
-    font-size: 1.125rem;
-    line-height: 1.7;
-    color: #94A3B8;
-  }
+  /* Hairline rules as utilities, so a component never reaches for a border
+     colour by hand. */
+  .rule-t { border-top: 1px solid var(--rule); }
+  .rule-b { border-bottom: 1px solid var(--rule); }
+  .rule-l { border-left: 1px solid var(--rule); }
+  .rule-r { border-right: 1px solid var(--rule); }
 
-  /* Aurora gradient animation */
-  @keyframes aurora {
-    0%, 100% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
-  }
+  /* Archivo axis helpers — the register interaction interpolates these. */
+  .wd-narrow { font-variation-settings: 'wdth' 75, 'wght' 500; }
+  .wd-normal { font-variation-settings: 'wdth' 100, 'wght' 500; }
+  .wd-wide   { font-variation-settings: 'wdth' 118, 'wght' 700; }
 
-  @keyframes pulse-glow {
-    0%, 100% { opacity: 0.6; }
-    50% { opacity: 1; }
-  }
-
-  @keyframes blink-cursor {
-    0%, 50% { opacity: 1; }
-    51%, 100% { opacity: 0; }
-  }
-
-  @keyframes scan-line {
-    0% { transform: translateY(-100%); }
-    100% { transform: translateY(100vh); }
-  }
-
-  @keyframes float-up {
-    from { opacity: 0; transform: translateY(16px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  @keyframes grid-fade {
-    from { opacity: 0; }
-    to { opacity: 1; }
-  }
-
-  .aurora-bg {
-    background: linear-gradient(
-      135deg,
-      #050A14 0%,
-      #070B18 25%,
-      #0A1628 50%,
-      #070B18 75%,
-      #050A14 100%
-    );
-  }
-
-  .glow-blue {
-    box-shadow: var(--glow-blue);
-  }
-
-  .glow-cyan {
-    box-shadow: var(--glow-cyan);
-  }
-
-  .border-glow {
-    border-color: var(--border-active);
-    box-shadow: 0 0 12px rgba(0, 212, 255, 0.15);
-  }
-
-  .text-gradient {
-    background: linear-gradient(135deg, #3B82F6 0%, #00D4FF 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-
-  .text-gradient-subtle {
-    background: linear-gradient(135deg, #F0F4FF 0%, #94A3B8 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-
-  .glass {
-    background: rgba(7, 11, 24, 0.7);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border: 1px solid rgba(59, 130, 246, 0.12);
-  }
-
-  .glass-elevated {
-    background: rgba(13, 21, 38, 0.8);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border: 1px solid rgba(59, 130, 246, 0.18);
-  }
-
-  .cursor-blink {
-    animation: blink-cursor 1s step-end infinite;
-  }
-
-  .font-mono {
-    font-family: var(--font-mono);
-  }
-
-  .grid-bg {
+  /* The one background texture allowed: a hairline grid, used sparingly to
+     imply ruled paper. Not a glowing constellation. */
+  .ruled {
     background-image:
-      linear-gradient(rgba(59, 130, 246, 0.04) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(59, 130, 246, 0.04) 1px, transparent 1px);
-    background-size: 40px 40px;
+      linear-gradient(var(--rule-faint) 1px, transparent 1px),
+      linear-gradient(90deg, var(--rule-faint) 1px, transparent 1px);
+    background-size: 88px 88px;
   }
 
+  /* .grid-bg / .grid-bg-dense were the old blue-tinted grid textures. They are
+     still applied by the admin surfaces, which are not part of this rebuild, so
+     they alias onto .ruled rather than silently becoming no-ops and leaving those
+     screens flat. Public components should use .ruled directly. */
+  .grid-bg { @apply ruled; }
   .grid-bg-dense {
     background-image:
-      linear-gradient(rgba(59, 130, 246, 0.06) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(59, 130, 246, 0.06) 1px, transparent 1px);
+      linear-gradient(var(--rule-faint) 1px, transparent 1px),
+      linear-gradient(90deg, var(--rule-faint) 1px, transparent 1px);
     background-size: 24px 24px;
   }
 
-  /* Premium section backgrounds */
-  .bg-section-premium {
-    background: linear-gradient(135deg, rgba(5,10,20,0.82) 0%, rgba(10,15,36,0.78) 50%, rgba(5,10,20,0.82) 100%);
-  }
-
-  .bg-section-indigo {
-    background: linear-gradient(135deg, rgba(5,10,20,0.82) 0%, rgba(31,16,71,0.74) 50%, rgba(5,10,20,0.82) 100%);
-  }
-
-  .bg-section-emerald {
-    background: linear-gradient(135deg, rgba(5,10,20,0.82) 0%, rgba(13,46,27,0.74) 50%, rgba(5,10,20,0.82) 100%);
-  }
-
-  .glow-indigo {
-    box-shadow: 0 0 40px rgba(99, 102, 241, 0.2);
-  }
-
-  .glow-emerald {
-    box-shadow: 0 0 40px rgba(16, 185, 129, 0.15);
-  }
-
-  .glow-amber {
-    box-shadow: 0 0 40px rgba(245, 158, 11, 0.15);
-  }
-
-  .system-panel {
-    background: #070B18;
-    border: 1px solid rgba(59, 130, 246, 0.12);
-    border-radius: 8px;
-  }
-
-  .system-panel-elevated {
-    background: #0D1526;
-    border: 1px solid rgba(59, 130, 246, 0.18);
-    border-radius: 8px;
-  }
-
-  .animate-aurora {
-    animation: aurora 8s ease infinite;
-    background-size: 200% 200%;
-  }
-
-  .animate-pulse-glow {
-    animation: pulse-glow 2s ease-in-out infinite;
-  }
-
-  .animate-float-up {
-    animation: float-up 0.6s ease-out forwards;
-  }
-
-  /* Slow gradient sweep for clip-text headlines */
-  @keyframes text-shimmer {
-    to { background-position: 200% center; }
-  }
-
-  .text-shimmer {
-    background-size: 200% auto;
-    animation: text-shimmer 5s linear infinite;
-  }
-}
-
-@layer base {
-  /* Skip-to-content link: off-screen until focused */
-  .skip-link {
-    position: fixed;
-    top: 0.75rem;
-    left: 0.75rem;
-    z-index: 200;
-    transform: translateY(-150%);
-    transition: transform 0.2s ease;
-    background: #0D1526;
-    color: #F0F4FF;
-    border: 1px solid rgba(0, 212, 255, 0.4);
-    border-radius: 8px;
-    padding: 0.6rem 1rem;
-    font-size: 0.8rem;
-    font-weight: 600;
-  }
-
-  .skip-link:focus {
-    transform: translateY(0);
+  @keyframes route-fallback-in { from { opacity: 0 } to { opacity: 1 } }
+  @keyframes route-pulse {
+    0%, 100% { opacity: 0.2 }
+    50% { opacity: 0.85 }
   }
 }
