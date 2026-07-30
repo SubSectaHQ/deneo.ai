@@ -178,6 +178,16 @@
     text-wrap: pretty;
   }
 
+  /* The register's voice deliberately contains identifiers — function names,
+     migration filenames, SQL signatures. Several are longer than a 390px column
+     can hold (`20260716040000_stripe_order_terms_snapshot.sql` is 46 characters),
+     and an unbreakable token pushes the whole document sideways: the CollaborAI
+     case study measured 470px of scrollWidth in a 390px viewport. break-word
+     rather than anywhere, so normal prose still breaks only at spaces. */
+  p, dd, dt, li, figcaption, blockquote {
+    overflow-wrap: break-word;
+  }
+
   ::selection {
     background: var(--signal);
     color: var(--ink-on-signal);

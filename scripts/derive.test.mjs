@@ -20,20 +20,20 @@ const sum = (xs, f) => xs.reduce((n, x) => n + f(x), 0);
 const roadmap = SEED_PROJECTS.flatMap((p) => p.roadmap ?? []);
 
 test('system and domain counts', () => {
-  assert.equal(SEED_PROJECTS.length, 7, 'seven systems');
+  assert.equal(SEED_PROJECTS.length, 11, '11 systems in the register');
   assert.equal(
     SEED_PROJECTS.filter((p) => Boolean(p.url)).length,
-    6,
-    'six of seven have a live domain — only aftermath-events is unshipped',
+    9,
+    '9 of 11 have a live domain; unshipped: aftermath-events, boblet',
   );
 });
 
 test('work counts', () => {
-  assert.equal(sum(SEED_PROJECTS, (p) => p.features?.length ?? 0), 35);
-  assert.equal(sum(SEED_PROJECTS, (p) => p.challenges?.length ?? 0), 13);
-  assert.equal(roadmap.length, 15);
-  assert.equal(roadmap.filter((r) => r.status === 'in_progress').length, 3);
-  assert.equal(roadmap.filter((r) => r.status === 'planned').length, 12);
+  assert.equal(sum(SEED_PROJECTS, (p) => p.features?.length ?? 0), 67);
+  assert.equal(sum(SEED_PROJECTS, (p) => p.challenges?.length ?? 0), 23);
+  assert.equal(roadmap.length, 26);
+  assert.equal(roadmap.filter((r) => r.status === 'in_progress').length, 4);
+  assert.equal(roadmap.filter((r) => r.status === 'planned').length, 22);
 });
 
 test('status carries no information, so nothing may render it as a distinction', () => {
