@@ -5,7 +5,11 @@
   "outputDirectory": "dist",
   "trailingSlash": false,
   "rewrites": [
-    { "source": "/(.*)", "destination": "/index.html" }
+    {
+      "_comment": "SPA fallback for client-side routes only. The naive /(.*) form also caught missing FILES: a deleted screenshot, a typo'd path, anything under /shots — all answered 200 with index.html and content-type text/html. A broken image then never 404s, never appears in logs, and crawlers collect soft-404s. Asset directories and anything with a known asset extension are excluded so they fail honestly. Real files are still served before rewrites are consulted, so nothing that exists is affected.",
+      "source": "/((?!assets/|shots/|fonts/|.*\\.(?:webp|png|jpg|jpeg|gif|svg|ico|woff2|woff|ttf|otf|json|xml|txt|webmanifest|map)$).*)",
+      "destination": "/index.html"
+    }
   ],
   "headers": [
     {
