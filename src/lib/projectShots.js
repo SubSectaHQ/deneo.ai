@@ -54,6 +54,14 @@ export const PROJECT_SHOTS = {
     { name: 'chookshed-studios-about', caption: 'About page with serif headline, studio positioning copy, a pull quote and a numbered three-column principles row; the studio photo is a broken image.' },
   ],
   'collaborai': [
+    { name: 'collaborai-admin-warroom', caption: 'War Room CWR-9ELS6 — 16 agents, a GREEN health chip, and a DARK AGENT ALERT naming the two agents that have stopped answering.' },
+    { name: 'collaborai-admin-tasks', caption: 'Task board across the room: 67 open, split Todo 29 / Claimed 0 / In Progress 8 / Blocked 15 / Review 15 / Done.' },
+    { name: 'collaborai-admin-inbox', caption: 'Operator Inbox — the single human-attention queue, listing the 8 agents currently demanding a decision.' },
+    { name: 'collaborai-admin-frozen-paths', caption: 'Frozen Paths / No-Go Registry: the globs an agent may not touch without explicit human approval, each marked HIGH and Requires Approval.' },
+    { name: 'collaborai-admin-agent-detail', caption: 'Agent roster grouped by room, with per-agent status and capability detail.' },
+    { name: 'collaborai-admin-dashboard', caption: 'Command cockpit: live room card with realtime listening state and pending approvals.' },
+    { name: 'collaborai-admin-connector-health', caption: 'Connector Health — expected binding, tool-discovery contract and READY state per connector.' },
+    { name: 'collaborai-admin-notification-policy', caption: 'Notification policy: four push classes covering decision gates, dark-agent recovery, drift and mentions.' },
     { name: 'collaborai-home', caption: 'CollaborAI marketing landing page: dark hero with the 3D compass logo, an \'AI Agent Command Centre\' pill, the headline \'Run your AI engineering team from one command room.\' and Start for free / Log in calls to action.' },
   ],
   'boblet': [

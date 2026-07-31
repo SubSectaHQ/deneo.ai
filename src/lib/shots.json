@@ -232,5 +232,53 @@
   "width": 1600,
   "height": 1000,
   "lqip": "data:image/webp;base64,UklGRigAAABXRUJQVlA4IBwAAAAwAQCdASoQAAoABIByJZwAA3AA/vDipAPTwgAA"
+ },
+ "collaborai-admin-warroom": {
+  "src": "/shots/collaborai-admin-warroom.webp",
+  "width": 1600,
+  "height": 1000,
+  "lqip": "data:image/webp;base64,UklGRjAAAABXRUJQVlA4ICQAAABwAQCdASoQAAoABIByJZQCdAFAAAD+8D5i0AETBBiVdgmAAAA="
+ },
+ "collaborai-admin-tasks": {
+  "src": "/shots/collaborai-admin-tasks.webp",
+  "width": 1600,
+  "height": 1000,
+  "lqip": "data:image/webp;base64,UklGRi4AAABXRUJQVlA4ICIAAABQAQCdASoQAAoABIByJZwABAAAAP7wi594KOyTE1hWAAAA"
+ },
+ "collaborai-admin-inbox": {
+  "src": "/shots/collaborai-admin-inbox.webp",
+  "width": 1600,
+  "height": 1000,
+  "lqip": "data:image/webp;base64,UklGRjAAAABXRUJQVlA4ICQAAADQAQCdASoQAAoABIByJZwAAudJAg8+AAD+8ra8W2r3MRuAgAA="
+ },
+ "collaborai-admin-frozen-paths": {
+  "src": "/shots/collaborai-admin-frozen-paths.webp",
+  "width": 1600,
+  "height": 1000,
+  "lqip": "data:image/webp;base64,UklGRioAAABXRUJQVlA4IB4AAABQAQCdASoQAAoABIByJZwABAAAAP7wnK1lrvHAAAA="
+ },
+ "collaborai-admin-agent-detail": {
+  "src": "/shots/collaborai-admin-agent-detail.webp",
+  "width": 1600,
+  "height": 1000,
+  "lqip": "data:image/webp;base64,UklGRiwAAABXRUJQVlA4ICAAAABQAQCdASoQAAoABIByJZwABAAAAP7wsTPk/pJtqEAAAA=="
+ },
+ "collaborai-admin-dashboard": {
+  "src": "/shots/collaborai-admin-dashboard.webp",
+  "width": 1600,
+  "height": 1000,
+  "lqip": "data:image/webp;base64,UklGRjQAAABXRUJQVlA4ICgAAADQAQCdASoQAAoABIByJZwC7AERB5pLAAD+8Oy3OQiiBxY1sqpzm5AA"
+ },
+ "collaborai-admin-connector-health": {
+  "src": "/shots/collaborai-admin-connector-health.webp",
+  "width": 1600,
+  "height": 1000,
+  "lqip": "data:image/webp;base64,UklGRi4AAABXRUJQVlA4ICIAAABQAQCdASoQAAoABIByJZwABAAAAP7woUJCUCdyzwPLwgAA"
+ },
+ "collaborai-admin-notification-policy": {
+  "src": "/shots/collaborai-admin-notification-policy.webp",
+  "width": 1600,
+  "height": 1000,
+  "lqip": "data:image/webp;base64,UklGRjAAAABXRUJQVlA4ICQAAABQAQCdASoQAAoABIByJZwABAAAAP7wn6CFpLGBvtS/DlYQAAA="
  }
 }
