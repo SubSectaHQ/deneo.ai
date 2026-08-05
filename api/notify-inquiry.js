@@ -87,7 +87,14 @@ export default async function handler(req, res) {
     if (!r.ok) {
       const detail = await r.text();
       console.error('resend send failed', r.status, detail.slice(0, 300));
-      return res.status(200).json({ ok: false, reason: 'send-failed', status: r.status });
+      // The provider's own message is returned so a misconfiguration is
+      // diagnosable from the response instead of only from the function logs. It
+      // is an error string, never the key — Resend reports things like an
+      // unverified sending domain or a restricted recipient here, and those two
+      // need completely different fixes.
+      let message;
+      try { message = JSON.parse(detail)?.message; } catch { message = detail.slice(0, 200); }
+      return res.status(200).json({ ok: false, reason: 'send-failed', status: r.status, message });
     }
     return res.status(200).json({ ok: true });
   } catch (err) {
