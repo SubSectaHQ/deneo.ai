@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { SEED_PROJECTS } from '@/lib/projectSeedData';
 import { facts, liveHost } from '@/lib/derive';
+import { CONTACT_EMAIL } from '@/lib/contact';
 
 /**
  * The colophon.
@@ -67,10 +68,10 @@ export default function Footer() {
           <div>
             <p className="folio">Direct</p>
             <a
-              href="mailto:hello@deneo.ai"
+              href={`mailto:${CONTACT_EMAIL}`}
               className="rule-in mt-5 inline-block text-[0.9375rem] text-ink-2 transition-colors hover:text-ink"
             >
-              hello@deneo.ai
+              {CONTACT_EMAIL}
             </a>
             <p className="small-print mt-6">
               Press{' '}

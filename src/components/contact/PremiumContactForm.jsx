@@ -2,6 +2,7 @@ import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { submitInquiry, trackContactStart, trackContactSubmit } from '@/lib/content';
 import { facts } from '@/lib/derive';
+import { CONTACT_EMAIL } from '@/lib/contact';
 
 /**
  * THE ENQUIRY DOCKET.
@@ -24,7 +25,7 @@ import { facts } from '@/lib/derive';
  * put it.
  */
 
-const CONTACT_EMAIL = 'hello@deneo.ai';
+
 
 /**
  * The four values are pinned by a CHECK constraint on inquiries.project_type, and

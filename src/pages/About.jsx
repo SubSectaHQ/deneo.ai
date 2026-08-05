@@ -5,6 +5,7 @@ import { fetchProjects, seedProjects, trackPageView } from '@/lib/content';
 import { facts, hostOrUnshipped, stackUsage, NO_PUBLIC_URL } from '@/lib/derive';
 import { PROJECT_SHOTS, hasShots } from '@/lib/projectShots';
 import { personJsonLd, useSeo } from '@/lib/seo';
+import { CONTACT_EMAIL } from '@/lib/contact';
 
 /**
  * ABOUT — the one page on the site that is allowed to say "I".
@@ -522,10 +523,10 @@ export default function About() {
             Open the contact form
           </Link>
           <a
-            href="mailto:hello@deneo.ai"
+            href={`mailto:${CONTACT_EMAIL}`}
             className="folio flex items-center border border-rule px-5 py-3.5 transition-colors duration-150 ease-register hover:border-rule-strong hover:text-ink focus-visible:border-rule-strong focus-visible:text-ink"
           >
-            hello@deneo.ai
+            {CONTACT_EMAIL}
           </a>
         </div>
       </Passage>

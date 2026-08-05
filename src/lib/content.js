@@ -101,7 +101,32 @@ export async function submitInquiry({ name, email, organisation, projectType, br
     throw new Error('contact-not-configured');
   }
 
+  // The database row is the record of truth and the only thing the caller's success
+  // state depends on. It is written first, and its failure is what surfaces to the
+  // visitor.
   await insert('inquiries', clean, { returning: 'minimal' });
+
+  // The email is a notification on top, so an enquiry does not sit unread in a
+  // table nobody opens. Deliberately fire-and-forget: a mail provider that is
+  // unconfigured, slow or down must never turn a stored enquiry into a visible
+  // failure, and must never make the visitor wait.
+  try {
+    void fetch('/api/notify-inquiry', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        name: clean.name,
+        email: clean.email,
+        organisation: clean.organisation,
+        projectType: clean.project_type,
+        brief: clean.brief,
+      }),
+      keepalive: true,
+    }).catch(() => {});
+  } catch {
+    /* notification is best-effort */
+  }
+
   return true;
 }
 

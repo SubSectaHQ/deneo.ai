@@ -5,6 +5,7 @@ import PremiumContactForm from '@/components/contact/PremiumContactForm';
 import { seedProjects, trackPageView } from '@/lib/content';
 import { facts } from '@/lib/derive';
 import { useSeo } from '@/lib/seo';
+import { CONTACT_EMAIL } from '@/lib/contact';
 
 /**
  * THE ENQUIRY PAGE.
@@ -19,7 +20,7 @@ import { useSeo } from '@/lib/seo';
  * the page with it rather than becoming a claim about work that is no longer there.
  */
 
-const CONTACT_EMAIL = 'hello@deneo.ai';
+
 
 /* Written against real entries in projectSeedData.js. The clause is the sentence;
    the title beside it is read out of the data, never typed. */

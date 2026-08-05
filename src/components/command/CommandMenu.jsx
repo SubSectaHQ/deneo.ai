@@ -2,6 +2,7 @@ import { useState, useEffect, useMemo, useRef, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { seedProjects, fetchProjects } from '@/lib/content';
 import { liveHost } from '@/lib/derive';
+import { CONTACT_EMAIL as EMAIL } from '@/lib/contact';
 
 /**
  * The command menu — ⌘K / Ctrl+K.
@@ -23,7 +24,7 @@ import { liveHost } from '@/lib/derive';
  * fills in a moment later is worse than one that never had a network call.
  */
 
-const EMAIL = 'hello@deneo.ai';
+
 
 /**
  * navigator.platform is deprecated and several browsers freeze or spoof it.

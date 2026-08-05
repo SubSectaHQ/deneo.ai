@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { seedProjects, trackCtaClick } from '@/lib/content';
 import { facts } from '@/lib/derive';
+import { CONTACT_EMAIL } from '@/lib/contact';
 
 /**
  * THE CLOSING BLOCK.
@@ -17,7 +18,7 @@ import { facts } from '@/lib/derive';
  * roadmap changes, this block changes with it.
  */
 
-const CONTACT_EMAIL = 'hello@deneo.ai';
+
 
 export default function PremiumCTASection({ projects }) {
   const list = projects?.length ? projects : seedProjects();
