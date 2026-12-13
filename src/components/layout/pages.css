@@ -55,12 +55,14 @@
 .about-intro {display:grid;align-items:center;grid-template-columns:42% 53%;gap:5%;padding-block:72px}
 .about-intro .page-head {padding:0}
 .about-intro .plain-link {margin-top:22px;color:var(--signal-hi)}
-.portrait {display:block;border-radius:22px;position:relative;aspect-ratio:1.35;overflow:hidden;background:radial-gradient(ellipse at 30% 0,#74333d,transparent),#160c13;border:var(--stroke)}
-.portrait img {width:83%;position:absolute;left:5%;top:12%;transform:rotate(-6deg);border-radius:10px;box-shadow:0 16px 42px #0007;transition:transform .7s var(--glide)}
-.portrait img+img {width:26%;inset:auto 7% 10% auto;transform:rotate(9deg);border-radius:16%/7%;border:3px solid #151515;outline:1px solid #fff4}
-.portrait .eyebrow {position:absolute;bottom:6%;left:6%;font-size:clamp(8px,.79vw,13px);gap:6px}
-[data-motion=on] .portrait:hover img {transform:rotate(-2deg) translateY(3%)}
-[data-motion=on] .portrait:hover img+img {transform:rotate(4deg) translateY(-4%)}
+.founder-portrait {margin:0;border-radius:22px;position:relative;aspect-ratio:1.1;overflow:hidden;background:#060a0e;border:var(--stroke);isolation:isolate}
+.founder-portrait img {display:block;width:100%;height:100%;object-fit:cover;object-position:center 37%;transition:transform .7s var(--glide)}
+.founder-portrait:after {content:'';position:absolute;inset:50% 0 0;pointer-events:none;background:linear-gradient(transparent,#03090cd9)}
+.founder-caption {position:absolute;z-index:1;inset:auto 0 0;padding:clamp(20px,2.5vw,35px);display:flex;align-items:end;justify-content:space-between;gap:12px}
+.founder-caption strong {display:block;font-size:clamp(19px,1.8vw,28px);line-height:1.1;letter-spacing:-.03em;font-weight:600;color:#fff}
+.founder-caption small,.founder-location {display:block;margin-top:7px;color:#d0e3eb;font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:600}
+.founder-location {white-space:nowrap;font-size:10px}
+@media (prefers-reduced-motion:no-preference) {[data-motion=on] .founder-portrait:hover img {transform:scale(1.025)}}
 .enquiry .page-head {position:relative;isolation:isolate}
 .enquiry .threads {position:relative;width:116%;right:18%;height:240px;margin-top:12px;opacity:.74;mask-image:linear-gradient(90deg,transparent,#000 28%,#000 67%,transparent)}
 .email-row {flex-wrap:wrap;justify-content:flex-start;gap:4px 20px;margin-top:22px}
@@ -89,8 +91,7 @@
  .portfolio .enquiry .threads {display:none}
  .portfolio .enquiry {gap:25px}
  .portfolio .about-intro {padding-block:44px;grid-template-columns:1fr;gap:24px}
- .portrait {max-width:650px}
- .portrait .eyebrow {font-size:11px}
+ .founder-portrait {max-width:650px}
 }
 @media(max-width:767px){
  .catalogue .page-head {padding-block:35px 21px}
@@ -112,7 +113,7 @@
  .portfolio .feature-list .eyebrow {margin-bottom:16px}
  .portfolio .next-case strong {font-size:clamp(23px,6vw,36px);gap:8px}
  .portfolio .next-case img {width:24%}
- .portrait .eyebrow {font-size:clamp(8px,2.12vw,10px)}
+ .founder-location {font-size:9px}
  .portfolio .enquiry {padding-block:32px}
  .enquiry>section {padding:22px 16px}
  .brief-form>div:nth-child(-n+2) {grid-column:1/-1}

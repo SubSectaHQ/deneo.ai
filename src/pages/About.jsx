@@ -1,5 +1,4 @@
 import { ServiceLinks } from './Service';
-import Shot from '@/components/ui/Shot';
 import { Link } from 'react-router-dom';
 import GlobalLayout from '@/components/layout/GlobalLayout';
 import { Enquire, ProjectCard, usePortfolio } from '@/components/Portfolio';
@@ -16,11 +15,10 @@ export default function About() {
         <p className="lede-copy">I design and build software for people who have a business to run. You work directly with me from the first sketch through to launch.</p>
         <Link to="/contact" className="plain-link">Work with me ↗</Link>
       </div>
-      <Link className="portrait" to="/systems/aftermath-events" aria-label="Explore Aftermath Raves">
-        <Shot name="aftermath-events-stage" alt="Aftermath Raves event page" eager/>
-        <Shot name="subsecta-arts-ios-EventStudioCanvas" alt="Event design on iPhone" eager/>
-        <span className="eyebrow">Aftermath Raves <i/> Brisbane ↗</span>
-      </Link></div>
+      <figure className="portrait founder-portrait">
+        <img src="/deneo-founder.webp" alt="Dene Palmer, founder of Deneo.AI" width="845" height="838" fetchPriority="high" decoding="async" />
+        <figcaption className="founder-caption"><span><strong>Dene Palmer</strong><small>Founder &amp; developer</small></span><span className="founder-location">Brisbane, Australia</span></figcaption>
+      </figure></div>
       <section className="story">
         <h2>From the dance floor<br/>to the <em>front desk</em></h2>
         <div><p>I run <Link to="/systems/aftermath-events">Aftermath Raves</Link> in Brisbane. I know what it’s like to be answering messages, coordinating artists and trying to get everyone through the door on the same night.</p>
