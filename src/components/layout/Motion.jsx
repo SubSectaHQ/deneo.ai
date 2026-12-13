@@ -1,3 +1,4 @@
+import { useBrowser } from '@/lib/useBrowser';
 import { createContext, useContext, useEffect, useState } from 'react';
 import { Pause, Play, Vibrate } from 'lucide-react';
 import { useLocation } from 'react-router-dom';
@@ -6,8 +7,8 @@ export const MotionContext = createContext({
   moving: false, tactile: false, toggle: () => {}, toggleTactile: () => {},
 });
 
-const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
-const supportsTouchFeedback = typeof navigator.vibrate === 'function';
+const preference = typeof window !== "undefined" && window.matchMedia('(prefers-reduced-motion: reduce)');
+const supportsTouchFeedback = typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function';
 
 function enabled(key) {
   try { return localStorage.getItem(key) !== 'off'; } catch { return true; }
@@ -42,13 +43,15 @@ function useEntrances(moving) {
 }
 
 export function useMotionSettings() {
-  const [moving, setMoving] = useState(() => !preference.matches && enabled('deneo-motion'));
+  const browser = useBrowser();
+  const [enabledMotion, setMoving] = useState(() => preference && !preference.matches && enabled('deneo-motion'));
   const [tactile, setTactile] = useState(() => supportsTouchFeedback && enabled('deneo-touch'));
   useEffect(() => {
     const update = () => setMoving(!preference.matches && enabled('deneo-motion'));
     preference.addEventListener('change', update);
     return () => preference.removeEventListener('change', update);
   }, []);
+  const moving = browser && enabledMotion;
   useEntrances(moving);
   return {
     moving, tactile,
@@ -69,7 +72,8 @@ export function MotionButton({ compact = false }) {
 
 export function FeedbackButton() {
   const { tactile, toggleTactile } = useContext(MotionContext);
-  if (!supportsTouchFeedback) return null;
+  const browser = useBrowser();
+  if (!browser || !supportsTouchFeedback) return null;
   return <button type="button" className="motion-switch" aria-pressed={tactile} onClick={toggleTactile}>
     <Vibrate size={16} aria-hidden="true"/>Haptics
   </button>;

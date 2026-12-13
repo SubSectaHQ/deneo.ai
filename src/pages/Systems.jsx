@@ -1,3 +1,4 @@
+import { ServiceLinks } from './Service';
 import { useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { ArrowUpRight, LayoutGrid, List } from 'lucide-react';
@@ -46,7 +47,7 @@ export default function Systems() {
     if (asList) next.set('view','list');
     setParams(next, {replace:true,preventScrollReset:true});
   }
-  useSeo({ title: 'Projects', path: '/systems', description: 'Explore websites, mobile apps, software for businesses and live event technology built by Dene in Brisbane.' });
+  useSeo('/systems');
   return <GlobalLayout>
     <section className="shell work catalogue">
       <div className="page-head">
@@ -63,6 +64,7 @@ export default function Systems() {
       </div>
       {list ? <ProjectIndex projects={filtered}/> : <WorkGrid projects={filtered} />}
     </section>
+    <ServiceLinks/>
     <Enquire />
   </GlobalLayout>;
 }

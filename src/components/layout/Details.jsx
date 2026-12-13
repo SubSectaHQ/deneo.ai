@@ -4,8 +4,9 @@ import { Check, Copy } from 'lucide-react';
 const clock = new Intl.DateTimeFormat('en-AU', { hour: '2-digit', minute: '2-digit', hourCycle:'h23', timeZone:'Australia/Brisbane' });
 const now = () => clock.format(new Date());
 export function BrisbaneTime() {
-  const [time, setTime] = useState(now);
+  const [time, setTime] = useState('');
   useEffect(() => {
+    setTime(now());
     const timer = setInterval(() => setTime(now()), 15000);
     return () => clearInterval(timer);
   }, []);

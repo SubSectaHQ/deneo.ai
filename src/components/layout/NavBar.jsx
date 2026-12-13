@@ -1,3 +1,4 @@
+import { useBrowser } from '@/lib/useBrowser';
 import Wordmark from '@/components/Wordmark';
 import { useState, useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
@@ -17,6 +18,7 @@ const drawerLinks = [{ label: 'Home', href: '/' }, ...navLinks];
 const isApple = typeof navigator !== 'undefined' && /mac|iphone|ipad|ipod/i.test(navigator.userAgent);
 
 export default function NavBar({ onOpenCommand }) {
+  const browser = useBrowser();
   const [menuOpen, setMenuOpen] = useState(false);
   const location = useLocation();
   const drawerId = 'mobile-nav-drawer';
@@ -82,7 +84,7 @@ export default function NavBar({ onOpenCommand }) {
         </nav>
         <div className="flex items-center gap-2">
           {onOpenCommand && <button onClick={onOpenCommand} aria-label="Search projects" className="open-search">
-            <Search size={18} aria-hidden="true"/><kbd>{isApple ? '⌘' : 'Ctrl'} K</kbd>
+            <Search size={18} aria-hidden="true"/><kbd>{browser && isApple ? '⌘' : 'Ctrl'} K</kbd>
           </button>}
           <Link to="/contact" className="cta small">Start a project <ArrowUpRight size={16} aria-hidden="true"/></Link>
           <button

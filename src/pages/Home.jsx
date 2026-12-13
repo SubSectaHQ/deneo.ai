@@ -1,3 +1,4 @@
+import { ServiceLinks } from './Service';
 import PhoneShowcase from '@/components/PhoneShowcase';
 import { Link } from 'react-router-dom';
 import Showreel from '@/components/Showreel';
@@ -5,23 +6,19 @@ import { BrisbaneTime } from '@/components/layout/Details';
 import { ArrowDown, ArrowRight } from 'lucide-react';
 import GlobalLayout from '@/components/layout/GlobalLayout';
 import { Enquire, WorkGrid, usePortfolio } from '@/components/Portfolio';
-import { useSeo, personJsonLd } from '@/lib/seo';
+import { useSeo } from '@/lib/seo';
 import Sculpture from '@/components/hero/Sculpture';
 
 export default function Home() {
   const projects = usePortfolio('/');
-  useSeo({
-    title: 'Websites, apps and business software in Brisbane',
-    description: 'Independent Brisbane developer building websites, mobile apps and business systems for event organisers, gyms, studios and creative communities.',
-    path: '/', jsonLd: personJsonLd,
-  });
+  useSeo('/');
   return <GlobalLayout>
     <section className="hero-section">
       <div className="shell hero-inner">
         <div className="intro">
           <p className="eyebrow"><i/> Independent developer <span className="divider"/> Brisbane, AU <BrisbaneTime/></p>
           <h1><span className="line">Websites, apps</span>{' '}<span className="line">&amp; the systems</span>{' '}<span className="line"><em>behind them.</em></span></h1>
-          <p className="lede-copy">I’m Dene. I design and build the sites your customers visit, the apps they use and the tools your team runs on.</p>
+          <p className="lede-copy">I’m Dene, a Brisbane web and app developer. I build the websites your customers visit and the software your team runs on.</p>
           <div className="actions">
             <a className="cta" href="#work" onClick={event => {
               if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -46,6 +43,7 @@ export default function Home() {
       <Link className="outline-link" to="/systems">View all {projects.length} projects <ArrowRight aria-hidden="true"/></Link>
     </section>
     <PhoneShowcase projects={projects} />
+    <ServiceLinks/>
     <Enquire />
   </GlobalLayout>;
 }

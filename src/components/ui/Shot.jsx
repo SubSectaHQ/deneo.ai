@@ -31,7 +31,7 @@ export default function Shot({ name, alt, className = '', objectPosition = 'top'
       loading={eager ? 'eager' : 'lazy'}
       decoding={eager ? 'sync' : 'async'}
       onLoad={() => setLoaded(true)}
-      className={`${className} ${loaded ? '' : 'blur-[6px]'} transition-[filter] duration-500 motion-reduce:transition-none`}
+      className={className}
       style={{
         objectPosition,
         // The LQIP sits behind the real file, so the slot is never empty.

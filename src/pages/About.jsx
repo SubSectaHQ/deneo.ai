@@ -1,12 +1,13 @@
+import { ServiceLinks } from './Service';
 import Shot from '@/components/ui/Shot';
 import { Link } from 'react-router-dom';
 import GlobalLayout from '@/components/layout/GlobalLayout';
 import { Enquire, ProjectCard, usePortfolio } from '@/components/Portfolio';
-import { useSeo, personJsonLd } from '@/lib/seo';
+import { useSeo } from '@/lib/seo';
 
 export default function About() {
   const projects = usePortfolio('/about');
-  useSeo({title: 'About Dene', description: 'Meet the Brisbane developer behind SubSecta, XertOS and canitick.it.', path: '/about', jsonLd: personJsonLd});
+  useSeo('/about');
   return <GlobalLayout>
     <div className="shell">
       <div className="about-intro"><div className="page-head">
@@ -28,6 +29,7 @@ export default function About() {
       </section>
       <div className="work-grid">{projects.filter(p => ['aftermath-events','xertos'].includes(p.slug)).map(p => <ProjectCard key={p.slug} project={p} />)}</div>
     </div>
+    <ServiceLinks/>
     <Enquire />
   </GlobalLayout>;
 }

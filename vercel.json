@@ -5,13 +5,11 @@
   "outputDirectory": "dist",
   "trailingSlash": false,
   "cleanUrls": true,
-  "rewrites": [
-    {
-      "source": "/((?!api/|assets/|shots/|fonts/|.*\\.(?:webp|png|jpg|jpeg|gif|svg|ico|woff2|woff|ttf|otf|json|xml|txt|webmanifest|map)$).*)",
-      "destination": "/"
-    }
-  ],
   "headers": [
+    {
+      "source": "/admin/:path*",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    },
     {
       "source": "/assets/(.*)",
       "headers": [

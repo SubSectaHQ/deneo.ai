@@ -1,3 +1,4 @@
+import { services } from '@/lib/services';
 import { ArrowUpRight } from 'lucide-react';
 import { useState, useEffect, useMemo, useRef, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
@@ -114,6 +115,7 @@ export default function CommandMenu({ open, onOpenChange }) {
       }));
 
     const pages = [
+      ...services.map(s => ({ id:s.path, group:'Pages', label:s.name, meta:s.path, terms:s.title, run:go(s.path) })),
       { id: 'go-index', group: 'Pages', label: 'Home', meta: '/', terms: 'home landing start', run: go('/') },
       { id: 'go-systems', group: 'Pages', label: 'Work', meta: '/systems', terms: 'projects work portfolio builds register', run: go('/systems') },
       { id: 'go-about', group: 'Pages', label: 'About', meta: '/about', terms: 'bio who profile deneo background', run: go('/about') },

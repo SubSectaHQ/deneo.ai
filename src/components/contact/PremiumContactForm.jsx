@@ -245,7 +245,7 @@ export default function PremiumContactForm() {
 
       </div>
 
-      <form onSubmit={onSubmit} noValidate className="brief-form">
+      <form method="post" onSubmit={onSubmit} noValidate className="brief-form">
         <DocketRow n="01">
           <div className="group">
             <label htmlFor={`${uid}-name`} className={LABEL}>Your name</label>

@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import GlobalLayout from '@/components/layout/GlobalLayout';
 import { trackPageView } from '@/lib/content';
+import { useBrowser } from './useBrowser';
 import { facts } from '@/lib/derive';
 import { useSeo } from '@/lib/seo';
 
@@ -21,36 +22,16 @@ import { useSeo } from '@/lib/seo';
  * what they were looking for.
  */
 
+const f = facts();
 const isApple =
   typeof navigator !== 'undefined' && /mac|iphone|ipad|ipod/i.test(navigator.userAgent);
 
-/* Counted once at module scope, not per render. The description in particular has
-   to be a stable reference: useSeo lists it in its dependency array, so building
-   the string inside the component would re-run the whole head-rewriting effect on
-   every render for a value that never changes. */
-const f = facts();
-const NOT_FOUND_DESCRIPTION =
-  `Page not found. Browse ${f.systems} projects ` +
-  'or return to the homepage.';
-
 export default function PageNotFound() {
+  const browser = useBrowser();
   const location = useLocation();
   const path = location.pathname;
 
-  useSeo({ title: 'Page not found', description: NOT_FOUND_DESCRIPTION, path });
-
-  /* useSeo writes a canonical <link> pointing at whatever URL was mistyped, which
-     would invite a crawler to index an infinite family of dead addresses. There is
-     no noindex option in useSeo and seo.js is not this file's to change, so the
-     directive is added here and removed on unmount — a stale noindex left behind on
-     a real route would be far worse than the problem it fixes. */
-  useEffect(() => {
-    const meta = document.createElement('meta');
-    meta.name = 'robots';
-    meta.content = 'noindex, follow';
-    document.head.appendChild(meta);
-    return () => meta.remove();
-  }, []);
+  useSeo(path);
 
   // A 404 is the one page view genuinely worth recording: each one is a broken
   // link or a stale bookmark, and the path is in the event.
@@ -77,14 +58,11 @@ export default function PageNotFound() {
         </p>
 
         <h1 className="display-sub mt-8 max-w-[28ch]">
-          Nothing is filed under{' '}
-          {/* The failed path is the one genuinely useful fact on this page, so it is
-              set in mono and allowed to wrap rather than being truncated. */}
-          <span className="break-all font-mono text-[0.8em] text-signal">{path}</span>
+          Page not found
         </h1>
 
         <p className="mt-6 max-w-[54ch] text-[1.0625rem] leading-relaxed text-ink-2">
-          Either the address was mistyped or it used to exist and does not any more. You can browse all {f.systems} projects below.
+          This link may be out of date. You can browse all {f.systems} projects or return to the homepage.
         </p>
 
         <div className="mt-10 flex flex-wrap items-stretch gap-3">
@@ -95,7 +73,7 @@ export default function PageNotFound() {
                Tailwind token and is read from the variable directly. */
             style={{ color: 'var(--ink-on-signal)' }}
           >
-            Back to the index
+            Back to home
           </Link>
           <Link
             to="/systems"
@@ -108,7 +86,7 @@ export default function PageNotFound() {
         <p className="small-print mt-8">
           Or press{' '}
           <kbd className="border border-rule px-1.5 py-0.5 font-mono text-[0.6875rem] text-ink-2">
-            {isApple ? '⌘' : 'Ctrl'} K
+            {browser && isApple ? '⌘' : 'Ctrl'} K
           </kbd>{' '}
           to search this site.
         </p>

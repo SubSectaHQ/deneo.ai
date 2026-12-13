@@ -1,13 +1,15 @@
 import { Suspense, lazy, useEffect } from 'react';
 import { QueryClientProvider } from '@tanstack/react-query'
 import { queryClientInstance } from '@/lib/query-client'
-import { BrowserRouter as Router, Route, Routes, useLocation } from 'react-router-dom';
+import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import PageNotFound from './lib/PageNotFound';
 import PWAUpdatePrompt from '@/components/ui/PWAUpdatePrompt';
 import RouteFallback from '@/components/ui/RouteFallback';
 
 // Public pages are eager: they are the site, and the first paint should not wait
 // on a second round trip.
+import { services } from './lib/services';
+import Service from './pages/Service';
 import Home from './pages/Home';
 import Systems from './pages/Systems';
 import SystemDetail from './pages/SystemDetail';
@@ -50,13 +52,14 @@ const ScrollReset = () => {
  * Nothing public consumes auth state, and AdminProtectedRoute does its own check,
  * so the SDK now only reaches the browser inside the lazily-loaded admin chunks.
  */
-function App() {
+function App({ Router = BrowserRouter, url = undefined }) {
   return (
       <QueryClientProvider client={queryClientInstance}>
-        <Router>
+        <Router location={url}>
           <ScrollReset />
           <Suspense fallback={<RouteFallback />}>
             <Routes>
+              {services.map(service => <Route key={service.path} path={service.path} element={<Service service={service}/>}/>)}
               <Route path="/" element={<Home />} />
               <Route path="/systems" element={<Systems />} />
               <Route path="/systems/:slug" element={<SystemDetail />} />

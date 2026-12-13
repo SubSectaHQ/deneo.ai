@@ -1,11 +1,12 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowUpRight, ArrowRight } from 'lucide-react';
 import GlobalLayout from '@/components/layout/GlobalLayout';
 import Shot from '@/components/ui/Shot';
 import ProjectGallery from '@/components/case-study/ProjectGallery';
 import { seedProjects, fetchProjects, trackProjectView, trackCtaClick } from '@/lib/content';
-import { projectJsonLd, useSeo, SITE_URL } from '@/lib/seo';
+import { useSeo } from '@/lib/seo';
+import { ServiceLinks } from './Service';
 import { heroShot } from '@/lib/projectShots';
 import { Enquire } from '@/components/Portfolio';
 
@@ -23,10 +24,7 @@ export default function SystemDetail() {
   const index = projects.findIndex(p => p.slug === slug);
   const project = projects[index];
   const next = projects[(index+1) % projects.length];
-  const jsonLd = useMemo(() => project ? projectJsonLd(project) : null, [project]);
-  const shot = heroShot(slug);
-  useSeo({ title: project?.title ?? (ready ? 'Project not found' : 'Projects'), description: project?.shortDesc,
-    path: '/systems/' + slug, type: 'article', jsonLd, image: shot ? SITE_URL + '/shots/' + shot.name + '.webp' : undefined });
+  useSeo('/systems/' + slug, project);
   const found = index >= 0;
   useEffect(() => { if (found) trackProjectView(slug); }, [found, slug]);
   if (!project) return <GlobalLayout><div className="shell page-head">
@@ -61,6 +59,7 @@ export default function SystemDetail() {
         {heroShot(next.slug) && <Shot name={heroShot(next.slug).name} alt=""/>}
       </Link>}
     </article>
+    <ServiceLinks project={slug}/>
     <Enquire/>
   </GlobalLayout>;
 }

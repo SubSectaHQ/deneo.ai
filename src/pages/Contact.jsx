@@ -9,7 +9,7 @@ import { useSeo } from '@/lib/seo';
 
 export default function Contact() {
   useEffect(() => { trackPageView('/contact'); }, []);
-  useSeo({ title: 'Start a project', description: 'Talk directly to Dene about a website, app or a system for your team.', path: '/contact' });
+  useSeo('/contact');
   return <GlobalLayout>
     <div className="shell enquiry">
       <div className="page-head">

@@ -62,7 +62,7 @@ export default function ProjectGallery({ project }) {
       <button key={s.name} aria-label={s.kind + ' — ' + s.caption} aria-pressed={i === index} onClick={() => show(i)}>
         <Shot name={s.name} alt="" objectPosition="center"/>
       </button>)}</div>
-      <CopyButton label="Copy link" value={window.location.origin + '/systems/' + project.slug + '?screen=' + current.name}/>
+      <CopyButton label="Copy link" value={(typeof window === 'undefined' ? '' : window.location.origin) + '/systems/' + project.slug + '?screen=' + current.name}/>
     </div>
     <dialog ref={dialog} aria-label={project.title + ' enlarged screenshot'}>
       <button className="close" onClick={() => dialog.current.close()} aria-label="Close gallery"><X/></button>

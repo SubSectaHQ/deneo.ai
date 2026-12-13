@@ -55,7 +55,7 @@ function StudioFeature({ project, views }) {
   const label = active === 'Web' ? 'Explore the website' : active === 'iPhone' ? 'See the iPhone app' : 'Explore the ' + active;
   const website = heroShot(project.slug);
   const selected = studio ? studioShot : website;
-  const link = '/systems/' + project.slug + '?screen=' + selected.name;
+  const link = '/systems/' + project.slug + (studio ? '?screen=' + selected.name : '');
   return <article className="studio-feature" data-project={project.slug} data-studio={studio} data-view={active}>
     <div className="studio-copy">
       <div className="eyebrow">{project.category}</div>

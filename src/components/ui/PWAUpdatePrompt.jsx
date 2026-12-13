@@ -1,5 +1,4 @@
 import { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
 import { RefreshCw, X } from 'lucide-react';
 
 export default function PWAUpdatePrompt() {
@@ -38,14 +37,9 @@ export default function PWAUpdatePrompt() {
     window.location.reload();
   };
 
+  if (!show) return null;
   return (
-    <AnimatePresence>
-      {show && (
-        <motion.div
-          initial={{ opacity: 0, y: 80 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: 80 }}
-          transition={{ duration: 0.3, ease: [0.25, 0.46, 0.45, 0.94] }}
+    <div
           className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 w-[calc(100vw-3rem)] max-w-sm"
         >
           {/* Was glass + rounded-2xl + shadow-glow-blue — and shadow-glow-blue no
@@ -78,8 +72,6 @@ export default function PWAUpdatePrompt() {
               <X className="h-4 w-4" aria-hidden="true" />
             </button>
           </div>
-        </motion.div>
-      )}
-    </AnimatePresence>
+    </div>
   );
 }
