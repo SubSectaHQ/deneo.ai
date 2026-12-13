@@ -14,7 +14,7 @@ body:has(.reel[open]) {overflow:hidden}
  .reel-layout .reel-stage {max-width:72vh}
  .reel-layout .reel-text {min-height:0}
  .reel-layout .reel-text h2 {font-size:clamp(32px,5vh,42px)}
- .reel-layout .reel-text p {font-size:24px}
+ .reel-layout .reel-text p {font-size:18px}
 }
 @media(max-height:730px) and (max-width:767px) {
  .reel-layout .reel-stage {width:min(76vw,43vh)}
@@ -29,7 +29,7 @@ body:has(.reel[open]) {overflow:hidden}
 .reel-track i {background:var(--signal);transform:scaleX(var(--played,0));transform-origin:left}
 .reel-scene {display:grid;grid-template-columns:36% 58%;gap:6%;align-items:center;padding-block:34px;touch-action:pan-y pinch-zoom}
 .reel-text h2 {font-size:clamp(35px,4.75vw,85px);font-weight:640;letter-spacing:-.065em;line-height:1;margin:.35em 0;overflow-wrap:anywhere}
-.reel-text p {font:italic clamp(28px,2.8vw,58px)/1.1 'Instrument Serif',serif;color:#ffdbc2;max-width:23ch}
+.reel-text p {font:500 clamp(20px,1.9vw,38px)/1.23 'Archivo',sans-serif;letter-spacing:-.04em;color:#e4ddd6;max-width:25ch}
 .reel-head,.reel-track,.reel-controls,.reel-text {position:relative;z-index:1}
 .reel-stage {pointer-events:none;position:relative;width:min(100%,92vh);aspect-ratio:1.32;margin-inline:auto}
 .reel-layout {background:radial-gradient(ellipse 64% 85% at 75% 52%,rgb(var(--tint,215 75 32)/.54),transparent)}

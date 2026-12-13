@@ -30,7 +30,7 @@
 .portfolio .study {position:relative;isolation:isolate}
 .portfolio .study:after {content:'';position:absolute;inset:0 0 auto;height:min(74vw,1050px);z-index:-2;background:radial-gradient(ellipse 48% 55% at 71% 35%,rgb(var(--tint,255 115 55)/.26),transparent)}
 .portfolio .study:before {bottom:auto;height:min(65vw,960px)}
-.study-path span,.portfolio .story em {color:#ffc399}
+.study-path span {color:#ffc399}
 .portfolio .study h1 {font-size:clamp(38px,4.28vw,68px);letter-spacing:-.065em;line-height:1.02}
 .portfolio .study-lead {grid-template-columns:minmax(0,39fr) minmax(0,61fr);gap:4%}
 .portfolio .gallery .preview {border-radius:14px;box-shadow:0 12px 44px #0005;isolation:isolate}

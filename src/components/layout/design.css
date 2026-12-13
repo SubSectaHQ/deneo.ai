@@ -1,6 +1,5 @@
-@font-face {font-family:'Instrument Serif';font-style:italic;font-weight:400;font-display:swap;src:url(/fonts/instrument-serif-latin-400-italic.woff2) format('woff2')}
-.portfolio {--signal:#ff5826;--signal-hi:#ff794c;--ink:#faf8f2;--muted:#adaaa4;--type:'JetBrains Mono',monospace;--paper:#f7f5ed;--stroke:1px solid #ffffff21;--serif:'Instrument Serif','Times New Roman',serif}
-.portfolio em {font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.035em;font-size:1.13em}
+.portfolio {--signal:#ff5826;--signal-hi:#ff794c;--ink:#faf8f2;--muted:#adaaa4;--type:'JetBrains Mono',monospace;--paper:#f7f5ed;--stroke:1px solid #ffffff21}
+.portfolio em {font:inherit;letter-spacing:inherit;color:var(--signal)}
 .portfolio .shell {max-width:1550px;padding-inline:clamp(24px,6.1vw,98px)}
 .portfolio > header {background:#0a0a09ca;backdrop-filter:blur(24px) saturate(140%);-webkit-backdrop-filter:blur(24px) saturate(140%);border-color:#ffffff12}
 .masthead {height:80px}
@@ -18,7 +17,7 @@
 .hero-section:before,.phone-show:before,.study:before {content:'';inset:0;position:absolute;z-index:-1;pointer-events:none;background:radial-gradient(#ffd1b42e .8px,transparent 1px) center / 18px 18px;mask-image:radial-gradient(ellipse 45% 72% at 73% 52%,#000,transparent)}
 .portfolio .hero-inner {min-height:clamp(590px,48vw,750px);padding-block:clamp(58px,5.7vw,92px)}
 .portfolio .intro h1 {font-size:min(6.8vw,105px);line-height:.98;margin:28px 0 24px;font-weight:590;letter-spacing:-.072em}
-.portfolio .intro h1 em {display:inline-block;font-size:1.2em;letter-spacing:-.036em;line-height:.99;padding-right:.11em;background:linear-gradient(105deg,#ffe4c7,#ffb482 37%,#ff632a 85%);background-clip:text;color:transparent}
+.portfolio .intro h1 em {display:inline-block;font-weight:680;font-variation-settings:"wdth" 106;letter-spacing:-.071em;color:var(--signal)}
 .portfolio .intro .eyebrow:before {display:none}
 .intro .eyebrow {font-size:11px;letter-spacing:.09em;gap:11px;color:#d2cfc9}
 .intro .eyebrow time {color:#a59f99;font-variant-numeric:tabular-nums}
@@ -34,7 +33,7 @@
 .portfolio .sculpture .motion-switch {bottom:7%;right:10%;translate:0 50%;background:#1b171480;border:var(--stroke)}
 .portfolio .section-top {margin-block:clamp(42px,5vw,76px) 36px}
 .portfolio .section-top h2 {font-size:clamp(44px,4.5vw,76px);letter-spacing:-.066em;font-weight:550}
-.section-top h2 em,.page-head em {color:#ffc199}
+
 .portfolio .section-top .plain-link {gap:13px}
 .section-top .plain-link svg {color:var(--signal)}
 .portfolio #work {scroll-margin-top:14px}
@@ -62,15 +61,21 @@
 .portfolio .studio-copy p {font-size:clamp(16px,1.25vw,20px)}
 .portfolio .studio-switch {border-radius:99px}
 .portfolio .studio-switch button {border-radius:99px}
-.portfolio .phone-show {position:relative;isolation:isolate;background:radial-gradient(ellipse 48% 108% at 69% 60%,rgb(var(--tint,185 67 14)/.38),transparent),#0e0e0c}
-.portfolio .showcase-caption h2 {overflow-wrap:anywhere;font-size:clamp(32px,4.45vw,69px)}
+.portfolio .phone-show {position:relative;--app-glow:rgb(var(--tint,185 67 14)/.40);transition:--app-glow .38s ease;isolation:isolate;background:radial-gradient(ellipse 48% 108% at 69% 60%,var(--app-glow),transparent),#0e0e0c}
+.portfolio .showcase-caption h2 {font-size:clamp(32px,4.45vw,69px);line-height:1.15}
+.portfolio .phone-show[data-brand=boblet] .showcase-caption h2 {
+  font-size:min(3.65vw,56px);font-variation-settings:'wdth' 86;letter-spacing:-.055em;
+}
+.portfolio .showcase-copy {container-type:inline-size;min-width:0}
+.portfolio .showcase-caption h2 {font-size:min(13cqw,69px);height:min(15cqw,80px);display:flex;align-items:center}
+.portfolio .phone-show[data-brand=boblet] .showcase-caption h2 {font-size:min(10cqw,56px)}
 .phone-tabs {display:flex;gap:6px;margin-top:20px}
 .phone-tabs button {display:block;height:38px;width:32px}
 .phone-tabs button:after {content:'';display:block;background:#ffffff42;height:3px;border-radius:2px;transition:background .22s}
 .phone-tabs button:is([aria-pressed=true],:hover):after {background:var(--signal)}
 .portfolio .invite {display:flex;min-height:340px;position:relative;margin-top:0;border:0;isolation:isolate}
 .portfolio .invite h2 {font-size:clamp(56px,6.7vw,104px);font-weight:540;line-height:.99;letter-spacing:-.075em}
-.invite em {color:#ffb181}
+
 .portfolio .invite:after {display:none}
 .threads {pointer-events:none;position:absolute;width:78%;height:115%;right:-16%;top:-5%;z-index:-1;opacity:.8}
 [data-motion=on] .threads {animation:billow 11s ease-in-out infinite alternate}
@@ -123,9 +128,9 @@
  .portfolio .invite {padding-block:56px;gap:26px;min-height:0}
  .portfolio .invite h2 {font-size:clamp(42px,11.4vw,68px)}
  .portfolio .invite .threads {width:105%;right:-32%;top:22%;height:88%;opacity:.6}
- .portfolio .phone-show {background:radial-gradient(ellipse 83% 48% at 50% 36%,rgb(var(--tint,185 67 14)/.45),transparent)}
+ .portfolio .phone-show {background:radial-gradient(ellipse 83% 48% at 50% 36%,var(--app-glow),transparent)}
  .phone-tabs {justify-content:center;margin:10px 0 -8px}
- .portfolio .showcase-caption h2 {font-size:clamp(34px,10vw,56px)}
+ .portfolio .showcase-caption h2 {justify-content:center;font-size:min(11.4cqw,56px);height:min(13.2cqw,66px)}
  #mobile-nav-drawer {position:absolute;inset:100% 0 auto;height:calc(100dvh - 66px);background:radial-gradient(ellipse at 90% 120%,#c54a1c50,transparent 57%),#0c0c0b;overflow:auto}
  #mobile-nav-drawer a .flex-1 {font-size:clamp(36px,11vw,70px);letter-spacing:-.066em!important;line-height:1.25}
  .drawer-top {display:flex;margin:10px 0 18px}

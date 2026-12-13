@@ -78,6 +78,10 @@
   content:""; width:18px; height:18px; border-radius:50%; border:2px solid; border-right-color:transparent;
 }
 
+@keyframes caption-in { from { opacity:.15; transform:translateY(4px) } }
+[data-motion=on] .showcase-caption { animation:caption-in .2s ease-out }
+@property --app-glow { syntax:'<color>'; inherits:false; initial-value:transparent; }
+
 /* A five-phone fan with a native screen in the foreground. */
 .phone-show {
   overflow:clip; border-block:1px solid var(--rule); background:#0e0e0c;
@@ -89,18 +93,19 @@
 .showcase-caption p { max-width:29ch; color:#c4c2bc; font-size:18px; line-height:1.5; min-height:4.5em; }
 .showcase-copy .arrows { margin-top:22px; }
 .showcase-copy .plain-link { margin-left:14px; }
-.phone-deck { position:relative; display:grid; place-items:center; isolation:isolate; touch-action:pan-y pinch-zoom; }
-.show-phone {
-  grid-area:1/1; width:34%; max-width:245px; position:relative;
-  transform:translate(calc(var(--shift)*48%),calc(var(--step)*3%)) rotate(calc(var(--shift)*8deg)) scale(calc(1 - var(--step)*.095));
-  transition:transform .72s var(--glide),opacity .36s;
-  border:3px solid #171717; border-radius:16% / 7.6%; box-shadow:0 0 0 1px #736d66,0 18px 34px #0008;
-  background:#0a0a09;
+.phone-deck {
+  position:relative; display:grid; place-items:center; isolation:isolate; touch-action:pan-y pinch-zoom;
+  user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; cursor:grab;
 }
-.show-phone[aria-hidden=true] { opacity:0; pointer-events:none; }
-.show-phone a,.show-phone button,.show-phone img { display:block; width:100%; border-radius:inherit; }
-.show-phone button { filter:brightness(.6); transition:filter .35s; }
-.show-phone button:hover { filter:brightness(.94); }
+.show-phone {
+  grid-area:1/1; width:34%; max-width:245px; aspect-ratio:900/1955; position:relative;
+  border:3px solid #171717; border-radius:16% / 7.6%; box-shadow:0 0 0 1px #736d66,0 18px 34px #0008;
+  background:#0a0a09; backface-visibility:hidden; will-change:transform;
+}
+.show-phone a,.show-phone img { display:block; width:100%; height:100%; border-radius:inherit; -webkit-user-drag:none; }
+.show-phone img { pointer-events:none; }
+.show-phone span { position:absolute; inset:0; border-radius:inherit; background:#000; pointer-events:none; }
+.phone-deck[data-dragging] a,.phone-deck[data-dragging] { cursor:grabbing; }
 .show-phone a:focus-visible { outline-offset:5px; }
 .phone-show + .invite { border:0; margin-top:0; }
 
@@ -118,7 +123,7 @@
 [data-motion=on] :is(.intro .lede-copy,.intro .actions) { animation:rise .65s .19s var(--glide) backwards; }
 [data-motion=on] .intro .actions { animation-delay:.26s; }
 [data-motion=on] .eyebrow:before { transform-origin:left; animation:line-in .65s var(--glide); }
-[data-motion=on] :is(.page-head, .study-lead > div, .showcase-caption, .enquiry > section, .enquiry [role=status]) { animation:rise .56s var(--glide); }
+[data-motion=on] :is(.page-head, .study-lead > div, .enquiry > section, .enquiry [role=status]) { animation:rise .56s var(--glide); }
 [data-motion=on] :is(#mobile-nav-drawer a, .gallery dialog[open], .gallery .preview img, .big-shot img, .gallery .thumbs, [aria-label="Back to top"],[aria-label="Command menu"]) { animation:open-screen .38s var(--glide); }
 [data-motion=on] :is(.arrived, .enquiry [role=alert]) { animation:row-in .62s var(--glide) backwards; }
 [data-motion=on] .enquiry button[aria-busy=true]:after { animation:spin .7s linear infinite; }
@@ -151,11 +156,11 @@
   .phone-show { background-image:radial-gradient(ellipse 78% 48% at 50% 40%,#80311462,transparent); }
   .showcase-inner { display:flex; flex-direction:column-reverse; gap:34px; padding-block:42px; }
   .phone-deck { width:min(100%,470px); }
-  .show-phone { width:44%; transform:translate(calc(var(--shift)*35%),calc(var(--step)*2%)) rotate(calc(var(--shift)*7deg)) scale(calc(1 - var(--step)*.09)); }
-  .showcase-copy { text-align:center; }
+  .show-phone { width:44%; }
+  .showcase-copy { text-align:center; width:100%; }
   .showcase-copy .arrows { justify-content:center; margin-top:12px; }
   .showcase-caption h2 { margin-block:8px; }
-  .showcase-caption p { font-size:16px; min-height:3em; margin-inline:auto; }
+  .showcase-caption p { font-size:16px; min-height:4.5em; margin-inline:auto; }
   .portfolio .preview[data-kind="iPhone"] { aspect-ratio:.94; }
   .portfolio .foot { gap:12px 18px; }
 }
