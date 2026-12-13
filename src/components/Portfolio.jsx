@@ -1,3 +1,4 @@
+import { Threads } from './layout/Details';
 import { MotionContext } from './layout/Motion';
 import { useContext, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -5,7 +6,7 @@ import { ArrowUpRight, ArrowRight } from 'lucide-react';
 import { seedProjects, fetchProjects, trackPageView } from '@/lib/content';
 import { heroShot, PROJECT_SHOTS } from '@/lib/projectShots';
 import StudioSwitch, { viewOptions } from './case-study/StudioSwitch';
-import Shot from '@/components/ui/Shot';
+import Shot, { SHOTS } from '@/components/ui/Shot';
 
 export function usePortfolio(page) {
   const [projects, setProjects] = useState(seedProjects);
@@ -20,7 +21,7 @@ export function usePortfolio(page) {
   return projects;
 }
 
-export function ProjectCard({ project, eager = false }) {
+export function ProjectCard({ project, eager = false, wide = false }) {
   const { moving } = useContext(MotionContext);
   const tilt = event => {
     if (!moving || event.pointerType !== 'mouse') return;
@@ -35,8 +36,9 @@ export function ProjectCard({ project, eager = false }) {
   };
   const cover = heroShot(project.slug);
   const app = PROJECT_SHOTS[project.slug]?.find(s => s.kind === 'iPhone');
-  return <Link to={'/systems/' + project.slug} className="project-link">
+  return <Link to={'/systems/' + project.slug} className="project-link" data-wide={wide} data-brand={project.slug}>
     <div onPointerMove={tilt} className={'cover cover-' + project.slug}>
+      {cover && <span className="cover-haze" aria-hidden="true" style={{backgroundImage:'url('+SHOTS[cover.name].lqip+')'}}/>}
       {cover && <Shot name={cover.name} alt={cover.caption} eager={eager} className="site-shot" />}
       {app && <Shot name={app.name} alt={app.caption} eager={eager} className="phone-shot" />}
     </div>
@@ -72,19 +74,24 @@ function StudioFeature({ project, views }) {
 }
 
 export function WorkGrid({ projects }) {
+  const options = projects.map(p => viewOptions(PROJECT_SHOTS[p.slug] ?? []));
+  let paired = false;
   return <div className="work-grid">
     {projects.map((p, i) => {
-      const views = viewOptions(PROJECT_SHOTS[p.slug] ?? []);
+      const views = options[i];
+      const wide = !paired && (i === projects.length-1 || options[i+1].length > 0);
+      paired = !views.length && !paired && !wide;
       return views.length
         ? <StudioFeature key={p.slug} project={p} views={views} />
-        : <ProjectCard key={p.slug} project={p} eager={i < 2} />;
+        : <ProjectCard key={p.slug} project={p} eager={i < 2} wide={wide} />;
     })}
   </div>;
 }
 
 export function Enquire() {
   return <section className="shell invite">
-    <h2>What do you want to build<span>?</span></h2>
+    <Threads/>
+    <h2>What do you want<br/> to <em>build?</em></h2>
     <Link className="cta" to="/contact">Start a project <ArrowRight aria-hidden="true" /></Link>
   </section>;
 }

@@ -15,8 +15,7 @@ const ribs = Array.from({ length: 164 }, (_, i) => {
 // with uniform stroke width instead of rebuilding a polygon for each rib.
 export function drawSculpture(ctx, elapsed) {
   const phase = turn * ((elapsed % PERIOD) / PERIOD);
-  ctx.fillStyle = '#0a0a09';
-  ctx.lineWidth = 1.95;
+  ctx.lineWidth = 2.35;
   for (const { t, cos, depth } of ribs) {
     const wave = 3 * t - phase;
     const twist = 1.5 * t + 0.35 - phase / 2 + 0.09 * Math.sin(phase) * Math.cos(2 * t);
@@ -42,17 +41,21 @@ export function drawSculpture(ctx, elapsed) {
     const w = Math.hypot(0.91 * ax + 0.415 * ay, 0.91 * bx + 0.415 * by);
     const h = Math.hypot(0.91 * ay - 0.415 * ax, 0.91 * by - 0.415 * bx);
     const copper = ctx.createLinearGradient(cx - w, cy - h, cx + 0.52 * w, cy + h);
-    copper.addColorStop(0, '#ffba82');
-    copper.addColorStop(0.36, '#ff6023');
-    copper.addColorStop(0.74, '#ff4305');
-    copper.addColorStop(1, '#a32404');
+    const sheen = 0.22 + 0.12 * Math.sin(phase + t * 2);
+    copper.addColorStop(0, '#ff7226');
+    copper.addColorStop(sheen, '#ffe0b1');
+    copper.addColorStop(sheen + 0.14, '#ff8a3b');
+    copper.addColorStop(0.58, '#ff5011');
+    copper.addColorStop(0.86, '#fe3606');
+    copper.addColorStop(1, '#761405');
+    ctx.fillStyle = depth > 0 ? '#1d0904' : '#130b08';
     ctx.beginPath();
     ctx.ellipse(cx, cy, major, minor, angle, 0, turn);
     ctx.fill();
     ctx.strokeStyle = copper;
     // A soft highlight travels across the ridges independently of the twist.
     const shimmer = Math.pow((1 + Math.cos(t * 2 + phase)) / 2, 5);
-    ctx.globalAlpha = Math.min(1, 0.73 + 0.23 * depth + 0.19 * shimmer);
+    ctx.globalAlpha = Math.min(1, 0.86 + 0.19 * depth + 0.19 * shimmer);
     ctx.stroke();
     ctx.globalAlpha = 1;
   }

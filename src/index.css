@@ -55,19 +55,8 @@
 @tailwind utilities;
 
 /* ═══════════════════════════════════════════════════════════════════════════
-   DENEO.AI — "The Register"
-
-   The rule that settles arguments: this is a printed engineering register that
-   happens to be on a screen. Structure is the decoration.
-
-   Consequences, all of them deliberate:
-   - Radius is 0. Everywhere. No exceptions.
-   - Nothing glows. Surfaces are separated by hairline rules and ground shifts,
-     never by box-shadow or backdrop-blur.
-   - No gradient is ever clipped onto text.
-   - The ground is neutral-warm ink black, not navy. There is no cyan.
-   - One signal colour (vermilion). If everything is emphasised, nothing is.
-   - Type does the work: one family, set very large against very small.
+   Shared base styles for the portfolio and the admin area.
+   Public layout, motion and page treatments live in components/layout.
    ═══════════════════════════════════════════════════════════════════════════ */
 
 @layer base {

@@ -1,0 +1,58 @@
+.watch,.watch span,.reel-head,.reel-controls,.reel-track {display:flex;align-items:center}
+.watch {color:var(--ink);gap:11px;min-height:48px;font-weight:550;letter-spacing:-.025em;white-space:nowrap}
+.watch span {justify-content:center;width:36px;height:36px;padding-left:2px;border-radius:50%;border:1px solid #ffffff50;transition:.3s}
+.watch:hover span {background:white;color:#111;transform:scale(1.1)}
+body:has(.reel[open]) {overflow:hidden}
+.reel {position:fixed;margin:0;inset:0;max-width:none;max-height:none;width:100%;height:100dvh;overflow:auto;background:#0a0a09;color:var(--ink)}
+.reel::backdrop {background:#080808}
+.reel-layout {min-height:100%;display:grid;grid-template-rows:auto auto 1fr auto;padding:max(16px,env(safe-area-inset-top)) 6vw max(26px,env(safe-area-inset-bottom));isolation:isolate;overflow:hidden;position:relative}
+.reel-head {justify-content:space-between}
+.reel-controls {gap:10px}
+@media(max-height:730px) {
+ .reel-layout {padding-block:12px max(12px,env(safe-area-inset-bottom))}
+ .reel-layout .reel-scene {gap:20px;padding-block:12px}
+ .reel-layout .reel-stage {max-width:72vh}
+ .reel-layout .reel-text {min-height:0}
+ .reel-layout .reel-text h2 {font-size:clamp(32px,5vh,42px)}
+ .reel-layout .reel-text p {font-size:24px}
+}
+@media(max-height:730px) and (max-width:767px) {
+ .reel-layout .reel-stage {width:min(76vw,43vh)}
+}
+.reel-controls .plain-link {margin-left:auto}
+.reel-head button,.reel-controls button {display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:1px solid #ffffff38;background:#0002}
+.reel-controls button:nth-child(2),.reel button:not(.reel-track button):hover {background:var(--ink);color:var(--ground)}
+.reel-track {gap:5px}
+.reel-track button {height:38px;flex:1}
+.reel-track span,.reel-track i {display:block;width:100%;height:3px;border-radius:3px;background:#ffffff35}
+.reel-track button:hover span {background:#ffffff80}
+.reel-track i {background:var(--signal);transform:scaleX(var(--played,0));transform-origin:left}
+.reel-scene {display:grid;grid-template-columns:36% 58%;gap:6%;align-items:center;padding-block:34px;touch-action:pan-y pinch-zoom}
+.reel-text h2 {font-size:clamp(35px,4.75vw,85px);font-weight:640;letter-spacing:-.065em;line-height:1;margin:.35em 0;overflow-wrap:anywhere}
+.reel-text p {font:italic clamp(28px,2.8vw,58px)/1.1 'Instrument Serif',serif;color:#ffdbc2;max-width:23ch}
+.reel-head,.reel-track,.reel-controls,.reel-text {position:relative;z-index:1}
+.reel-stage {pointer-events:none;position:relative;width:min(100%,92vh);aspect-ratio:1.32;margin-inline:auto}
+.reel-layout {background:radial-gradient(ellipse 64% 85% at 75% 52%,rgb(var(--tint,215 75 32)/.54),transparent)}
+.reel-track i[data-complete=true] {transform:scaleX(1)}
+.reel-stage img {position:absolute;border-radius:2% / 3.2%;width:88%;box-shadow:0 0 0 1px #fff4,0 20px 64px #000a;transform:perspective(1200px) rotateY(8deg) rotate(-4deg)}
+.reel-stage img+img {bottom:0;right:0;width:75%;transform:perspective(1200px) rotateY(-9deg) rotate(3deg)}
+.reel-stage[data-phone=true] img+img {width:32%;right:4%;border-radius:16% / 7%;border:4px solid #141414}
+[data-motion=on] .reel-text {animation:rise .65s var(--glide)}
+[data-motion=on] .reel-stage {animation:reel-drift 5.2s ease-out both;animation-play-state:paused}
+[data-motion=on] [data-playing=true] .reel-stage {animation-play-state:running}
+[data-motion=on] .reel-stage img {animation:reel-screen .85s var(--glide) backwards}
+[data-motion=on] .reel-stage img+img {animation-delay:.19s}
+@keyframes reel-screen {from{translate:12% 16%;opacity:0;scale:.91}}
+@keyframes reel-drift {from{scale:.92;rotate:2deg}to{scale:1.05;rotate:-1deg}}
+@media(max-width:767px){
+ .reel-layout {background:radial-gradient(ellipse 86% 46% at 55% 35%,rgb(var(--tint,215 75 32)/.54),transparent)}
+ .reel-scene {display:flex;flex-direction:column-reverse;justify-content:center;gap:36px;align-items:flex-start}
+ .reel-stage {width:min(84vw,50vh)}
+ .reel-text {min-height:162px}
+ .reel-text h2 {font-size:clamp(36px,10.8vw,62px)}
+ .reel-controls {gap:5px}
+ .reel-controls button {width:42px;height:42px}
+ .reel-controls .plain-link {font-size:14px}
+ .watch {gap:7px;font-size:14px}
+ .watch span {width:32px;height:32px}
+}

@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowUpRight, ArrowRight } from 'lucide-react';
 import GlobalLayout from '@/components/layout/GlobalLayout';
+import Shot from '@/components/ui/Shot';
 import ProjectGallery from '@/components/case-study/ProjectGallery';
 import { seedProjects, fetchProjects, trackProjectView, trackCtaClick } from '@/lib/content';
 import { projectJsonLd, useSeo, SITE_URL } from '@/lib/seo';
@@ -33,8 +34,9 @@ export default function SystemDetail() {
   </div></GlobalLayout>;
 
   return <GlobalLayout>
-    <article className="shell study" key={slug}>
-      <Link className="plain-link" to="/systems"><ArrowLeft/> All projects</Link>
+    <article className="shell study" data-brand={slug} key={slug}>
+      <div className="study-path"><Link className="plain-link" to="/systems"><ArrowLeft/> All projects</Link>
+        <span className="eyebrow">{String(index+1).padStart(2,'0')} / {String(projects.length).padStart(2,'0')}</span></div>
       <div className="study-lead">
         <div>
           <p className="eyebrow">{project.category}</p>
@@ -48,14 +50,15 @@ export default function SystemDetail() {
         </div>
         <ProjectGallery key={slug} project={project}/>
       </div>
-      <section className="story"><h2>The brief</h2><div><p>{project.problem}</p><p>{project.solution}</p></div></section>
-      <section className="feature-list">{project.features.map(f =>
-        <div key={f.title}><h3>{f.title}</h3><p>{f.desc}</p></div>)}</section>
-      <section className="story"><h2>Behind the scenes</h2><div><p>{project.architecture}</p>
+      <section className="story"><h2>The <em>brief</em></h2><div><p>{project.problem}</p><p>{project.solution}</p></div></section>
+      <section className="feature-list">{project.features.map((f,i) =>
+        <div key={f.title}><span className="eyebrow">{String(i+1).padStart(2,'0')}</span><h3>{f.title}</h3><p>{f.desc}</p></div>)}</section>
+      <section className="story"><h2>Behind the <em>scenes</em></h2><div><p>{project.architecture}</p>
         <ul className="tech">{project.techStack.map(t => <li key={t}>{t}</li>)}</ul></div>
       </section>
       {next && next !== project && <Link className="next-case" to={'/systems/'+next.slug}>
-        <span className="eyebrow">Next project</span><strong>{next.title} <ArrowRight/></strong>
+        <div><span className="eyebrow">Next project</span><strong>{next.title} <ArrowRight/></strong></div>
+        {heroShot(next.slug) && <Shot name={heroShot(next.slug).name} alt=""/>}
       </Link>}
     </article>
     <Enquire/>

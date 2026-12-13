@@ -29,7 +29,7 @@ export default function PhoneShowcase({ projects }) {
     move(Math.sign(dx));
     if (tactile) pulse();
   };
-  return <section aria-label="Native app showcase" aria-roledescription="carousel" className="phone-show"
+  return <section aria-label="Native app showcase" aria-roledescription="carousel" className="phone-show" data-brand={project.slug}
     onKeyDown={e => {
       if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
         e.preventDefault();
@@ -49,6 +49,10 @@ export default function PhoneShowcase({ projects }) {
           <button aria-label="Previous app" onClick={() => move(-1)}><ArrowLeft /></button>
           <button aria-label="Next app" onClick={() => move(1)}><ArrowRight /></button>
           <Link className="plain-link" to={route(apps[current])}>View project <ArrowUpRight/></Link>
+        </div>
+        <div className="phone-tabs" role="group" aria-label="Select app">
+          {apps.map((item,i) => <button key={item.project.slug} aria-label={'Select '+item.project.title}
+            aria-pressed={current===i} onClick={() => setActive(i)}/>)}
         </div>
       </div>
       <div className="phone-deck"

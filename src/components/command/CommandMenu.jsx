@@ -182,6 +182,7 @@ export default function CommandMenu({ open, onOpenChange }) {
   // ── Global shortcuts ─────────────────────────────────────────────────────
   useEffect(() => {
     const onKey = (e) => {
+      if (document.querySelector('dialog[open]')) return;
       const mod = e.metaKey || e.ctrlKey;
       if (mod && (e.key === 'k' || e.key === 'K')) {
         e.preventDefault();

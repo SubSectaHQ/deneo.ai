@@ -33,10 +33,10 @@ import { CONTACT_EMAIL } from '@/lib/contact';
  * free to change; the values are not.
  */
 const PROJECT_TYPES = [
-  { value: 'event_tech', label: 'Ticketing, door access, live event operations' },
-  { value: 'automation', label: 'Automation and internal tooling' },
-  { value: 'ai_system', label: 'An AI-assisted system' },
-  { value: 'other', label: 'Website, mobile app or other project' },
+  { value: 'other', label: 'Website, app or other' },
+  { value: 'automation', label: 'Business software' },
+  { value: 'event_tech', label: 'Events & ticketing' },
+  { value: 'ai_system', label: 'AI tools' },
 ];
 
 /* Mirrors the slice in content.js submitInquiry — the server truncates at 5000,
@@ -53,11 +53,11 @@ const ORDER = ['name', 'email', 'projectType', 'brief'];
 
 function validate(v) {
   const e = {};
-  if (!v.name.trim()) e.name = 'Enter the name a reply should be addressed to.';
-  if (!v.email.trim()) e.email = 'Enter an email address, or a reply has nowhere to go.';
+  if (!v.name.trim()) e.name = 'Please enter your name.';
+  if (!v.email.trim()) e.email = 'Please enter an email address.';
   else if (!EMAIL_RE.test(v.email.trim())) e.email = 'That address is missing an @ or a domain after it.';
   if (!v.projectType) e.projectType = 'Choose the closest project type.';
-  if (!v.brief.trim()) e.brief = 'Describe what the system has to do.';
+  if (!v.brief.trim()) e.brief = 'Tell me what you’d like to build.';
   else if (v.brief.trim().length < MIN_BRIEF) {
     e.brief = `Please add a few details (at least ${MIN_BRIEF} characters).`;
   }
@@ -245,7 +245,7 @@ export default function PremiumContactForm() {
 
       </div>
 
-      <form onSubmit={onSubmit} noValidate className="mt-10 rule-b">
+      <form onSubmit={onSubmit} noValidate className="brief-form">
         <DocketRow n="01">
           <div className="group">
             <label htmlFor={`${uid}-name`} className={LABEL}>Your name</label>
@@ -318,7 +318,7 @@ export default function PremiumContactForm() {
             aria-describedby={errors.projectType ? `${uid}-type-err` : undefined}
           >
             <legend className={LABEL}>What are you planning?</legend>
-            <div className="mt-4 space-y-1">
+            <div className="type-options">
               {PROJECT_TYPES.map((opt, i) => (
                 /* The marker and the text are direct siblings of the input, not
                    nested inside a wrapper: peer-* compiles to a sibling combinator,
@@ -354,13 +354,14 @@ export default function PremiumContactForm() {
           <div className="group">
             <label htmlFor={`${uid}-brief`} className={LABEL}>The brief</label>
             <p id={`${uid}-brief-hint`} className="small-print mt-3 max-w-[58ch]">
-              Who will use it? What should they be able to do? Include any deadline or budget you already know. Up to {MAX_BRIEF.toLocaleString('en-GB')} characters.
+              Who will use it? What do you want them to be able to do?
             </p>
             <textarea
               id={`${uid}-brief`}
               ref={refs.brief}
               name="brief"
-              rows={5}
+              rows={4}
+              placeholder="I’d like to build…"
               maxLength={MAX_BRIEF}
               value={values.brief}
               onChange={set('brief')}
@@ -390,7 +391,7 @@ export default function PremiumContactForm() {
               >
                 <p className="folio folio-signal">Not saved</p>
                 <p className="mt-3 max-w-[54ch] text-[0.9375rem] leading-relaxed text-ink">
-                  {failureCopy(failure)} Your answers are still in the form below.
+                  {failureCopy(failure)} Your answers are still here.
                 </p>
                 <p className="mt-3 max-w-[54ch] text-[0.9375rem] leading-relaxed text-ink-2">
                   Try again, or{' '}

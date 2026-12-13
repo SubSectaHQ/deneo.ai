@@ -20,6 +20,7 @@ function remember(key, value) {
 // Give each new element one entrance. Without an observer all content remains visible.
 function useEntrances(moving) {
   const { pathname, search } = useLocation();
+  const filter = pathname === '/systems' ? search : '';
   useEffect(() => {
     if (!moving || !window.IntersectionObserver) return;
     const observer = new IntersectionObserver(entries => {
@@ -30,14 +31,14 @@ function useEntrances(moving) {
       }
     }, { threshold: 0.04 });
     const children = document.querySelectorAll(
-      '.project-link, .feature-list > div, .story, .invite, .next-case, .phone-show, .section-top'
+      '.project-link, .feature-list > div, .story, .invite, .next-case, .phone-show, .section-top, .studio-copy, .portrait, .index-row'
     );
     children.forEach(child => observer.observe(child));
     return () => {
       observer.disconnect();
       children.forEach(child => child.classList.remove("arrived"));
     };
-  }, [moving, pathname, search]);
+  }, [moving, pathname, filter]);
 }
 
 export function useMotionSettings() {

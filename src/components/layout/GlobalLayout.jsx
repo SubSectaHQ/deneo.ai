@@ -1,5 +1,7 @@
 import './portfolio.css';
 import './motion.css';
+import './design.css';
+import './pages.css';
 import { useState } from 'react';
 import NavBar from './NavBar';
 import Footer from './Footer';

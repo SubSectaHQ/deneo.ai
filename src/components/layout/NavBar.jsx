@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import { BrisbaneTime } from './Details';
 import { Menu, X, Search, ArrowUpRight } from 'lucide-react';
 
 const navLinks = [
@@ -111,6 +112,7 @@ export default function NavBar({ onOpenCommand }) {
           className="bg-ground rule-t md:hidden"
         >
           <div className="shell py-2">
+            <div className="drawer-top eyebrow">Brisbane <i/><BrisbaneTime/><button aria-label="Close navigation" onClick={() => setMenuOpen(false)}>Close</button></div>
             {drawerLinks.map((link, i) => {
               const isActive = link.href === '/'
                 ? location.pathname === '/'
