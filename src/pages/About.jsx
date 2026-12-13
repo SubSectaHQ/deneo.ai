@@ -21,11 +21,12 @@ export default function About() {
       </figure></div>
       <section className="story">
         <h2>From the dance floor<br/>to the <em>front desk</em></h2>
-        <div><p>I run <Link to="/systems/aftermath-events">Aftermath Raves</Link> in Brisbane. I know what it’s like to be answering messages, coordinating artists and trying to get everyone through the door on the same night.</p>
+        <div><p>I created and own <Link to="/systems/subsecta-arts">SubSecta</Link>, a music and arts community platform where artists and creatives can share their work, connect, collaborate and take part in events.</p>
+        <p>I also founded <Link to="/systems/aftermath-events">Aftermath Raves</Link> in Brisbane. I know what it’s like to be answering messages, coordinating artists and trying to get everyone through the door on the same night.</p>
         <p>That experience shapes the questions I ask about any project. Who uses this on a busy day? What do they need in front of them? Where are they copying the same information twice?</p>
         <p>For a gym, that might mean turning one class plan into a member booking screen, a coach’s schedule and a workout on the TV. For a production crew, it might mean turning a quote into a list of gear to load.</p></div>
       </section>
-      <div className="work-grid">{projects.filter(p => ['aftermath-events','xertos'].includes(p.slug)).map(p => <ProjectCard key={p.slug} project={p} />)}</div>
+      <div className="work-grid">{['subsecta-arts', 'aftermath-events', 'xertos'].map(slug => projects.find(p => p.slug === slug)).filter(Boolean).map(project => <ProjectCard key={project.slug} project={project} />)}</div>
     </div>
     <ServiceLinks/>
     <Enquire />

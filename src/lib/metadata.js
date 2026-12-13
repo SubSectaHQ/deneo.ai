@@ -23,7 +23,7 @@ const titles = {
 };
 const pages = {
   '/': ['Brisbane Web & App Developer | Custom Software', 'I’m Dene, a Brisbane developer building websites, apps, custom software, SMS and email automation and AI integrations for businesses across Australia.', 'WebPage'],
-  '/about': ['About Dene | Brisbane Software Developer', 'Meet the independent developer behind DENEO.AI. See how running Aftermath Raves in Brisbane shaped my approach to building software for teams.', 'AboutPage'],
+  '/about': ['About Dene | Brisbane Software Developer', 'Meet Dene Palmer, the Brisbane developer who created SubSecta and Aftermath Raves, and builds websites, apps and software for businesses.', 'AboutPage'],
   '/contact': ['Contact Dene | Brisbane Web & App Development', 'Talk directly to Dene about your website, mobile app or business software. Send a project brief or email me in Brisbane, Australia.', 'ContactPage'],
   '/systems': ['Web, App & Software Development Portfolio', 'Browse projects by Brisbane developer Dene, from gym management software and ticketing platforms to travel websites, client portals and native apps.', 'CollectionPage'],
 };
