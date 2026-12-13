@@ -3,7 +3,6 @@
 .portfolio .shell {max-width:1550px;padding-inline:clamp(24px,6.1vw,98px)}
 .portfolio > header {background:#06090dca;backdrop-filter:blur(24px) saturate(140%);-webkit-backdrop-filter:blur(24px) saturate(140%);border-color:#ffffff12}
 .masthead {height:80px}
-.portfolio .wordmark {font-weight:750;letter-spacing:-.055em}
 .portfolio .main-nav {margin-inline:auto;gap:42px}
 .portfolio .main-nav a {padding-block:9px}
 .portfolio .main-nav a:after {bottom:2px}

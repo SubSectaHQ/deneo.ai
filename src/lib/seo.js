@@ -10,7 +10,7 @@ import { useEffect } from 'react';
 
 export const SITE_NAME = 'DENEO.AI';
 export const SITE_URL = 'https://www.deneo.ai';
-export const DEFAULT_OG_IMAGE = `${SITE_URL}/og.png?v=cyan`;
+export const DEFAULT_OG_IMAGE = `${SITE_URL}/og.png?v=wordmark1`;
 
 const setMeta = (selector, attr, value) => {
   if (!value) return;

@@ -1,3 +1,4 @@
+import Wordmark from '@/components/Wordmark';
 import { useContext, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, ChevronLeft, ChevronRight, Pause, Play, RotateCcw, X } from 'lucide-react';
@@ -90,7 +91,7 @@ function Player({ clips, close }) {
       }
     }}>
     <div className="reel-layout" data-playing={playing} data-brand={project.slug}>
-      <div className="reel-head"><span className="eyebrow">Deneo.ai <i/> Showreel</span>
+      <div className="reel-head"><span className="eyebrow"><Wordmark width={120}/> <i/> Showreel</span>
         <button onClick={close} aria-label="Close showreel"><X/></button>
       </div>
       <div className="reel-track">{clips.map(({project:p},i) =>

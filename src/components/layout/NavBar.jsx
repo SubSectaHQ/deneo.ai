@@ -1,3 +1,4 @@
+import Wordmark from '@/components/Wordmark';
 import { useState, useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { BrisbaneTime } from './Details';
@@ -71,12 +72,8 @@ export default function NavBar({ onOpenCommand }) {
   return (
     <header className="sticky top-0 z-50 bg-ground rule-b">
       <div className="shell flex masthead items-center justify-between gap-2">
-        {/* The wordmark is set, not an image. A 149KB PNG of the word "DENEO.AI"
-            was previously loaded from a third-party CDN and then inverted in CSS. */}
         <Link to="/" className="wordmark" aria-label="Deneo.ai home">
-          <svg viewBox="-5 0 45 36" aria-hidden="true">
-            <path fill="currentColor" d="M10 2H23C45 2 42 34 20 34H9L15 25H21C30 25 33 11 22 11H4Z M6 15H17L6 32H-5Z"/>
-          </svg>deneo<span>.ai</span>
+          <Wordmark/>
         </Link>
 
         <nav className="main-nav" aria-label="Main">

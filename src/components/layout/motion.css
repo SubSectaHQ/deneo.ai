@@ -18,7 +18,7 @@
 }
 .motion-switch:hover,.motion-switch[aria-pressed=true] { color:var(--signal); }
 .sculpture .motion-switch:hover { background:#162530; }
-.portfolio .wordmark svg { transition:transform .48s var(--spring); }
+.portfolio .wordmark img { transform-origin:left center; transition:transform .36s var(--glide),filter .36s; }
 .portfolio .main-nav a,.portfolio .foot a { position:relative; transition:color .2s; }
 .portfolio :is(.main-nav,.foot) a:after {
   position:absolute; content:""; height:1px; width:100%; left:0; bottom:-4px;
@@ -133,7 +133,7 @@
   [data-motion=on] .feature-list .arrived:nth-child(3) { animation-delay:.14s; }
 }
 @media (hover:hover) and (pointer:fine) {
-  [data-motion=on] .wordmark:hover svg { transform:rotate(-12deg) scale(1.08); }
+  [data-motion=on] .wordmark:hover img { transform:scale(1.025); filter:drop-shadow(0 0 9px #00f8ff42); }
   [data-motion=on] .cta:hover { box-shadow:0 8px 26px #14ccff26; }
   [data-motion=on] .cta:hover:before { animation:light-pass .85s var(--glide); }
   [data-motion=on] .cta:hover :is(svg,span),[data-motion=on] .plain-link:hover svg { transform:translate(2px,-2px); }

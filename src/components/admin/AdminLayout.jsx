@@ -1,3 +1,4 @@
+import Wordmark from '@/components/Wordmark';
 import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { base44 } from '@/api/base44Client';
@@ -50,13 +51,9 @@ export default function AdminLayout({ children }) {
       >
         <div className="border-b border-cyan-400/10 p-5">
           <Link to="/admin" className="group flex items-center gap-3">
-            <div className="relative flex h-10 w-10 items-center justify-center overflow-hidden border border-cyan-300/30 bg-cyan-300/10">
-              <div className="absolute inset-0 grid-bg-dense opacity-30" />
-              <span className="relative font-mono text-sm font-black text-cyan-100">D</span>
-            </div>
             <div>
-              <p className="font-black tracking-normal text-white">DENEO.AI</p>
-              <p className="font-mono text-[9px] uppercase tracking-[0.26em] text-cyan-300">Admin Console</p>
+              <Wordmark width={176}/>
+              <p className="mt-2 font-mono text-[9px] uppercase tracking-[0.26em] text-cyan-300">Admin Console</p>
             </div>
           </Link>
 
