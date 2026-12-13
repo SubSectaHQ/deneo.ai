@@ -34,9 +34,9 @@ import { CONTACT_EMAIL } from '@/lib/contact';
  */
 const PROJECT_TYPES = [
   { value: 'other', label: 'Website, app or other' },
-  { value: 'automation', label: 'Business software' },
+  { value: 'automation', label: 'Software, SMS & email automation' },
   { value: 'event_tech', label: 'Events & ticketing' },
-  { value: 'ai_system', label: 'AI tools' },
+  { value: 'ai_system', label: 'Custom AI integrations' },
 ];
 
 /* Mirrors the slice in content.js submitInquiry — the server truncates at 5000,

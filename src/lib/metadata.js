@@ -22,7 +22,7 @@ const titles = {
   'thalia-makeup': 'Melbourne Makeup Artist Website',
 };
 const pages = {
-  '/': ['Brisbane Web & App Developer | Custom Software', 'I’m Dene, a Brisbane developer building websites, mobile apps and custom business software. Explore my projects and talk directly to me about yours.', 'WebPage'],
+  '/': ['Brisbane Web & App Developer | Custom Software', 'I’m Dene, a Brisbane developer building websites, apps, custom software, SMS and email automation and AI integrations for businesses across Australia.', 'WebPage'],
   '/about': ['About Dene | Brisbane Software Developer', 'Meet the independent developer behind DENEO.AI. See how running Aftermath Raves in Brisbane shaped my approach to building software for teams.', 'AboutPage'],
   '/contact': ['Contact Dene | Brisbane Web & App Development', 'Talk directly to Dene about your website, mobile app or business software. Send a project brief or email me in Brisbane, Australia.', 'ContactPage'],
   '/systems': ['Web, App & Software Development Portfolio', 'Browse projects by Brisbane developer Dene, from gym management software and ticketing platforms to travel websites, client portals and native apps.', 'CollectionPage'],
@@ -52,7 +52,7 @@ export function metadata(path, project = SEED_PROJECTS.find(p=>'/systems/'+p.slu
   /** @type {Array<Record<string, unknown>>} */
   const graph = [
     { ...org,'@type':'Organization',name:SITE_NAME,url:SITE_URL+'/',email:CONTACT_EMAIL,
-      logo:SITE_URL+'/icon-512.png?v=wordmark1',areaServed:city,founder:person },
+      logo:SITE_URL+'/icon-512.png?v=wordmark1',areaServed:{'@type':'Country',name:'Australia'},founder:person },
     { ...person,'@type':'Person',name:'Dene',url:SITE_URL+'/about',jobTitle:'Independent software developer',workLocation:city },
     { ...site,'@type':'WebSite',name:SITE_NAME,url:SITE_URL+'/',publisher:org,inLanguage:'en-AU' },
     page,
@@ -63,7 +63,7 @@ export function metadata(path, project = SEED_PROJECTS.find(p=>'/systems/'+p.slu
     crumbs.push(crumb(project?.title ?? service?.name ?? (path === '/systems' ? 'Projects' : label.split(' | ')[0]), path, crumbs.length+1));
     graph.push({'@type':'BreadcrumbList',itemListElement:crumbs});
   }
-  if (service) graph.push({'@type':'Service',name:service.name,serviceType:service.name,description,url,provider:org,areaServed:city,mainEntityOfPage:{'@id':page['@id']}});
+  if (service) graph.push({'@type':'Service',name:service.name,serviceType:service.name,description,url,provider:org,areaServed:{'@type':'Country',name:'Australia'},mainEntityOfPage:{'@id':page['@id']}});
   if (project) graph.push({'@type':'CreativeWork',name:project.title,description,image,url,creator:person,
     genre:project.category,mainEntityOfPage:{'@id':page['@id']}});
   if (path==='/systems') graph.push({'@type':'ItemList',itemListElement:SEED_PROJECTS.map((p,i)=>({
