@@ -7,9 +7,9 @@ const { PROJECT_SHOTS } = await import('../src/lib/projectShots.js');
 
 test('every public case study has a stable route, copy and a gallery', () => {
   const slugs = new Set(SEED_PROJECTS.map(p => p.slug));
-  assert.equal(SEED_PROJECTS.length, 13);
+  assert.equal(SEED_PROJECTS.length, 14);
   assert.equal(slugs.size, SEED_PROJECTS.length);
-  assert.equal(SEED_PROJECTS.filter(p => p.url).length, 12);
+  assert.equal(SEED_PROJECTS.filter(p => p.url).length, 13);
   for (const p of SEED_PROJECTS) {
     assert.match(p.slug, /^[a-z0-9-]+$/);
     if (p.url) assert.equal(new URL(p.url).protocol, 'https:');
@@ -19,7 +19,7 @@ test('every public case study has a stable route, copy and a gallery', () => {
     assert.ok(p.tags.length);
   }
   const native = Object.values(PROJECT_SHOTS).flat().filter(s => s.kind === 'iPhone');
-  assert.equal(native.length, 10);
+  assert.equal(native.length, 11);
   assert.equal(new Set(native.map(s => s.name)).size, native.length);
 });
 
@@ -69,4 +69,19 @@ test('Emma Beyond Borders pairs a public travel site with local Studio captures'
   assert.equal(shots.filter(s => s.kind === 'Studio').length, 4);
   assert.equal(new Set(shots.map(s => s.name)).size, shots.length);
   assert.doesNotMatch(JSON.stringify({project, shots}), /@|\/admin/);
+});
+
+test('public projects have local captures for the promised workflows', () => {
+  for (const [slug, kinds] of Object.entries({
+    'rugby-league-takeover': ['Web', 'Command Centre'],
+    'next-gen-beatbox': ['Web'],
+    boblet: ['Web', 'Staff portal', 'iPhone'],
+  })) {
+    const project = SEED_PROJECTS.find(p => p.slug === slug);
+    assert.equal(new URL(project.url).pathname, '/');
+    const shots = PROJECT_SHOTS[slug];
+    assert.equal(shots[0].kind, 'Web');
+    for (const kind of kinds) assert.ok(shots.some(s => s.kind === kind));
+    assert.doesNotMatch(JSON.stringify({project, shots}), /@|\/admin|\/login/);
+  }
 });

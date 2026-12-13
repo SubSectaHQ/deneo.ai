@@ -104,6 +104,26 @@ export const PROJECT_SHOTS = {
       "name": "boblet-hire",
       "caption": "Equipment hire catalogue with categories and availability enquiries.",
       "kind": "Web"
+    },
+    {
+      "name": "boblet-bob-warehouse",
+      "kind": "Staff portal",
+      "caption": "Warehouse shortcuts for looking up labels, returning gear and checking a scanner."
+    },
+    {
+      "name": "boblet-bob-planner",
+      "kind": "Staff portal",
+      "caption": "A blank production brief brings the venue, crew call, job dates and quote status together."
+    },
+    {
+      "name": "boblet-bob-check",
+      "kind": "Staff portal",
+      "caption": "A scanner test checks the barcode reader without updating the stock register."
+    },
+    {
+      "name": "boblet-bob-iphone",
+      "kind": "iPhone",
+      "caption": "Boblet’s iPhone scanner groups equipment lists by job. Shown with sample productions."
     }
   ],
   "msgains": [
@@ -203,6 +223,16 @@ export const PROJECT_SHOTS = {
       "name": "rugby-league-takeover-shop",
       "caption": "The supporter merchandise store.",
       "kind": "Web"
+    },
+    {
+      "name": "rugby-league-takeover-rlt-teams",
+      "kind": "Command Centre",
+      "caption": "The club library supplies team names and crests for match-ups."
+    },
+    {
+      "name": "rugby-league-takeover-rlt-palette",
+      "kind": "Command Centre",
+      "caption": "Command search jumps between events, store operations, editorial tools and community moderation."
     }
   ],
   "emma-beyond-borders": [
@@ -235,6 +265,28 @@ export const PROJECT_SHOTS = {
       "name": "emma-beyond-borders-tablet",
       "caption": "A tablet preview shows how the same homepage adapts before publication.",
       "kind": "Studio"
+    }
+  ],
+  "next-gen-beatbox": [
+    {
+      "name": "next-gen-beatbox-ng-home",
+      "kind": "Web",
+      "caption": "Season 01 brings eight invited beatboxers and eight wildcard winners together."
+    },
+    {
+      "name": "next-gen-beatbox-ng-entry",
+      "kind": "Web",
+      "caption": "Competitors review the rules and submit a public or unlisted YouTube performance."
+    },
+    {
+      "name": "next-gen-beatbox-ng-season",
+      "kind": "Web",
+      "caption": "The season roster reveals the invited performers as they are announced."
+    },
+    {
+      "name": "next-gen-beatbox-ng-bracket",
+      "kind": "Web",
+      "caption": "The knockout bracket maps the rounds on the way to the final."
     }
   ]
 };

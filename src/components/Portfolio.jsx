@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 import { ArrowUpRight, ArrowRight } from 'lucide-react';
 import { seedProjects, fetchProjects, trackPageView } from '@/lib/content';
 import { heroShot, PROJECT_SHOTS } from '@/lib/projectShots';
-import StudioSwitch from './case-study/StudioSwitch';
+import StudioSwitch, { viewOptions } from './case-study/StudioSwitch';
 import Shot from '@/components/ui/Shot';
 
 export function usePortfolio(page) {
@@ -46,24 +46,27 @@ export function ProjectCard({ project, eager = false }) {
   </Link>;
 }
 
-function StudioFeature({ project, studioShot }) {
-  const [studio, setStudio] = useState(false);
+function StudioFeature({ project, views }) {
+  const [active, setActive] = useState('Web');
+  const studio = active !== 'Web';
+  const studioShot = views.find(view => view.kind === (studio ? active : views[1].kind));
+  const label = active === 'Web' ? 'Explore the website' : active === 'iPhone' ? 'See the iPhone app' : 'Explore the ' + active;
   const website = heroShot(project.slug);
   const selected = studio ? studioShot : website;
   const link = '/systems/' + project.slug + '?screen=' + selected.name;
-  return <article className="studio-feature" data-studio={studio}>
+  return <article className="studio-feature" data-project={project.slug} data-studio={studio} data-view={active}>
     <div className="studio-copy">
       <div className="eyebrow">{project.category}</div>
       <h3><Link to={link}>{project.title}</Link></h3>
       <p>{project.shortDesc}</p>
-      <StudioSwitch studio={studio} onSelect={setStudio}/>
+      <StudioSwitch views={views} active={active} onSelect={setActive}/>
       <Link className="plain-link" to={link} aria-live="polite">
-        {studio ? 'Explore the studio' : 'Explore the website'} <ArrowRight size={18} aria-hidden="true"/>
+        {label} <ArrowRight size={18} aria-hidden="true"/>
       </Link>
     </div>
     <Link className="studio-pair project-link" to={link} aria-label={project.title + ' — ' + selected.caption}>
       <Shot name={website.name} className="pair-web" alt="" />
-      <Shot name={studioShot.name} className="pair-studio" alt="" />
+      <Shot key={studioShot.name} name={studioShot.name} className="pair-studio" alt="" />
     </Link>
   </article>;
 }
@@ -71,9 +74,9 @@ function StudioFeature({ project, studioShot }) {
 export function WorkGrid({ projects }) {
   return <div className="work-grid">
     {projects.map((p, i) => {
-      const studio = PROJECT_SHOTS[p.slug]?.find(s => s.kind === 'Studio');
-      return studio
-        ? <StudioFeature key={p.slug} project={p} studioShot={studio} />
+      const views = viewOptions(PROJECT_SHOTS[p.slug] ?? []);
+      return views.length
+        ? <StudioFeature key={p.slug} project={p} views={views} />
         : <ProjectCard key={p.slug} project={p} eager={i < 2} />;
     })}
   </div>;

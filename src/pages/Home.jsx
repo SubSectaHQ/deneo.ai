@@ -40,7 +40,7 @@ export default function Home() {
         <h2>Selected work</h2>
         <Link className="plain-link" to="/systems">All projects ({projects.length}) <ArrowRight aria-hidden="true" /></Link>
       </div>
-      <WorkGrid projects={projects.slice(0, 7)} />
+      <WorkGrid projects={projects.slice(0, 9)} />
       <Link className="outline-link" to="/systems">View all {projects.length} projects <ArrowRight aria-hidden="true"/></Link>
     </section>
     <PhoneShowcase projects={projects} />

@@ -84,3 +84,25 @@
 @media (max-width: 365px) {
   .studio-switch button { padding-inline: 9px; font-size: 13px; }
 }
+
+.cover-next-gen-beatbox { background:linear-gradient(140deg,#641716,#290b10); }
+.studio-feature[data-project=boblet] { background:radial-gradient(ellipse at 91% 35%,#473960,transparent 67%),#15141e; }
+.studio-feature[data-project=rugby-league-takeover] { background:radial-gradient(ellipse at 90% 35%,#57402b,transparent 68%),#0c111f; }
+.studio-feature[data-view=iPhone] .pair-studio {
+  width: auto;
+  height: 99%;
+  right: 8%;
+  transform: none;
+  border: 3px solid #191919;
+  border-radius: 15% / 7%;
+}
+.studio-switch { flex-wrap:wrap; max-width:100%; }
+.studio-copy h3 { overflow-wrap:anywhere; }
+.studio-copy .studio-switch button { padding:0 10px; gap:6px; }
+@media (max-width:1150px) {
+  .studio-switch button { flex:1 0 auto; justify-content:center; gap:5px; padding-inline:8px; font-size:13px; }
+  .studio-switch button svg { display:none; }
+}
+@media (max-width:365px) {
+  .studio-switch button,.studio-copy .studio-switch button { padding-inline:6px; font-size:12px; }
+}

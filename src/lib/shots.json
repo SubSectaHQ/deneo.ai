@@ -250,5 +250,65 @@
     "width": 1084,
     "height": 870,
     "lqip": "data:image/webp;base64,UklGRqIAAABXRUJQVlA4IJYAAACwAgCdASoQAA0AAUAmJYwCdH8G6AFPcYAX+CHHHoAA/vVif81Wnm3K/9tdviwNdWhdVbnngo1znL3+4oihHlibrSdkd2NMPhI9dqU2VRb3K15+ZBv9zYxUl3/E6qlfZ1JhteeMZH2Ow2OX2yZUgJuFas39+Xn+NNTiJv6zlTU+CZATLI/kIdWlZ8OAt+LeP5Fkk3sbQAA="
+  },
+  "rugby-league-takeover-rlt-teams": {
+    "src": "/shots/rugby-league-takeover-rlt-teams.webp",
+    "width": 1082,
+    "height": 646,
+    "lqip": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAACwAQCdASoQAAkAAUAmJZQCdAD0eqnsAP7+i/xBl7TiI6Hepc3CYHiexpxfI4jVIl7xfl65cpty9obwPeClgAAA"
+  },
+  "rugby-league-takeover-rlt-palette": {
+    "src": "/shots/rugby-league-takeover-rlt-palette.webp",
+    "width": 930,
+    "height": 679,
+    "lqip": "data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAABwAQCdASoQAAwAAUAmJZ1TAAHJgAD+/Nh6vr+PMARVVi2pw+uylW1Y1LUSkW/w1t0G58nAIAA="
+  },
+  "next-gen-beatbox-ng-home": {
+    "src": "/shots/next-gen-beatbox-ng-home.webp",
+    "width": 1348,
+    "height": 926,
+    "lqip": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAADQAQCdASoQAAsAAUAmJYwAAxeeH26qMAD+/vqk6RGws3cvHDms0ldidwZhSmEit5FzWDdE0nOTpN8gzjL9FZHMjzf1lHadhvB779LiQG4auvyrn+JDNAAA"
+  },
+  "next-gen-beatbox-ng-entry": {
+    "src": "/shots/next-gen-beatbox-ng-entry.webp",
+    "width": 1348,
+    "height": 926,
+    "lqip": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAAAQAgCdASoQAAsAAUAmJZwC7AEO9f+wGJAAAP79dKZZfH8PQoav7l+FEEFpEWWrRvt41xPv0Rvz5FYAvyfYm1CvUkvap5nAsPdFDIZSODQ24ZjGZs/WKdeI4AAAAA=="
+  },
+  "next-gen-beatbox-ng-season": {
+    "src": "/shots/next-gen-beatbox-ng-season.webp",
+    "width": 1348,
+    "height": 926,
+    "lqip": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAADwAQCdASoQAAsAAUAmJaQC/OEN8EDruAAA/vxr32/LTmS1/kpvbl6BKCl06HZPfOYiT65OrhMezL//9h60/dev6z5dUhHTANnLbb7SrJfsMxotRGW28gAA"
+  },
+  "next-gen-beatbox-ng-bracket": {
+    "src": "/shots/next-gen-beatbox-ng-bracket.webp",
+    "width": 1348,
+    "height": 926,
+    "lqip": "data:image/webp;base64,UklGRkYAAABXRUJQVlA4IDoAAADQAQCdASoQAAsAAUAmJaQAAxf7omT3AAD+/vlN+7SLFyPCEffQg3MkkRfxkcSrJg+3BltsP9EMFCAA"
+  },
+  "boblet-bob-warehouse": {
+    "src": "/shots/boblet-bob-warehouse.webp",
+    "width": 555,
+    "height": 328,
+    "lqip": "data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAADwAQCdASoQAAoAAUAmJZwAAtz9t9mg8AAA/v7V3zeyoxsVjVkfmp2ThDDLl4q9grKLhMKbtbMgOmAAAAA="
+  },
+  "boblet-bob-planner": {
+    "src": "/shots/boblet-bob-planner.webp",
+    "width": 571,
+    "height": 830,
+    "lqip": "data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAACwAwCdASoQABcAPm0skkWkIqGYBABABsSgABHux1yJA5MLfouywAD+/3NiHyepoU6B5O/G4fgL67Qjdxx398ipR5MZbGL/ViO9l1ZNcoUpAxC9VuXTsydUocRwmEifv/mDGwzWU+ydCkiqcNgghMxTLSYCfPHHeHGl7l7r2if6G2vxk4gAAA=="
+  },
+  "boblet-bob-check": {
+    "src": "/shots/boblet-bob-check.webp",
+    "width": 448,
+    "height": 548,
+    "lqip": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAACQAwCdASoQABMAPm0skkWkIqGYBABABsS0gAAw5r91zmCaf37IAP78Ay8JITwOsD+7RDf8cPvmETZ2/qVHBOGf/4D0+YOpRWzAWykzu4AAAA=="
+  },
+  "boblet-bob-iphone": {
+    "src": "/shots/boblet-bob-iphone.webp",
+    "width": 900,
+    "height": 1957,
+    "lqip": "data:image/webp;base64,UklGRtQAAABXRUJQVlA4IMgAAADwBACdASoQACMAPmUoj0WkIqEapABABkSzgGD2VOIb/khhwLY2cUvMK/805r5+P4AA/v5Y3+7B6cHUJIu8Vk2NW15CJ0oY1oR5SsJGW8fveTNhfhyTpYl2YV+0Pn+JPVbV4dTWjveycBIzxnp3n4dYcC+gO+a73DTUqOslWj0Ihf1PzqRH3JfU2m5fqpLZeef1k2k/+i7kn2JJY/0mCHaM0oEVpxiYZKfJ3N7eyeXgd/sUw2cLBa3s5bu9Lk9eevh/f2k2/QgAAA=="
   }
 }

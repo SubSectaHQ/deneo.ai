@@ -2,7 +2,7 @@ import { MotionContext, pulse } from '@/components/layout/Motion';
 import { useSearchParams } from 'react-router-dom';
 import { useContext, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, Maximize2, X } from 'lucide-react';
-import StudioSwitch from './StudioSwitch';
+import StudioSwitch, { viewOptions } from './StudioSwitch';
 import Shot from '@/components/ui/Shot';
 import { PROJECT_SHOTS } from '@/lib/projectShots';
 
@@ -15,7 +15,7 @@ export default function ProjectGallery({ project }) {
   const start = useRef(null);
   if (!shots.length) return null;
   const current = shots[index];
-  const studioIndex = shots.findIndex(s => s.kind === 'Studio');
+  const views = viewOptions(shots);
   const move = step => setIndex(n => (n + step + shots.length) % shots.length);
   function keys(e) {
     if (e.key === 'ArrowRight') move(1);
@@ -44,8 +44,8 @@ export default function ProjectGallery({ project }) {
     </div>}
   </div>;
   return <section className="gallery" aria-label={project.title + ' gallery'} onKeyDown={keys}>
-    {studioIndex > 0 && <StudioSwitch studio={current.kind === 'Studio'}
-      onSelect={studio => setIndex(studio ? studioIndex : 0)}/>}
+    {views.length > 0 && <StudioSwitch views={views} active={current.kind}
+      onSelect={kind => setIndex(shots.findIndex(shot => shot.kind === kind))}/>}
     <button className="preview" data-kind={current.kind} aria-label={'Enlarge ' + current.caption} onClick={() => dialog.current.showModal()} {...gestures}>
       <Shot key={current.name} name={current.name} alt={current.caption} eager objectPosition="center"/>
       <Maximize2/>
