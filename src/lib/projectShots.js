@@ -66,8 +66,13 @@ export const PROJECT_SHOTS = {
     },
     {
       "name": "xertos-tv",
-      "caption": "A class timetable sized for display on a gym TV.",
+      "caption": "A class timetable sized for display on a gym TV in the product demo.",
       "kind": "Gym display"
+    },
+    {
+      "name": "xertos-apple-tv",
+      "caption": "Connect a training-floor screen from the native Apple TV app.",
+      "kind": "Apple TV"
     }
   ],
   "ticketing-os": [

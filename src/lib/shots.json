@@ -322,5 +322,11 @@
     "width": 1707,
     "height": 1019,
     "lqip": "data:image/webp;base64,UklGRi4AAABXRUJQVlA4ICIAAABQAQCdASoQAAoAA4BaJZwABAAAAP7zrFkAIcpSaPcNkAAA"
+  },
+  "xertos-apple-tv": {
+    "src": "/shots/xertos-apple-tv.webp",
+    "width": 1440,
+    "height": 810,
+    "lqip": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAACwAQCdASoQAAkABABsJYgCdAD0FbUAAP7BzFZ/I9lvX1ot4aQE12dFCNX+AmEeVZmK4PYIPpp0JThpanZ1eAAA"
   }
 }

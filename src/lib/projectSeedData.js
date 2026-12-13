@@ -18,17 +18,17 @@ export const SEED_PROJECTS = [
   },
   {
     slug: 'xertos', title: 'XertOS', category: 'Gym operations',
-    url: 'https://www.xertos.io/', tags: ['Business software', 'Mobile apps'],
+    url: 'https://www.xertos.io/', tags: ['Business software', 'Mobile apps', 'Smart TV apps'],
     shortDesc: 'Gym software that connects the member app, staff console and screens on the training floor.',
     problem: 'A change to one class affects everyone from the member checking their phone to the coach running the session. Re-entering the same plan in several tools makes it easy to miss someone.',
     solution: 'Staff plan the week, manage memberships and check people in. Members see what they can book. The gym display puts the timetable or workout where the class can see it.',
     features: [
       ['Front desk', 'Staff can look up members, review the day’s sessions and manage check-ins from the same console.'],
       ['Member app', 'Members find a class, manage their bookings and check their passes from their phone.'],
-      ['Gym TV', 'The training floor gets a distance-readable view of the schedule and workout.'],
+      ['Smart TV apps', 'Apple TV and Android TV apps bring the schedule and workout onto the training floor.'],
     ],
     architecture: 'An API serves multiple gyms. Each gym has its own branding and membership rules, while the staff, member and TV interfaces share the same scheduling model.',
-    techStack: ['Next.js', 'TypeScript', 'PostgreSQL', 'Stripe Connect', 'SwiftUI', 'tvOS'],
+    techStack: ['Next.js', 'TypeScript', 'PostgreSQL', 'Stripe Connect', 'SwiftUI', 'tvOS', 'Android TV'],
   },
   {
     slug: 'emma-beyond-borders', title: 'Emma Beyond Borders', category: 'Travel & publishing',
