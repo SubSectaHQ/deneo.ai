@@ -8,6 +8,9 @@ import { cardPose, coastPosition, recordPoint, release, releaseSpeed, settle, wr
 
 const route = item => '/systems/' + item.project.slug + '?screen=' + item.screen.name;
 
+// These projects also have native Android phone apps. The pictured screens are iPhone captures.
+const CROSS_PLATFORM_APPS = new Set(['subsecta-arts', 'xertos', 'ticketing-os', 'caniscan']);
+
 export default function PhoneShowcase({ projects }) {
   const apps = projects.flatMap(project => {
     const screen = PROJECT_SHOTS[project.slug]?.find(s => s.kind === 'iPhone');
@@ -175,7 +178,7 @@ function Deck({ apps }) {
     }}>
     <div className="shell showcase-inner">
       <div className="showcase-copy">
-        <p className="eyebrow">Native iOS <i/> {current+1} of {count}</p>
+        <p className="eyebrow">{CROSS_PLATFORM_APPS.has(project.slug) ? 'Native iOS & Android' : 'Native iOS'} <i/> {current+1} of {count}</p>
         <span className="sr-only" aria-live="polite" aria-atomic="true">
           {apps[announced].project.title}, {announced+1} of {count}
         </span>
