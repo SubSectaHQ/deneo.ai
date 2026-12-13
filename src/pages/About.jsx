@@ -23,6 +23,7 @@ export default function About() {
         <h2>From the dance floor<br/>to the <em>front desk</em></h2>
         <div><p>I created and own <Link to="/systems/subsecta-arts">SubSecta</Link>, a music and arts community platform where artists and creatives can share their work, connect, collaborate and take part in events.</p>
         <p>I also founded <Link to="/systems/aftermath-events">Aftermath Raves</Link> in Brisbane. I know what it’s like to be answering messages, coordinating artists and trying to get everyone through the door on the same night.</p>
+        <p>I build connected websites, apps and the systems behind them, bringing more of a business’s operations together. That can reduce reliance on disconnected services while keeping useful integrations where they make sense.</p>
         <p>That experience shapes the questions I ask about any project. Who uses this on a busy day? What do they need in front of them? Where are they copying the same information twice?</p>
         <p>For a gym, that might mean turning one class plan into a member booking screen, a coach’s schedule and a workout on the TV. For a production crew, it might mean turning a quote into a list of gear to load.</p></div>
       </section>
