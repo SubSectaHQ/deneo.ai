@@ -5,7 +5,7 @@
  * block, the footer and the command menu — so changing it meant finding all four
  * and missing one. It is one constant now, and every surface reads it.
  */
-export const CONTACT_EMAIL = 'deneop24@gmail.com';
+export const CONTACT_EMAIL = 'hello@deneo.ai';
 
 /** `mailto:` with the subject and body pre-filled, so a fallback costs no retyping. */
 export function mailtoHref({ subject = undefined, body = undefined } = {}) {
