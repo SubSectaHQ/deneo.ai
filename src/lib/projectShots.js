@@ -13,6 +13,16 @@ export const PROJECT_SHOTS = {
       "kind": "Web"
     },
     {
+      "name": "subsecta-windows-events",
+      "caption": "Discover events and upcoming nights in the Windows desktop app.",
+      "kind": "Windows"
+    },
+    {
+      "name": "subsecta-windows-music",
+      "caption": "Explore releases and play tracks in the Windows desktop app.",
+      "kind": "Windows"
+    },
+    {
       "name": "subsecta-arts-ios-StudioGestures",
       "caption": "Stage Studio’s type and layout controls on a new draft.",
       "kind": "iPhone"

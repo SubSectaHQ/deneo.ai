@@ -3,16 +3,17 @@
 export const SEED_PROJECTS = [
   {
     slug: 'subsecta-arts', title: 'SubSecta', category: 'Creative community',
-    url: 'https://www.subsecta.co/', tags: ['Mobile apps', 'Websites', 'Events'],
+    url: 'https://www.subsecta.co/', tags: ['Mobile apps', 'Desktop apps', 'Websites', 'Events'],
     shortDesc: 'A home for artists to show their work, find collaborators and put on events.',
     problem: 'A photographer needs a gallery. A producer needs a player. A promoter needs a line-up, set times and a way to sell tickets. A single profile template would make at least two of them compromise.',
     solution: 'Each creator builds a Stage around their work. A fan can move from a mix to the artist behind it, open an upcoming event and find the other people on the bill.',
     features: [
       ['Stage Studio', 'Artists arrange photos, video, audio and links into a page they can share outside the app.'],
       ['Event stages', 'Promoters bring the poster, line-up, ticket links and competitions together on the event page.'],
+      ['Desktop', 'The Windows app brings SubSecta to a larger screen through Microsoft Store. A Mac app is in development.'],
       ['Community', 'A feed, chat rooms and direct messages give people a place to keep talking after a show.'],
     ],
-    architecture: 'The public web experience gives shared links a destination for people without the app. Native screens bring editing, messaging and discovery onto the phone.',
+    architecture: 'The public web experience gives shared links a destination for people without the app. Native apps bring editing, messaging and discovery to phones and desktop computers.',
     techStack: ['React', 'SwiftUI', 'Android', 'Supabase', 'LiveKit'],
   },
   {

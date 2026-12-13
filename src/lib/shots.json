@@ -310,5 +310,17 @@
     "width": 900,
     "height": 1957,
     "lqip": "data:image/webp;base64,UklGRtQAAABXRUJQVlA4IMgAAADwBACdASoQACMAPmUoj0WkIqEapABABkSzgGD2VOIb/khhwLY2cUvMK/805r5+P4AA/v5Y3+7B6cHUJIu8Vk2NW15CJ0oY1oR5SsJGW8fveTNhfhyTpYl2YV+0Pn+JPVbV4dTWjveycBIzxnp3n4dYcC+gO+a73DTUqOslWj0Ihf1PzqRH3JfU2m5fqpLZeef1k2k/+i7kn2JJY/0mCHaM0oEVpxiYZKfJ3N7eyeXgd/sUw2cLBa3s5bu9Lk9eevh/f2k2/QgAAA=="
+  },
+  "subsecta-windows-events": {
+    "src": "/shots/subsecta-windows-events.webp",
+    "width": 1707,
+    "height": 1019,
+    "lqip": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAACwAQCdASoQAAoAA4BaJQBdgCG8LuiAAP712kzV4+Hg9shzxlzF15c9PhCpi1wkWQC9DIWmUJFB7NZ7L47aSrtl3Zxo6KiwAAA="
+  },
+  "subsecta-windows-music": {
+    "src": "/shots/subsecta-windows-music.webp",
+    "width": 1707,
+    "height": 1019,
+    "lqip": "data:image/webp;base64,UklGRi4AAABXRUJQVlA4ICIAAABQAQCdASoQAAoAA4BaJZwABAAAAP7zrFkAIcpSaPcNkAAA"
   }
 }

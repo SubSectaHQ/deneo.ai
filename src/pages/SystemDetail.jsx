@@ -45,6 +45,7 @@ export default function SystemDetail() {
               onClick={() => trackCtaClick('/systems/' + slug, project.url)}>
               {slug === 'aftermath-events' ? 'View event' : 'Visit website'} <ArrowUpRight/>
             </a>}
+          {slug === 'subsecta-arts' && <p><a className="plain-link" href="https://apps.microsoft.com/detail/9N0ML9R7K795" target="_blank" rel="noopener noreferrer" onClick={() => trackCtaClick('/systems/' + slug, 'https://apps.microsoft.com/detail/9N0ML9R7K795')}>SubSecta on Microsoft Store <ArrowUpRight aria-hidden="true"/></a></p>}
         </div>
         <ProjectGallery key={slug} project={project}/>
       </div>
