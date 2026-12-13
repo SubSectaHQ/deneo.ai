@@ -15,8 +15,11 @@
 .portfolio .hero-section {position:relative;isolation:isolate;background:radial-gradient(ellipse 43% 68% at 75% 50%,#004b8034,transparent)}
 .hero-section:before,.phone-show:before,.study:before {content:'';inset:0;position:absolute;z-index:-1;pointer-events:none;background:radial-gradient(#addefe2e .8px,transparent 1px) center / 18px 18px;mask-image:radial-gradient(ellipse 45% 72% at 73% 52%,#000,transparent)}
 .portfolio .hero-inner {min-height:clamp(590px,48vw,750px);padding-block:clamp(58px,5.7vw,92px)}
-.portfolio .intro h1 {font-size:min(6.8vw,105px);line-height:.98;margin:28px 0 24px;font-weight:590;letter-spacing:-.072em}
-.portfolio .intro h1 em {display:inline-block;font-weight:680;font-variation-settings:"wdth" 106;letter-spacing:-.071em;color:var(--signal)}
+@font-face {font-family:"Barlow Condensed";font-style:normal;font-weight:600;font-display:swap;src:url("/fonts/BarlowCondensed-Semibold.woff2") format("woff2")}
+.portfolio .intro h1 {font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-size:clamp(78px,8.7vw,134px);line-height:.90;margin:29px 0 28px;font-weight:600;letter-spacing:-.012em;text-transform:uppercase;color:var(--ink)}
+.portfolio .intro h1 .line {color:inherit}
+.portfolio .intro h1 .line:last-child {margin-left:clamp(0px,2.5vw,38px)}
+
 .portfolio .intro .eyebrow:before {display:none}
 .intro .eyebrow {font-size:11px;letter-spacing:.09em;gap:11px;color:#cbd9e0}
 .intro .eyebrow time {color:#97acbc;font-variant-numeric:tabular-nums}
@@ -88,7 +91,7 @@
 @media(min-width:768px) and (max-width:1020px){
  .portfolio .shell {padding-inline:4vw}
  .portfolio .main-nav {gap:22px}
- .portfolio .intro h1 {font-size:7vw}
+ .portfolio .intro h1 {font-size:9.2vw}
  .portfolio .hero-inner {min-height:500px}
  .portfolio .sculpture {width:52%;right:0}
  .intro .eyebrow {font-size:9px;gap:6px}
@@ -108,7 +111,8 @@
  .portfolio .main-nav {display:none}
  .portfolio .cta.small {min-height:38px;padding-inline:11px;font-size:13px}
  .portfolio .hero-inner {min-height:0;padding-block:39px 10px}
- .portfolio .intro h1 {font-size:clamp(39px,12.18vw,78px);margin:20px 0 16px}
+ .portfolio .intro h1 {font-size:clamp(61px,16.4vw,108px);line-height:.91;letter-spacing:-.015em;margin:22px 0 20px}
+ .portfolio .intro h1 .line:last-child {margin-left:7vw}
  .portfolio .intro .lede-copy {font-size:clamp(16px,4.3vw,20px);max-width:29em}
  .intro .eyebrow {font-size:clamp(8px,2.36vw,11px);gap:7px;letter-spacing:.055em}
  .portfolio .intro .actions {gap:6vw;margin-top:22px}

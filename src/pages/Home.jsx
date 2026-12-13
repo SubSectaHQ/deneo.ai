@@ -17,7 +17,7 @@ export default function Home() {
       <div className="shell hero-inner">
         <div className="intro">
           <p className="eyebrow"><i/> Independent developer <span className="divider"/> Brisbane, AU <BrisbaneTime/></p>
-          <h1><span className="line">Websites, apps</span>{' '}<span className="line">&amp; the systems</span>{' '}<span className="line"><em>behind them.</em></span></h1>
+          <h1><span className="line">Web, apps</span>{' '}<span className="line">&amp; business</span>{' '}<span className="line">systems.</span></h1>
           <p className="lede-copy">I’m Dene, a Brisbane web and app developer. I build websites, mobile apps and business software, including SMS and email automation and custom AI integrations.</p>
           <div className="actions">
             <a className="cta" href="#work" onClick={event => {
