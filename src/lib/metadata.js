@@ -44,7 +44,7 @@ export function metadata(path, project = SEED_PROJECTS.find(p=>'/systems/'+p.slu
   if (!type) return {title, description, robots:'noindex, follow'};
   const url = SITE_URL+path;
   const cover = heroShot(project?.slug ?? service?.projects[0]);
-  const image = cover ? SITE_URL+'/shots/'+cover.name+'.webp' : SITE_URL+'/og.png?v=wordmark1';
+  const image = cover ? SITE_URL+'/shots/'+cover.name+'.webp' : SITE_URL+'/og.png?v=icon20261214';
   const page = {
     '@type':type, '@id':url+'#page', name:title, url, description, inLanguage:'en-AU',
     isPartOf:site, image, ...(path==='/about'?{mainEntity:person}:{}),
@@ -52,7 +52,7 @@ export function metadata(path, project = SEED_PROJECTS.find(p=>'/systems/'+p.slu
   /** @type {Array<Record<string, unknown>>} */
   const graph = [
     { ...org,'@type':'Organization',name:SITE_NAME,url:SITE_URL+'/',email:CONTACT_EMAIL,
-      logo:SITE_URL+'/icon-512.png?v=wordmark1',areaServed:{'@type':'Country',name:'Australia'},founder:person },
+      logo:SITE_URL+'/icon-512.png?v=icon20261214',areaServed:{'@type':'Country',name:'Australia'},founder:person },
     { ...person,'@type':'Person',name:'Dene',url:SITE_URL+'/about',jobTitle:'Independent software developer',workLocation:city },
     { ...site,'@type':'WebSite',name:SITE_NAME,url:SITE_URL+'/',publisher:org,inLanguage:'en-AU' },
     page,
