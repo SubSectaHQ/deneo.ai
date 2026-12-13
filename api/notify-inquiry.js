@@ -79,7 +79,7 @@ export default async function handler(req, res) {
           `</p>` +
           `<p style="margin:0 0 2px"><a href="mailto:${esc(email)}">${esc(email)}</a></p>` +
           `<p style="margin:0 0 18px;color:#666">${esc(type)}</p>` +
-          `<div style="white-space:pre-wrap;border-left:3px solid #FF4D1C;padding-left:14px">${esc(brief)}</div>` +
+          `<div style="white-space:pre-wrap;border-left:3px solid #14ccff;padding-left:14px">${esc(brief)}</div>` +
           `</div>`,
       }),
     });

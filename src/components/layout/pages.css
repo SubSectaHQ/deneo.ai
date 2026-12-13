@@ -2,9 +2,9 @@
 .portfolio .page-head h1 {line-height:1;letter-spacing:-.072em;font-weight:570}
 .catalogue .page-head {padding-block:62px 28px}
 .catalogue .page-head h1 {margin:15px 0 0}
-.view-mode {padding:4px;border:var(--stroke);border-radius:99px;gap:1px;align-self:end;background:#151513}
+.view-mode {padding:4px;border:var(--stroke);border-radius:99px;gap:1px;align-self:end;background:#11171c}
 .view-mode button {display:grid;place-items:center;border-radius:50%;width:44px;height:44px;transition:.25s}
-.view-mode button[aria-pressed=true] {background:#faf7f0;color:var(--ground)}
+.view-mode button[aria-pressed=true] {background:#edf6fd;color:var(--ground)}
 .view-mode button[aria-pressed=false]:hover {color:var(--signal)}
 .work-index {display:grid;grid-template-columns:1.2fr 1fr;gap:6%;align-items:start}
 .index-art {position:sticky;top:115px;display:block}
@@ -28,9 +28,9 @@
  .project-link[data-wide=true] p {align-self:start}
 }
 .portfolio .study {position:relative;isolation:isolate}
-.portfolio .study:after {content:'';position:absolute;inset:0 0 auto;height:min(74vw,1050px);z-index:-2;background:radial-gradient(ellipse 48% 55% at 71% 35%,rgb(var(--tint,255 115 55)/.26),transparent)}
+.portfolio .study:after {content:'';position:absolute;inset:0 0 auto;height:min(74vw,1050px);z-index:-2;background:radial-gradient(ellipse 48% 55% at 71% 35%,rgb(var(--tint,20 204 255)/.26),transparent)}
 .portfolio .study:before {bottom:auto;height:min(65vw,960px)}
-.study-path span {color:#ffc399}
+.study-path span {color:#84defb}
 .portfolio .study h1 {font-size:clamp(38px,4.28vw,68px);letter-spacing:-.065em;line-height:1.02}
 .portfolio .study-lead {grid-template-columns:minmax(0,39fr) minmax(0,61fr);gap:4%}
 .portfolio .gallery .preview {border-radius:14px;box-shadow:0 12px 44px #0005;isolation:isolate}
@@ -40,13 +40,13 @@
 .portfolio .gallery .thumbs {gap:8px}
 .portfolio .gallery .thumbs button {width:clamp(50px,4.8vw,74px);border-radius:7px}
 .filmstrip {flex-wrap:wrap}
-.copy {color:#c2bfb7;font-size:14px;gap:7px;min-height:44px;white-space:nowrap;justify-content:center}
+.copy {color:#b7c5ce;font-size:14px;gap:7px;min-height:44px;white-space:nowrap;justify-content:center}
 .copy:hover {color:var(--signal-hi)}
 .copy-value {max-width:100%;min-width:0;width:150px;font-size:16px;padding:6px;background:var(--ground-inset);border:var(--stroke);border-radius:6px}
 .portfolio .feature-list {counter-reset:feature;gap:18px}
 .portfolio .feature-list > div {padding:clamp(24px,2.5vw,44px);background:linear-gradient(145deg,#ffffff09,#ffffff02);border:var(--stroke);border-radius:16px;transition:background .32s,border-color .32s}
-.portfolio .feature-list > div:hover {border-color:rgb(var(--tint,255 115 55)/.55);background:rgb(var(--tint,255 115 55)/.08)}
-.feature-list .eyebrow {color:#ffa67c;margin-bottom:42px}
+.portfolio .feature-list > div:hover {border-color:rgb(var(--tint,20 204 255)/.55);background:rgb(var(--tint,20 204 255)/.08)}
+.feature-list .eyebrow {color:#5bdcff;margin-bottom:42px}
 .portfolio .next-case {display:flex;align-items:center;justify-content:space-between;gap:20px;padding:32px 0;border-bottom:var(--stroke)}
 .next-case img {width:23%;max-width:230px;border-radius:9px;transition:transform .5s var(--glide)}
 .portfolio .next-case strong {font-size:clamp(30px,4vw,64px);line-height:1.04;letter-spacing:-.064em;overflow-wrap:anywhere}
@@ -55,7 +55,7 @@
 .about-intro {display:grid;align-items:center;grid-template-columns:42% 53%;gap:5%;padding-block:72px}
 .about-intro .page-head {padding:0}
 .about-intro .plain-link {margin-top:22px;color:var(--signal-hi)}
-.portrait {display:block;border-radius:22px;position:relative;aspect-ratio:1.35;overflow:hidden;background:radial-gradient(ellipse at 30% 0,#9d4629,transparent),#1b0e0e;border:var(--stroke)}
+.portrait {display:block;border-radius:22px;position:relative;aspect-ratio:1.35;overflow:hidden;background:radial-gradient(ellipse at 30% 0,#74333d,transparent),#160c13;border:var(--stroke)}
 .portrait img {width:83%;position:absolute;left:5%;top:12%;transform:rotate(-6deg);border-radius:10px;box-shadow:0 16px 42px #0007;transition:transform .7s var(--glide)}
 .portrait img+img {width:26%;inset:auto 7% 10% auto;transform:rotate(9deg);border-radius:16%/7%;border:3px solid #151515;outline:1px solid #fff4}
 .portrait .eyebrow {position:absolute;bottom:6%;left:6%;font-size:clamp(8px,.79vw,13px);gap:6px}
@@ -65,18 +65,18 @@
 .enquiry .threads {position:relative;width:116%;right:18%;height:240px;margin-top:12px;opacity:.74;mask-image:linear-gradient(90deg,transparent,#000 28%,#000 67%,transparent)}
 .email-row {flex-wrap:wrap;justify-content:flex-start;gap:4px 20px;margin-top:22px}
 .email-row .plain-link {margin:0}
-.enquiry>section {background:linear-gradient(140deg,#181817,#10100f);border-radius:23px;border:var(--stroke);padding:clamp(24px,3vw,48px)}
+.enquiry>section {background:linear-gradient(140deg,#101921,#090e13);border-radius:23px;border:var(--stroke);padding:clamp(24px,3vw,48px)}
 .portfolio .enquiry .display-sub {font-size:clamp(31px,3vw,52px);line-height:1;letter-spacing:-.06em;font-weight:570}
 .brief-form {margin-top:22px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px}
 .brief-form>div {display:block;border:0;grid-column:1/-1;padding-block:10px}
 .brief-form>div>.folio {display:none}
 .brief-form>div:nth-child(-n+2) {grid-column:span 1}
-.brief-form .folio {font-size:11px;color:#d4d1c8;letter-spacing:.06em}
-.portfolio .brief-form input:not([type=radio]),.portfolio .brief-form textarea {border-radius:10px;background:#090908;padding:13px 15px}
+.brief-form .folio {font-size:11px;color:#cbd8e0;letter-spacing:.06em}
+.portfolio .brief-form input:not([type=radio]),.portfolio .brief-form textarea {border-radius:10px;background:#050a0e;padding:13px 15px}
 .type-options {display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
-.portfolio .type-options label {border:var(--stroke);padding:12px;align-items:center;background:#11110f;border-radius:10px}
+.portfolio .type-options label {border:var(--stroke);padding:12px;align-items:center;background:#0b1219;border-radius:10px}
 .type-options label span[aria-hidden=true] {margin-top:0;border-radius:50%}
-.brief-form .small-print {font-size:14px;line-height:1.45;color:#b1aea9;margin-top:5px}
+.brief-form .small-print {font-size:14px;line-height:1.45;color:#a8bac4;margin-top:5px}
 .brief-form .cta {width:100%}
 .portfolio .brief-form>div:last-child .small-print {display:none}
 @media(max-width:980px){
@@ -106,7 +106,7 @@
  .portfolio .study {padding-top:14px}
  .portfolio .study h1 {font-size:clamp(32px,9.85vw,61px)}
  .portfolio .study-lead {padding-top:16px}
- .portfolio .study:after {height:870px;background:radial-gradient(ellipse 75% 45% at 70% 60%,rgb(var(--tint,255 115 55)/.3),transparent)}
+ .portfolio .study:after {height:870px;background:radial-gradient(ellipse 75% 45% at 70% 60%,rgb(var(--tint,20 204 255)/.3),transparent)}
  .portfolio .feature-list {gap:12px}
  .portfolio .feature-list>div {padding:22px}
  .portfolio .feature-list .eyebrow {margin-bottom:16px}
@@ -132,6 +132,6 @@
 @media(min-width:768px){
  .portfolio .spin-hint {left:auto;right:calc(10% + 58px);translate:0 50%}
  .portfolio .sculpture {width:51%;right:2%}
- .portfolio .spin-hint {background:#0a0a09b5;padding:6px 8px;border-radius:30px}
+ .portfolio .spin-hint {background:#06090db5;padding:6px 8px;border-radius:30px}
 }
 @media(max-width:365px){.view-mode button {width:34px;height:36px}.catalogue .page-head h1 {font-size:10vw}}

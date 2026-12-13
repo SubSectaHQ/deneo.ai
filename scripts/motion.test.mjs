@@ -12,7 +12,7 @@ function frame(time) {
   return ribs;
 }
 
-test('copper sculpture flows through a closed loop', () => {
+test('cyan sculpture flows through a closed loop', () => {
   const start = frame(0);
   assert.ok(start.length > 0);
   assert.notDeepEqual(start, frame(PERIOD / 4));

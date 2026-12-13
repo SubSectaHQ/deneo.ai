@@ -34,8 +34,8 @@ export function Threads() {
   const id = useId().replace(/:/g,'');
   return <svg viewBox="0 0 900 400" className="threads" fill="none" aria-hidden="true" preserveAspectRatio="none">
     <defs><linearGradient id={id}>
-      <stop stopColor="#f73a06" stopOpacity="0"/><stop offset=".46" stopColor="#ff5d16"/>
-      <stop offset=".72" stopColor="#ffbf89"/><stop offset="1" stopColor="#ee4711" stopOpacity=".32"/>
+      <stop stopColor="#007cff" stopOpacity="0"/><stop offset=".46" stopColor="#00c3ff"/>
+      <stop offset=".72" stopColor="#9df7ff"/><stop offset="1" stopColor="#0080ff" stopOpacity=".32"/>
     </linearGradient></defs>
     <g stroke={'url(#'+id+')'} strokeWidth="1">
       {Array.from({length:65}, (_,i) =>
