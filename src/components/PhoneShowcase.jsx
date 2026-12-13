@@ -4,7 +4,7 @@ import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
 import { PROJECT_SHOTS } from '@/lib/projectShots';
 import { MotionContext, pulse } from './layout/Motion';
 import Shot from './ui/Shot';
-import { cardPose, settle, snapTarget, wrap } from './phoneMotion';
+import { cardPose, coastPosition, recordPoint, release, releaseSpeed, settle, wrap } from './phoneMotion';
 
 const route = item => '/systems/' + item.project.slug + '?screen=' + item.screen.name;
 
@@ -27,12 +27,19 @@ function Deck({ apps }) {
   const drag = useRef(null);
   const blockTap = useRef(false);
   const compact = useRef(false);
+  const front = useRef(0);
+  const [announced, setAnnounced] = useState(0);
   const {project, screen} = apps[current];
 
   // The same six links stay mounted, including the one behind the fan.
-  // Only composited properties change as the finger moves.
+  // Update the title, links and indicator only when the centre changes.
   function paint(value) {
     position.current = value;
+    const index = wrap(Math.round(value), count);
+    if (index !== front.current) {
+      front.current = index;
+      setCurrent(index);
+    }
     const cards = deck.current.children;
     for (let i=0; i<count; i++) {
       const pose = cardPose(i, value, count, compact.current);
@@ -45,6 +52,18 @@ function Deck({ apps }) {
     }
   }
 
+  function stop() {
+    cancelAnimationFrame(frame.current);
+    frame.current = 0;
+  }
+
+  function rest(index) {
+    stop();
+    paint(index);
+    goal.current = index;
+    setAnnounced(wrap(index, count));
+  }
+
   useLayoutEffect(() => {
     const mq = window.matchMedia('(max-width:767px)');
     function layout() {
@@ -53,109 +72,120 @@ function Deck({ apps }) {
     }
     layout();
     mq.addEventListener('change', layout);
-    if (!moving && !drag.current) paint(goal.current);
+    if (!moving && !drag.current) rest(Math.round(position.current));
     return () => {
       mq.removeEventListener('change', layout);
-      cancelAnimationFrame(frame.current);
+      stop();
     };
   }, [moving, count]);
 
-  function go(next, speed=0) {
-    cancelAnimationFrame(frame.current);
+  function go(next, duration=0) {
+    stop();
     goal.current = next;
-    setCurrent(wrap(next, count));
-    if (!moving || Math.abs(next - position.current) < .001) {
-      paint(next);
+    const from = position.current;
+    if (!moving || Math.abs(next - from) < .001) {
+      rest(next);
       return;
     }
-    let last = performance.now();
-    let velocity = Math.max(-5, Math.min(5, speed));
+    const startTime = performance.now();
     const step = now => {
-      const dt = Math.max(0, Math.min(.05, (now - last) / 1000));
-      last = now;
-      const sample = settle(position.current, velocity, next, dt);
-      velocity = sample.speed;
-      if (Math.abs(next - sample.position) < .001 && Math.abs(velocity) < .02) {
-        paint(next);
+      const elapsed = Math.max(0, (now - startTime) / 1000);
+      const value = duration
+        ? coastPosition(from, next, elapsed, duration)
+        : settle(from, 0, next, elapsed).position;
+      if (Math.abs(next - value) < .001) {
+        rest(next);
         return;
       }
-      paint(sample.position);
+      paint(value);
       frame.current = requestAnimationFrame(step);
     };
     frame.current = requestAnimationFrame(step);
   }
 
   function select(i) {
-    const distance = wrap(i - goal.current + Math.floor(count/2), count) - Math.floor(count/2);
-    go(goal.current + distance);
+    const base = Math.round(position.current);
+    const distance = wrap(i - base + Math.floor(count/2), count) - Math.floor(count/2);
+    go(base + distance);
+  }
+
+  function advance(direction) {
+    // During a throw the projected destination can be a full turn away.
+    const base = Math.abs(goal.current - position.current) > 1
+      ? Math.round(position.current) : goal.current;
+    go(base + direction);
   }
 
   function start(e) {
-    if (!e.isPrimary || e.button !== 0) return;
-    blockTap.current = false;
-    drag.current = {id:e.pointerId, x:e.clientX, y:e.clientY, lastX:e.clientX, time:e.timeStamp,
-      speed:0, origin:position.current, locked:false, width:deck.current.firstElementChild.offsetWidth};
+    if (!e.isPrimary || e.button !== 0 || drag.current) return;
+    const caught = Boolean(frame.current);
+    stop();
+    blockTap.current = caught;
+    const points = [];
+    recordPoint(points, e.clientX, e.timeStamp);
+    drag.current = {id:e.pointerId, x:e.clientX, y:e.clientY, points, caught,
+      origin:position.current, locked:false, stride:deck.current.firstElementChild.offsetWidth * 1.25};
+    if (e.pointerType === 'mouse') e.target.setPointerCapture(e.pointerId);
   }
 
   function track(e) {
     const d = drag.current;
-    if (!d || d.id !== e.pointerId || !d.width) return;
+    if (!d || d.id !== e.pointerId || !d.stride) return;
     const dx = d.x - e.clientX;
     const dy = d.y - e.clientY;
+    recordPoint(d.points, e.clientX, e.timeStamp);
     if (!d.locked) {
       if (Math.max(Math.abs(dx),Math.abs(dy)) < 6) return;
-      if (Math.abs(dy) > Math.abs(dx)) { drag.current = null; return; }
+      if (Math.abs(dy) > Math.abs(dx)) {
+        finish(e, true);
+        return;
+      }
       d.locked = true;
       blockTap.current = true;
-      cancelAnimationFrame(frame.current);
-      d.origin = position.current;
       e.currentTarget.setPointerCapture(e.pointerId);
       e.currentTarget.dataset.dragging = 'true';
     }
-    const elapsed = e.timeStamp - d.time;
-    if (elapsed > 0) {
-      const v = (d.lastX - e.clientX) * 1000 / (d.width * Math.max(8,elapsed));
-      d.speed += (v - d.speed) * (1 - Math.exp(-elapsed/35));
-    }
-    d.lastX = e.clientX;
-    d.time = e.timeStamp;
-    const offset = dx / d.width;
-    const distance = Math.abs(offset);
-    const eased = distance <= 1 ? distance : 1 + .09 * Math.tanh((distance - 1) * 6);
-    paint(d.origin + Math.sign(offset)*eased);
+    paint(d.origin + dx / d.stride);
   }
 
   function finish(e, cancelled=false) {
     const d = drag.current;
     if (!d || d.id !== e.pointerId) return;
     drag.current = null;
-    if (!d.locked) return;
     delete e.currentTarget.dataset.dragging;
-    const velocity = e.timeStamp - d.time > 80 ? 0 : d.speed;
-    const next = cancelled ? goal.current : snapTarget(position.current, d.origin, velocity, d.x - e.clientX);
-    if (tactile && next !== goal.current) pulse();
-    go(next, cancelled ? 0 : velocity);
+    if (!d.locked || cancelled) {
+      if (d.caught || d.locked) go(Math.round(position.current));
+      return;
+    }
+    recordPoint(d.points, e.clientX, e.timeStamp);
+    const travel = (d.x - e.clientX) / d.stride;
+    paint(d.origin + travel);
+    const velocity = releaseSpeed(d.points, d.stride);
+    const {target, duration} = release(position.current, velocity, travel, moving);
+    if (tactile && target !== Math.round(d.origin)) pulse();
+    go(target, duration);
   }
 
   return <section aria-label="Native app showcase" aria-roledescription="carousel" className="phone-show" data-brand={project.slug}
     onKeyDown={e => {
       if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
         e.preventDefault();
-        go(goal.current + (e.key === 'ArrowLeft' ? -1 : 1));
+        advance(e.key === 'ArrowLeft' ? -1 : 1);
       }
     }}>
     <div className="shell showcase-inner">
       <div className="showcase-copy">
         <p className="eyebrow">Native iOS <i/> {current+1} of {count}</p>
-        <div aria-live="polite" aria-atomic="true">
-          <div className="showcase-caption" key={project.slug}>
-            <h2>{project.title}</h2>
-            <p>{screen.caption}</p>
-          </div>
+        <span className="sr-only" aria-live="polite" aria-atomic="true">
+          {apps[announced].project.title}, {announced+1} of {count}
+        </span>
+        <div className="showcase-caption">
+          <h2>{project.title}</h2>
+          <p>{screen.caption}</p>
         </div>
         <div className="arrows">
-          <button aria-label="Previous app" onClick={() => go(goal.current-1)}><ArrowLeft /></button>
-          <button aria-label="Next app" onClick={() => go(goal.current+1)}><ArrowRight /></button>
+          <button aria-label="Previous app" onClick={() => advance(-1)}><ArrowLeft /></button>
+          <button aria-label="Next app" onClick={() => advance(1)}><ArrowRight /></button>
           <Link className="plain-link" to={route(apps[current])}>View project <ArrowUpRight/></Link>
         </div>
         <div className="phone-tabs" role="group" aria-label="Select app">

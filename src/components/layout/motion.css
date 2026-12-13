@@ -78,8 +78,6 @@
   content:""; width:18px; height:18px; border-radius:50%; border:2px solid; border-right-color:transparent;
 }
 
-@keyframes caption-in { from { opacity:.15; transform:translateY(4px) } }
-[data-motion=on] .showcase-caption { animation:caption-in .2s ease-out }
 @property --app-glow { syntax:'<color>'; inherits:false; initial-value:transparent; }
 
 /* A five-phone fan with a native screen in the foreground. */
@@ -100,11 +98,11 @@
 .show-phone {
   grid-area:1/1; width:34%; max-width:245px; aspect-ratio:900/1955; position:relative;
   border:3px solid #171717; border-radius:16% / 7.6%; box-shadow:0 0 0 1px #627884,0 18px 34px #0008;
-  background:#06090d; backface-visibility:hidden; will-change:transform;
+  background:#06090d; backface-visibility:hidden; will-change:transform,opacity;
 }
 .show-phone a,.show-phone img { display:block; width:100%; height:100%; border-radius:inherit; -webkit-user-drag:none; }
 .show-phone img { pointer-events:none; }
-.show-phone span { position:absolute; inset:0; border-radius:inherit; background:#000; pointer-events:none; }
+.show-phone span { will-change:opacity; position:absolute; inset:0; border-radius:inherit; background:#000; pointer-events:none; }
 .phone-deck[data-dragging] a,.phone-deck[data-dragging] { cursor:grabbing; }
 .show-phone a:focus-visible { outline-offset:5px; }
 .phone-show + .invite { border:0; margin-top:0; }
