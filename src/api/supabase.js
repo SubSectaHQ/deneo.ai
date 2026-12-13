@@ -55,7 +55,7 @@ function withTimeout(signal, ms) {
 }
 
 /** GET a table. `query` is a PostgREST query string, e.g. `select=*&order=sort_order`. */
-export async function select(table, query = 'select=*', { signal } = {}) {
+export async function select(table, query = 'select=*', { signal = undefined } = {}) {
   if (!isConfigured) throw new Error('supabase-not-configured');
   const timed = withTimeout(signal, READ_TIMEOUT_MS);
   try {
@@ -83,8 +83,7 @@ export async function insert(table, rows, { returning = 'representation' } = {})
       /* response had no JSON body */
     }
     const err = new Error(`supabase insert ${table} failed: ${res.status} ${detail}`);
-    err.status = res.status;
-    throw err;
+    throw Object.assign(err, { status: res.status });
   }
   return returning === 'minimal' ? null : res.json();
 }

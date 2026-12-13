@@ -1,3 +1,4 @@
+/// <reference types="vite/client" />
 import { useState } from 'react';
 import SHOTS from '@/lib/shots.json';
 
@@ -10,9 +11,7 @@ import SHOTS from '@/lib/shots.json';
  * an inline blurred placeholder, so the slot is the right shape immediately and
  * fills in progressively.
  *
- * @param {string} name   Key into shots.json (the filename stem).
- * @param {string} alt    Required. These carry real information about the work.
- * @param {boolean} eager Set for the one screenshot above the fold.
+ * @param {{ name: string, alt: string, eager?: boolean, objectPosition?: string, className?: string }} props
  */
 export default function Shot({ name, alt, className = '', objectPosition = 'top', eager = false }) {
   const shot = SHOTS[name];
@@ -31,7 +30,6 @@ export default function Shot({ name, alt, className = '', objectPosition = 'top'
       height={shot.height}
       loading={eager ? 'eager' : 'lazy'}
       decoding={eager ? 'sync' : 'async'}
-      fetchPriority={eager ? 'high' : 'auto'}
       onLoad={() => setLoaded(true)}
       className={`${className} ${loaded ? '' : 'blur-[6px]'} transition-[filter] duration-500 motion-reduce:transition-none`}
       style={{

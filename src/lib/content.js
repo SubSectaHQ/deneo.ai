@@ -3,7 +3,7 @@
  *
  * The portfolio must render correctly with no backend at all — the seed data in
  * projectSeedData.js is the source of truth for shape and the guaranteed floor
- * for content. Supabase, when configured, supplies the live copy on top.
+ * for content. Reviewed case studies own their slugs. Supabase can publish additional projects.
  *
  * Callers get camelCase project objects either way, so no component needs to
  * know which path served the request.
@@ -51,21 +51,23 @@ export const seedProjects = () => [...SEED_PROJECTS].sort(bySortOrder);
  * All published projects, ordered. Falls back to seed content on any failure so
  * the page never renders empty.
  */
-export async function fetchProjects({ signal } = {}) {
+export async function fetchProjects({ signal = undefined } = {}) {
   if (!isConfigured) return seedProjects();
   try {
     const rows = await select('projects', `select=${PROJECT_COLUMNS}&order=sort_order.asc`, { signal });
     if (!Array.isArray(rows) || rows.length === 0) return seedProjects();
-    return rows.map(fromRow).sort(bySortOrder);
+    const reviewed = seedProjects();
+    const known = new Set(reviewed.map(p => p.slug));
+    return [...reviewed, ...rows.filter(r => !known.has(r.slug)).map(fromRow).sort(bySortOrder)];
   } catch {
     return seedProjects();
   }
 }
 
 /** One project by slug, or null if it genuinely does not exist. */
-export async function fetchProject(slug, { signal } = {}) {
+export async function fetchProject(slug, { signal = undefined } = {}) {
   const seed = SEED_PROJECTS.find((p) => p.slug === slug) ?? null;
-  if (!isConfigured) return seed;
+  if (seed || !isConfigured) return seed;
   try {
     const rows = await select(
       'projects',
@@ -133,7 +135,7 @@ export async function submitInquiry({ name, email, organisation, projectType, br
 const ALLOWED_EVENTS = ['page_view', 'project_view', 'contact_start', 'contact_submit', 'outbound_click'];
 
 /** Record an analytics event. Never throws, never blocks. */
-export function track(eventType, page, { projectSlug, target } = {}) {
+export function track(eventType, page, { projectSlug = undefined, target = undefined } = {}) {
   if (!ALLOWED_EVENTS.includes(eventType)) return;
   if (typeof page !== 'string' || !page.startsWith('/') || page.length > 256) return;
 

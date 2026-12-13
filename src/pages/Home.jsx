@@ -1,47 +1,40 @@
-import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { ArrowDown, ArrowUpRight, ArrowRight } from 'lucide-react';
 import GlobalLayout from '@/components/layout/GlobalLayout';
-import HeroSectionNew from '@/components/hero/HeroSectionNew';
-import Register from '@/components/register/Register';
-import HowItBroke from '@/components/sections/HowItBroke';
-import PremiumCTASection from '@/components/sections/PremiumCTASection';
-import { fetchProjects, seedProjects, trackPageView } from '@/lib/content';
+import { Enquire, WorkGrid, usePortfolio } from '@/components/Portfolio';
 import { useSeo, personJsonLd } from '@/lib/seo';
+import Sculpture from '@/components/hero/Sculpture';
 
-/**
- * The index.
- *
- * Four sections, in this order, and nothing else: the masthead, the register of
- * work, the evidence, the way to get in touch. The previous home page ran seven
- * sections across 8,578px, and five of them restated the same claim in a
- * different card layout.
- *
- * Projects are seeded synchronously from local data and then replaced if the
- * backend answers, so the register is complete in the first paint rather than
- * popping in — it is the primary navigation and must never be empty.
- */
 export default function Home() {
-  const [projects, setProjects] = useState(seedProjects);
-
+  const projects = usePortfolio('/');
   useSeo({
-    description:
-      'Seven software systems built solo — event ticketing, door access control, fitness and community platforms — six of them live on their own domains, each written up with the engineering problems named.',
-    path: '/',
-    jsonLd: personJsonLd,
+    title: 'Websites, apps and business software in Brisbane',
+    description: 'Independent Brisbane developer building websites, mobile apps and business systems for event organisers, gyms, studios and creative communities.',
+    path: '/', jsonLd: personJsonLd,
   });
-
-  useEffect(() => {
-    trackPageView('/');
-    const controller = new AbortController();
-    fetchProjects({ signal: controller.signal }).then(setProjects).catch(() => {});
-    return () => controller.abort();
-  }, []);
-
-  return (
-    <GlobalLayout>
-      <HeroSectionNew projects={projects} />
-      <Register projects={projects} />
-      <HowItBroke projects={projects} />
-      <PremiumCTASection />
-    </GlobalLayout>
-  );
+  return <GlobalLayout>
+    <section className="hero-section">
+      <div className="shell hero-inner">
+        <div className="intro">
+          <p className="eyebrow">Independent developer <i/> Brisbane, AU</p>
+          <h1>Websites, apps<br/>&amp; the systems<br/>behind them<span>.</span></h1>
+          <p className="lede-copy">I’m Dene. I build the parts your customers see and the tools your team uses to run the business.</p>
+          <div className="actions">
+            <a className="cta" href="#work">Explore work <ArrowDown aria-hidden="true"/></a>
+            <Link to="/about" className="plain-link">About me <ArrowUpRight aria-hidden="true"/></Link>
+          </div>
+        </div>
+        <Sculpture />
+      </div>
+    </section>
+    <section id="work" className="shell work">
+      <div className="section-top">
+        <h2>Selected work</h2>
+        <Link className="plain-link" to="/systems">All projects ({projects.length}) <ArrowRight aria-hidden="true" /></Link>
+      </div>
+      <WorkGrid projects={projects.slice(0, 6)} />
+      <Link className="outline-link" to="/systems">View all {projects.length} projects <ArrowRight aria-hidden="true"/></Link>
+    </section>
+    <Enquire />
+  </GlobalLayout>;
 }

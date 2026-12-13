@@ -1,3 +1,5 @@
+> Historical design notes for the original site. See [Portfolio maintenance](docs/portfolio-refresh.md) for the current public pages and capture process.
+
 # DENEO.AI — "The Register"
 
 The design system this site is actually built on. If this document and the code

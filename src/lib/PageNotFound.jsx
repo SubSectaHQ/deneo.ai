@@ -30,8 +30,8 @@ const isApple =
    every render for a value that never changes. */
 const f = facts();
 const NOT_FOUND_DESCRIPTION =
-  `No entry exists at this address. The register indexes ${f.systems} systems; ` +
-  'the index and the full list are one click away.';
+  `Page not found. Browse ${f.systems} projects ` +
+  'or return to the homepage.';
 
 export default function PageNotFound() {
   const location = useLocation();
@@ -84,8 +84,7 @@ export default function PageNotFound() {
         </h1>
 
         <p className="mt-6 max-w-[54ch] text-[1.0625rem] leading-relaxed text-ink-2">
-          Either the address was mistyped or it used to exist and does not any more. The register
-          currently holds {f.systems} systems, {f.liveDomains} of them on their own domain.
+          Either the address was mistyped or it used to exist and does not any more. You can browse all {f.systems} projects below.
         </p>
 
         <div className="mt-10 flex flex-wrap items-stretch gap-3">
@@ -102,7 +101,7 @@ export default function PageNotFound() {
             to="/systems"
             className="folio flex items-center border border-rule px-5 py-3.5 transition-colors duration-150 ease-register hover:border-rule-strong hover:text-ink focus-visible:border-rule-strong focus-visible:text-ink"
           >
-            All {f.systems} entries
+            All {f.systems} projects
           </Link>
         </div>
 

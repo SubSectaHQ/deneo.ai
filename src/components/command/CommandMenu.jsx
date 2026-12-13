@@ -4,25 +4,7 @@ import { seedProjects, fetchProjects } from '@/lib/content';
 import { liveHost } from '@/lib/derive';
 import { CONTACT_EMAIL as EMAIL } from '@/lib/contact';
 
-/**
- * The command menu — ⌘K / Ctrl+K.
- *
- * A ruled index you can type at. Every entry is a real destination: one of the
- * seven systems, one of the six live domains, one of the four routes, or an
- * action that does something verifiable.
- *
- * Rebuilt for the register. What went: a frosted translucent panel with a 2xl
- * radius, a cyan ring, an 80px drop shadow, rounded rows with a cyan wash, and a
- * lucide icon on every single line. Nine of those rows were the same icon, so the
- * icon column carried no information at all and cost a component render each.
- * Rows are now type on a hairline grid, and the right-hand column carries the one
- * thing that actually differs per row — the category, or the hostname.
- *
- * The catalogue is seeded synchronously from the bundled project data so the
- * palette is fully populated on the first frame it is opened, then reconciled
- * against the live records in the background. A palette that opens empty and
- * fills in a moment later is worse than one that never had a network call.
- */
+/** Search the bundled catalogue immediately, then include additional published projects. */
 
 
 
@@ -105,7 +87,7 @@ export default function CommandMenu({ open, onOpenChange }) {
 
     const systems = projects.map((p) => ({
       id: `sys-${p.slug}`,
-      group: 'Systems',
+      group: 'Projects',
       label: p.title,
       meta: p.category,
       terms: `${p.title} ${p.slug} ${p.category ?? ''} ${(p.tags ?? []).join(' ')} ${(p.techStack ?? []).join(' ')} case study`,
@@ -113,7 +95,7 @@ export default function CommandMenu({ open, onOpenChange }) {
     }));
 
     // Only projects with a URL appear here, so the group is exactly as long as
-    // the number of shipped domains — six of seven, without asserting six.
+    // the number of public links in the current catalogue.
     const live = projects
       .filter((p) => p.url)
       .map((p) => ({
@@ -131,8 +113,8 @@ export default function CommandMenu({ open, onOpenChange }) {
       }));
 
     const pages = [
-      { id: 'go-index', group: 'Pages', label: 'Index', meta: '/', terms: 'home landing start', run: go('/') },
-      { id: 'go-systems', group: 'Pages', label: 'Systems', meta: '/systems', terms: 'projects work portfolio builds register', run: go('/systems') },
+      { id: 'go-index', group: 'Pages', label: 'Home', meta: '/', terms: 'home landing start', run: go('/') },
+      { id: 'go-systems', group: 'Pages', label: 'Work', meta: '/systems', terms: 'projects work portfolio builds register', run: go('/systems') },
       { id: 'go-about', group: 'Pages', label: 'About', meta: '/about', terms: 'bio who profile deneo background', run: go('/about') },
       { id: 'go-contact', group: 'Pages', label: 'Contact', meta: '/contact', terms: 'brief enquiry inquiry email hire', run: go('/contact') },
     ];
@@ -321,7 +303,7 @@ export default function CommandMenu({ open, onOpenChange }) {
             ref={inputRef}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder={`Search ${count('Systems')} systems, ${count('Live sites')} live sites, ${count('Pages')} pages`}
+            placeholder={`Search ${count('Projects')} projects, ${count('Live sites')} live sites, ${count('Pages')} pages`}
             role="combobox"
             aria-expanded="true"
             aria-controls="cmd-listbox"
@@ -393,7 +375,7 @@ export default function CommandMenu({ open, onOpenChange }) {
                     >
                       {cmd.label}
                     </span>
-                    {cmd.hint && <span className="folio shrink-0" aria-hidden="true">{cmd.hint}</span>}
+                    {'hint' in cmd && Boolean(cmd.hint) && <span className="folio shrink-0" aria-hidden="true">{String(cmd.hint)}</span>}
                     {cmd.meta && (
                       <span className={`folio shrink-0 ${isActive ? 'folio-signal' : ''}`}>{cmd.meta}</span>
                     )}

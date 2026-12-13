@@ -1,284 +1,218 @@
 {
- "c8d9e62aa_image": {
-  "src": "/shots/c8d9e62aa_image.webp",
-  "width": 1024,
-  "height": 470,
-  "lqip": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAADwAwCdASoYAAsAPu1Ct1apoqakGAEwHYliAMTYaGHTIkJCRIw66YCAAP78ZJm/59YLtuhMUTuOZO9hY6xiSZtqYMRzXmD1N9DDgAAA"
- },
- "subsecta-arts-home": {
-  "src": "/shots/subsecta-arts-home.webp",
-  "width": 1600,
-  "height": 1000,
-  "lqip": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAADQAQCdASoQAAoABIByJaQAAlvVdbgoAAD+8ro4ph8iBkww6YoVdV5lbfqjziG/rtRtIXpz3pNpI9M5bkeAAA=="
- },
- "subsecta-arts-gallery": {
-  "src": "/shots/subsecta-arts-gallery.webp",
-  "width": 1600,
-  "height": 1000,
-  "lqip": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAADwAQCdASoQAAoABIByJaQAAup4sXdwygAA/u+Nnb2GorYSRvorXKYlg3atFSM2b7dDC5Xtn5rqeJIR846wbJcfxm9GLAAA"
- },
- "subsecta-arts-music": {
-  "src": "/shots/subsecta-arts-music.webp",
-  "width": 1600,
-  "height": 1000,
-  "lqip": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAACwAQCdASoQAAoABIByJaQAAqGW8a0AAP7yuji2+vQoTuWI/VA2JCnV055HxizI2bBf69L3dvnMySOzrinQUpkoYAA="
- },
- "subsecta-arts-opendecks": {
-  "src": "/shots/subsecta-arts-opendecks.webp",
-  "width": 1600,
-  "height": 1000,
-  "lqip": "data:image/webp;base64,UklGRkAAAABXRUJQVlA4IDQAAABwAQCdASoQAAoABIByJaQAApWGAAD+7y1a99fXQLHi+FFZonn4kIqtf77akQK+z3jzoAAA"
- },
- "msgains-equipmenthire": {
-  "src": "/shots/msgains-equipmenthire.webp",
-  "width": 1600,
-  "height": 1000,
-  "lqip": "data:image/webp;base64,UklGRjIAAABXRUJQVlA4ICYAAACwAQCdASoQAAoABIByJZwAAugvYmagAP70ISYQOljHsaWYOsgAAA=="
- },
- "msgains-djhire": {
-  "src": "/shots/msgains-djhire.webp",
-  "width": 1600,
-  "height": 1000,
-  "lqip": "data:image/webp;base64,UklGRjYAAABXRUJQVlA4ICoAAABwAQCdASoQAAoABIByJaWVuAGIAAD+8OoCLxlruv9n6829N6cdnKyoAAA="
- },
- "msgains-home": {
-  "src": "/shots/msgains-home.webp",
-  "width": 1600,
-  "height": 1000,
-  "lqip": "data:image/webp;base64,UklGRjgAAABXRUJQVlA4ICwAAADQAQCdASoQAAoABIByJZQAAugv8GzkEAD+9CHMh7nyyKEypBBvI7ADf+8cAA=="
- },
- "msgains-personaltraining": {
-  "src": "/shots/msgains-personaltraining.webp",
-  "width": 1600,
-  "height": 1000,
-  "lqip": "data:image/webp;base64,UklGRjgAAABXRUJQVlA4ICwAAACwAQCdASoQAAoABIByJZwAAp/K3qaAAP7xpkdb6Mj8yVUx+rnytrW/kbPoAA=="
- },
- "msgains-mix-request": {
-  "src": "/shots/msgains-mix-request.webp",
-  "width": 1600,
-  "height": 1000,
-  "lqip": "data:image/webp;base64,UklGRjQAAABXRUJQVlA4ICgAAABQAQCdASoQAAoABIByJZwABDOAAP7w2LN6Xe/cECSeuf1mxmIXIAAA"
- },
- "msgains-aboutvideo": {
-  "src": "/shots/msgains-aboutvideo.webp",
-  "width": 1600,
-  "height": 1000,
-  "lqip": "data:image/webp;base64,UklGRjgAAABXRUJQVlA4ICwAAACwAQCdASoQAAoABIByJZwAApMc4YvgAP70MpXyHle9UjfFeyR/lKs1dAAAAA=="
- },
- "ticketing-os-home": {
-  "src": "/shots/ticketing-os-home.webp",
-  "width": 1600,
-  "height": 1000,
-  "lqip": "data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAACwAQCdASoQAAoABIByJZwAAt4kAbVQAP7xz+OamelRQLvv0RMZ+WtL8OYNOGQyxVrF6mRTjZ/gAA=="
- },
- "ticketing-os-demoworkspace": {
-  "src": "/shots/ticketing-os-demoworkspace.webp",
-  "width": 1600,
-  "height": 1000,
-  "lqip": "data:image/webp;base64,UklGRiwAAABXRUJQVlA4ICAAAABQAQCdASoQAAoABIByJZwABAAAAP7wkp9gIyqpi/MAAA=="
- },
- "ticketing-os-about": {
-  "src": "/shots/ticketing-os-about.webp",
-  "width": 1600,
-  "height": 1000,
-  "lqip": "data:image/webp;base64,UklGRi4AAABXRUJQVlA4ICIAAAAwAQCdASoQAAoABIByJaQAA3AA/vB/8XdTDky+jEU/AAAA"
- },
- "ticketing-os-demoworkspace-tab-purchase": {
-  "src": "/shots/ticketing-os-demoworkspace-tab-purchase.webp",
-  "width": 1600,
-  "height": 1000,
-  "lqip": "data:image/webp;base64,UklGRioAAABXRUJQVlA4IB4AAAAwAQCdASoQAAoABIByJZwAA3AA/vC9bCrfb5z6EAA="
- },
- "ticketing-os-contact": {
-  "src": "/shots/ticketing-os-contact.webp",
-  "width": 1600,
-  "height": 1000,
-  "lqip": "data:image/webp;base64,UklGRjAAAABXRUJQVlA4ICQAAABQAQCdASoQAAoABIByJZwABAAAAP7wvYudp6UUPSzojbml0AA="
- },
- "rugby-league-takeover-home": {
-  "src": "/shots/rugby-league-takeover-home.webp",
-  "width": 1600,
-  "height": 1000,
-  "lqip": "data:image/webp;base64,UklGRj4AAABXRUJQVlA4IDIAAACwAQCdASoQAAoABIByJZwAAudcQfvAAP70G/5hUSuVq7jMJCVRZo2bAUSjHtW6FAAAAA=="
- },
- "rugby-league-takeover-faq": {
-  "src": "/shots/rugby-league-takeover-faq.webp",
-  "width": 1600,
-  "height": 1000,
-  "lqip": "data:image/webp;base64,UklGRjoAAABXRUJQVlA4IC4AAACwAQCdASoQAAoABIByJZQAAufzJCeQAP7zKIZc7HL0TylP72MTbMki/w5iXgAA"
- },
- "rugby-league-takeover-terms": {
-  "src": "/shots/rugby-league-takeover-terms.webp",
-  "width": 1600,
-  "height": 1000,
-  "lqip": "data:image/webp;base64,UklGRi4AAABXRUJQVlA4ICIAAABwAQCdASoQAAoABIByJZwC7AFAAAD+8Mf2ZCBTGDa+dQAA"
- },
- "chookshed-studios-booking": {
-  "src": "/shots/chookshed-studios-booking.webp",
-  "width": 1600,
-  "height": 1000,
-  "lqip": "data:image/webp;base64,UklGRjAAAABXRUJQVlA4ICQAAABwAQCdASoQAAoABIByJYwC7AF1AAD+74I7m9bstKEM61UAAAA="
- },
- "chookshed-studios-home": {
-  "src": "/shots/chookshed-studios-home.webp",
-  "width": 1600,
-  "height": 1000,
-  "lqip": "data:image/webp;base64,UklGRjIAAABXRUJQVlA4ICYAAACQAQCdASoQAAoABIByJZQAAudFrAAA/uxBPqaj3Uw45ucp9KgAAA=="
- },
- "chookshed-studios-about": {
-  "src": "/shots/chookshed-studios-about.webp",
-  "width": 1600,
-  "height": 1000,
-  "lqip": "data:image/webp;base64,UklGRjAAAABXRUJQVlA4ICQAAABQAQCdASoQAAoABIByJZwABAAAAP7v4gL3XnPNlZgsw24oAAA="
- },
- "collaborai-home": {
-  "src": "/shots/collaborai-home.webp",
-  "width": 1600,
-  "height": 1000,
-  "lqip": "data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAADwAQCdASoQAAoABIByJZQCw7EPS4b36wAA/vKqnyDqO/YQ33o/z0L/83FtYAuJEbtEI4leAAA="
- },
- "boblet-home": {
-  "src": "/shots/boblet-home.webp",
-  "width": 1600,
-  "height": 1000,
-  "lqip": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAADwAQCdASoQAAoABIByJQBdgCHaBfiKKEAA/vQk7RU7XRSzKh+Jg5aWxkviS8yZT6xgKt2ULlocixKLpfVvmyAA"
- },
- "boblet-services": {
-  "src": "/shots/boblet-services.webp",
-  "width": 1600,
-  "height": 1000,
-  "lqip": "data:image/webp;base64,UklGRjAAAABXRUJQVlA4ICQAAACwAQCdASoQAAoABIByJaQAAxe5YuMAAP7ytSEXnkSHy/RsAAA="
- },
- "boblet-gallery": {
-  "src": "/shots/boblet-gallery.webp",
-  "width": 1600,
-  "height": 1000,
-  "lqip": "data:image/webp;base64,UklGRkAAAABXRUJQVlA4IDQAAADwAQCdASoQAAoABIByJZQC7AED/M44MoAA/vGE5w5fy1NWHkmNRUcgeRDduWOOAloz8AAA"
- },
- "boblet-about": {
-  "src": "/shots/boblet-about.webp",
-  "width": 1600,
-  "height": 1000,
-  "lqip": "data:image/webp;base64,UklGRjYAAABXRUJQVlA4ICoAAACwAQCdASoQAAoABIByJZwAAurYCe8AAP7xgh1RL7sb90veaLI6PhHAAAA="
- },
- "boblet-contact": {
-  "src": "/shots/boblet-contact.webp",
-  "width": 1600,
-  "height": 1000,
-  "lqip": "data:image/webp;base64,UklGRjQAAABXRUJQVlA4ICgAAABwAQCdASoQAAoABIByJZ2R5AGIAAD+8LG2MbiBR84NlWt6U7RHAAAA"
- },
- "xert-fitness-home": {
-  "src": "/shots/xert-fitness-home.webp",
-  "width": 1600,
-  "height": 1000,
-  "lqip": "data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAADQAQCdASoQAAoABIByJYwCdADhenK0AAD+5oREWht/ZFnmTRGaaTz8S2CzV/KN6Fs4iGvF1i7UAA=="
- },
- "xert-fitness-app": {
-  "src": "/shots/xert-fitness-app.webp",
-  "width": 1600,
-  "height": 1000,
-  "lqip": "data:image/webp;base64,UklGRi4AAABXRUJQVlA4ICIAAABwAQCdASoQAAoABIByJZwCdAFAAAD+8FZi2DrO01wBIAAA"
- },
- "xert-fitness-timetable": {
-  "src": "/shots/xert-fitness-timetable.webp",
-  "width": 1600,
-  "height": 1000,
-  "lqip": "data:image/webp;base64,UklGRjQAAABXRUJQVlA4ICgAAADwAQCdASoQAAoABIByJZQCdAEUVA8vnAAA/vDNBMTjpm6otkyK2cAA"
- },
- "xert-fitness-training-guide": {
-  "src": "/shots/xert-fitness-training-guide.webp",
-  "width": 1600,
-  "height": 1000,
-  "lqip": "data:image/webp;base64,UklGRjQAAABXRUJQVlA4ICgAAACwAQCdASoQAAoABIByJZwCdADheJYAAP7w3sYZWbITFIbMwtcVX0AA"
- },
- "xert-fitness-about": {
-  "src": "/shots/xert-fitness-about.webp",
-  "width": 1600,
-  "height": 1000,
-  "lqip": "data:image/webp;base64,UklGRjAAAABXRUJQVlA4ICQAAADQAQCdASoQAAoABIByJZwCdAEVz00QAAD+8NOb8s/zmAMIAAA="
- },
- "thalia-makeup-home": {
-  "src": "/shots/thalia-makeup-home.webp",
-  "width": 1600,
-  "height": 1000,
-  "lqip": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAAAQAgCdASoQAAoABIByJYgC7AEP0N3cbLIAAP7zdO1ZTgZuxxpqRh459CKA5/C6RJLafpKxU5zM3+Ou71ybeqMugAA="
- },
- "thalia-makeup-portfolio": {
-  "src": "/shots/thalia-makeup-portfolio.webp",
-  "width": 1600,
-  "height": 1000,
-  "lqip": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAADwAQCdASoQAAoABIByJYgCdAD0Mhr3SGAA/vB7nC5eLtQRJLmcHne+1FOQ+Rw8yKoxbercuMrxGQ/fCP3BNjDwTlL/ryR6+kYfnQAA"
- },
- "thalia-makeup-services": {
-  "src": "/shots/thalia-makeup-services.webp",
-  "width": 1600,
-  "height": 1000,
-  "lqip": "data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAACwAQCdASoQAAoABIByJZQAAvrdOhTAAP7yJE4jrcIVP2pjY20NvKHn94TdVbNWK2zIompTyG4AAA=="
- },
- "thalia-makeup-contact": {
-  "src": "/shots/thalia-makeup-contact.webp",
-  "width": 1600,
-  "height": 1000,
-  "lqip": "data:image/webp;base64,UklGRjAAAABXRUJQVlA4ICQAAAAwAQCdASoQAAoABIByJZQAA3AA/vCqhbfBRYRfxjX1/EFgFAA="
- },
- "thalia-makeup-events": {
-  "src": "/shots/thalia-makeup-events.webp",
-  "width": 1600,
-  "height": 1000,
-  "lqip": "data:image/webp;base64,UklGRiYAAABXRUJQVlA4IBoAAAAwAQCdASoQAAoABIByJZwAA3AA/vDhFdhAAA=="
- },
- "thalia-makeup-booking": {
-  "src": "/shots/thalia-makeup-booking.webp",
-  "width": 1600,
-  "height": 1000,
-  "lqip": "data:image/webp;base64,UklGRigAAABXRUJQVlA4IBwAAAAwAQCdASoQAAoABIByJZwAA3AA/vDipAPTwgAA"
- },
- "collaborai-admin-warroom": {
-  "src": "/shots/collaborai-admin-warroom.webp",
-  "width": 1600,
-  "height": 1000,
-  "lqip": "data:image/webp;base64,UklGRjAAAABXRUJQVlA4ICQAAABwAQCdASoQAAoABIByJZQCdAFAAAD+8D5i0AETBBiVdgmAAAA="
- },
- "collaborai-admin-tasks": {
-  "src": "/shots/collaborai-admin-tasks.webp",
-  "width": 1600,
-  "height": 1000,
-  "lqip": "data:image/webp;base64,UklGRi4AAABXRUJQVlA4ICIAAABQAQCdASoQAAoABIByJZwABAAAAP7wi594KOyTE1hWAAAA"
- },
- "collaborai-admin-inbox": {
-  "src": "/shots/collaborai-admin-inbox.webp",
-  "width": 1600,
-  "height": 1000,
-  "lqip": "data:image/webp;base64,UklGRjAAAABXRUJQVlA4ICQAAADQAQCdASoQAAoABIByJZwAAudJAg8+AAD+8ra8W2r3MRuAgAA="
- },
- "collaborai-admin-frozen-paths": {
-  "src": "/shots/collaborai-admin-frozen-paths.webp",
-  "width": 1600,
-  "height": 1000,
-  "lqip": "data:image/webp;base64,UklGRioAAABXRUJQVlA4IB4AAABQAQCdASoQAAoABIByJZwABAAAAP7wnK1lrvHAAAA="
- },
- "collaborai-admin-agent-detail": {
-  "src": "/shots/collaborai-admin-agent-detail.webp",
-  "width": 1600,
-  "height": 1000,
-  "lqip": "data:image/webp;base64,UklGRiwAAABXRUJQVlA4ICAAAABQAQCdASoQAAoABIByJZwABAAAAP7wsTPk/pJtqEAAAA=="
- },
- "collaborai-admin-dashboard": {
-  "src": "/shots/collaborai-admin-dashboard.webp",
-  "width": 1600,
-  "height": 1000,
-  "lqip": "data:image/webp;base64,UklGRjQAAABXRUJQVlA4ICgAAADQAQCdASoQAAoABIByJZwC7AERB5pLAAD+8Oy3OQiiBxY1sqpzm5AA"
- },
- "collaborai-admin-connector-health": {
-  "src": "/shots/collaborai-admin-connector-health.webp",
-  "width": 1600,
-  "height": 1000,
-  "lqip": "data:image/webp;base64,UklGRi4AAABXRUJQVlA4ICIAAABQAQCdASoQAAoABIByJZwABAAAAP7woUJCUCdyzwPLwgAA"
- },
- "collaborai-admin-notification-policy": {
-  "src": "/shots/collaborai-admin-notification-policy.webp",
-  "width": 1600,
-  "height": 1000,
-  "lqip": "data:image/webp;base64,UklGRjAAAABXRUJQVlA4ICQAAABQAQCdASoQAAoABIByJZwABAAAAP7wn6CFpLGBvtS/DlYQAAA="
- }
+  "subsecta-arts-sub": {
+    "src": "/shots/subsecta-arts-sub.webp",
+    "width": 1440,
+    "height": 900,
+    "lqip": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAADwAQCdASoQAAoAAUAmJZwAD5AwdPMDWAAA/vwO35Ybr20y790dTZ7cAhQqOVj8CQQ6b9I6dVEghOQgr+vpzrLQqbaxm1IX1ETP8jHJP5VRt/3siAj6ckNfeuJ993AA"
+  },
+  "subsecta-arts-subartist": {
+    "src": "/shots/subsecta-arts-subartist.webp",
+    "width": 1440,
+    "height": 900,
+    "lqip": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAAAQAgCdASoQAAoAAUAmJQBOgMXwyihTEqtwAP79ukkNJb3NH/I+z1jriGGJvewMkpNKSGev2bQf251yQ7JrKBKRkrfFqeSHvav9ACxZj+lzbGa0q0PG4dYdAeQIdPbV1l73i8UDEEVebmsgAAA="
+  },
+  "subsecta-arts-ios-StudioGestures": {
+    "src": "/shots/subsecta-arts-ios-StudioGestures.webp",
+    "width": 900,
+    "height": 1955,
+    "lqip": "data:image/webp;base64,UklGRsoAAABXRUJQVlA4IL4AAAAQBQCdASoQACMAPm0ukUYkIqGhKqwAgA2JaQAFEB7vYLtoH3l34yO43yW4gCp3febAAP7+WK1jbkno32wYuHw64b/yHcxfOn54rwblpfmB3hjkccfhJ9cAmxATRvqhsDXnbj/wN+Zlo9npFURGG7CrZdtBQ8+57JeZN/RzeZx1zfyvwAJ/wZjrcmO/kdcaRPvsiG/+YJmgN5i4drxP9i53W6nlevJxXrXqoKIxz/xq3+cFYlemoQVtLcwqhAAA"
+  },
+  "subsecta-arts-ios-EventStudioCanvas": {
+    "src": "/shots/subsecta-arts-ios-EventStudioCanvas.webp",
+    "width": 900,
+    "height": 1955,
+    "lqip": "data:image/webp;base64,UklGRs4AAABXRUJQVlA4IMIAAABwBACdASoQACMAPm0sk0WkIqGVVgBABsSygF2AC+rpauwPHg2altV2Ooi6AAD+/iZIBU2spnWP0uxGZqps4On/vs0gVAZYDR5szzq+72RgTbVcdeScWCNMzi9sRNWmquuwJjDmMZsSAnP3ixjAkAlb3ybGIN43brsCmjUAv//qkRWzh/YjhDa5K8KEihSGcmwM082jqvuWhKXCIbhMqHlUWKXEDdcrZfA1Y/deTnHP72vY4eBcIHvkojHkRyRo7QAAAA=="
+  },
+  "subsecta-arts-ios-BrandStudioCanvas": {
+    "src": "/shots/subsecta-arts-ios-BrandStudioCanvas.webp",
+    "width": 900,
+    "height": 1955,
+    "lqip": "data:image/webp;base64,UklGRtgAAABXRUJQVlA4IMwAAACQBACdASoQACMAPm0sk0WkIqGVVgBABsS0gAHzGh8kdmHhofmfxnH5LmmICQAA/v8gWx9xJZU0HfNoarGJuq6nkg/0Bx2B3cTzMnJPVpVv793C11vFnVSSmvW39wGJ2H56X9pLHMmjv9AAL9eb97yGcDfNT7/xQsT/9q3zVnWTi7mRQd526ymd1ruKpe5mjn//6I/3qpWhpD9hxXJGYmmMXlFpfV4kYuYG1rf/FI07LWtTAm5wwzdeTnHP7wRvG20PujX7yXD1oKJBoAA="
+  },
+  "xertos-xert": {
+    "src": "/shots/xertos-xert.webp",
+    "width": 1440,
+    "height": 900,
+    "lqip": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAAAwAgCdASoQAAoAAUAmJQBOgCPuCKYJI/2sAAD++WbQtuJiY4nvZ1fsxlasjCmXjlHX7Bf/f899sVznfi3ukuvRdOVRPH642h96vNERLQB9fqZePm3WZ9TOFLgcSOpkWUntmxqTDtZAAA=="
+  },
+  "xertos-console-today": {
+    "src": "/shots/xertos-console-today.webp",
+    "width": 1440,
+    "height": 900,
+    "lqip": "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAABQAgCdASoQAAoAAUAmJZQCdAYvD2zH+AxB/iAA/v3XD4EfGlsv2tD977xMXkG0s17gEGjNuzfdIu//f2+jmhbLfZ3C9/5N20/MX6jdoW4zh/RfkJ1gqd1+YDWP91mri4dUok/unYEXJoAcy4y0HY5m9iprn4NA55ClgAAA"
+  },
+  "xertos-console-schedule": {
+    "src": "/shots/xertos-console-schedule.webp",
+    "width": 1440,
+    "height": 900,
+    "lqip": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAAAQAgCdASoQAAoAAUAmJZwAAxZhV/GH+AwAAP791wK61GDY7HJhxatZky5wr0JGjyrvZYVE/f21+Z/LKcKQa4183HKNxwQhbB2M0gQA"
+  },
+  "xertos-ios-mine": {
+    "src": "/shots/xertos-ios-mine.webp",
+    "width": 900,
+    "height": 1955,
+    "lqip": "data:image/webp;base64,UklGRtgAAABXRUJQVlA4IMwAAACQBACdASoQACMAPmUmj0WkIiEapABABkSzgAHzDVpBREUWFHKLsnju3DX+LoAA/vwD+ULw+zIRK9FFP5bxFMcCmq2E3Q3Ti1zrQvcV9Bsf4tA5h27iLXL9F+INtaRqyBITGlD1jWTTbJ/9DGKuU3+CLMP+0wI7+BiFt+47xhrpmZ40fkUA82h2g8j6fuYogdvOKvokc52VdQ7ScDrDvQIkzNep883fti47U8+LeV/UB+V2X7gixRWTvYsW49YJwUPpYNyQ0osFxD7AAAA="
+  },
+  "xertos-ios-today": {
+    "src": "/shots/xertos-ios-today.webp",
+    "width": 900,
+    "height": 1955,
+    "lqip": "data:image/webp;base64,UklGRsAAAABXRUJQVlA4ILQAAADQBACdASoQACMAPmUoj0WkIqEapABABkSzgGN7lgwwCNy9rAMR+qzMKJmO+dNQgAD+/AP5QvtzabskMJCqr9DZxZ6CxrVvgHrcH8xG5h/jjOv8B7P341/wuQ0OfekaN7TcbAYxm2WiT433nVJ6ZZM+tYGOHIPXKayxvLhYFHl/5z79+qc6dZUBu6Yx5uMh9YQr1R7Vz4P/CtcH9QSvEqADyDuIVAcyc/V31TRAAK7HAkstYAA="
+  },
+  "xertos-tv": {
+    "src": "/shots/xertos-tv.webp",
+    "width": 1440,
+    "height": 810,
+    "lqip": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAADwAQCdASoQAAkAAUAmJZQCdAEQJlXrv/gA/vsMwbLZAs32FtmsLCfwgi2ja4dVnGU/hX1vuET3szYqblGx0pA0G6An1jA3cNkUTLaQPGAAAA=="
+  },
+  "ticketing-os-can": {
+    "src": "/shots/ticketing-os-can.webp",
+    "width": 1440,
+    "height": 900,
+    "lqip": "data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAABwAgCdASoQAAoAAUAmJQBOgNO/gF4UigGhrWSAAP7zOf29Rgn7XxQPLn+SGuqscmj6IYj53G9U3/LbU5DZafxNv4vgFoXfx5Uc2ldhVz/GWXybrd2dUWsFm6pcNewOnlJKk15GI63q24fgO1hon0xtZuvIxijDSxvr9sTf+vzM4E/r/EIyAwAA"
+  },
+  "ticketing-os-ios-tick": {
+    "src": "/shots/ticketing-os-ios-tick.webp",
+    "width": 900,
+    "height": 1955,
+    "lqip": "data:image/webp;base64,UklGRvYAAABXRUJQVlA4IOoAAACQBACdASoQACMAPm0mkkWkIiGarAQAQAbEsgBadCGfxFrCNWYz7/KBZ0EuCQAA/vqTEaiteyQnjBKf589tvjQ4Ht/c5F+YS0e1+F/8VO77m4vtB4YWRUc/uJse3y9f2rn20ItcedQMFdO3FB3j6Mbt0m5zwXlgVfQnx87oq0r3VBulzVcba9g1PZWrYK1cy89mz3zigXGxawuUBlCa4//BBk443Lp7//Y/w5Z6v0h72Og3T316VGUYVj743zTifr/cVkl895hHmCukaVyr+WJ+lz+V2kfko+/383FbXYxv6XzXunqCAkcAAAA="
+  },
+  "collaborai-ai": {
+    "src": "/shots/collaborai-ai.webp",
+    "width": 1440,
+    "height": 900,
+    "lqip": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAABQAgCdASoQAAoAAUAmJZQCdAYtBv1gtJUr6SAA/v6p6zMU8PyZPE6O7tRn2CcG0Ujfz8Q0Zg0Dd/692+DGfk3vaUxbigpOtPdsQ/6zGRM8q/vqOLhoO7ifL4AAAA=="
+  },
+  "collaborai-ai-fleet": {
+    "src": "/shots/collaborai-ai-fleet.webp",
+    "width": 900,
+    "height": 1955,
+    "lqip": "data:image/webp;base64,UklGRroAAABXRUJQVlA4IK4AAAAwBACdASoQACMAPmkskEWkIqGarAQAQAaEs5OACSIDev49DQCm5GeOVAAA/v6QNKV7/zqoFBSvIGZBET6DXnj+vnMfBmwKhda9lpjq91iK4tA/qmwd2EOV1igCh4Z9bc+kYA931ZBd/U05mVGojCwnh9NaOjgrARnKbjmJ1p03d8pLmGvlGfRLi1KvE8eQY0TM736+J/cNGnQidZIDBzXzdg2ib4UweMSwdUoAAAA="
+  },
+  "collaborai-ai-inbox": {
+    "src": "/shots/collaborai-ai-inbox.webp",
+    "width": 900,
+    "height": 1955,
+    "lqip": "data:image/webp;base64,UklGRswAAABXRUJQVlA4IMAAAADwBACdASoQACMAPmUokEWkIqGapABABkSxgE6DtcmzSTR7Muk5e1Idc8t2KzoloAAA/v521hVp31QQrt9KCYxNW6HFaHDHCDQ5mpz23+n9UB0r1P08VZvnsqlQkGK0oPloBA4Sj3u3LsILgV9ndb1GCoJ2sVC8IFJlL96udBwWgTGCR/sF1Q5p9ox3qQRDtMNCfbi8AavCnoeOGBxO/jxx+6K7ob+GON243XbwpC8dTP3Pm4E4KrvKMSWLUuYBsAA="
+  },
+  "collaborai-ai-chats": {
+    "src": "/shots/collaborai-ai-chats.webp",
+    "width": 900,
+    "height": 1955,
+    "lqip": "data:image/webp;base64,UklGRqIAAABXRUJQVlA4IJYAAAAwBACdASoQACMAPmkskEWkIqGarAQAQAaEs4BfnAoDfZqgleMhFxDU/wAA/v4nRB1H8YY5jXNQkCCpxHCtskkWBaSO7XiF1DafBw61XcHN8wHkO9X03p/CBdw6wtu88mHx5GdgfD8S0nQadHUKSawtbEV1Ov8I4qhTOWVTxXZUFrJm0CFTfVjB02lK/uOfVjY6vKAAAAA="
+  },
+  "boblet-bob": {
+    "src": "/shots/boblet-bob.webp",
+    "width": 1440,
+    "height": 900,
+    "lqip": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAABQAgCdASoQAAoAAUAmJYwCdEf/gekAmDv7joAA/v8JnU/0/uhZKj/N37M4wwkqug+wOcstNuBHXDxHSZ2eKG9m8QgSqTbPbDL7H1PA9lPcz/37K/d2OO8JYMdKIe7CDQihXqAA"
+  },
+  "boblet-hire": {
+    "src": "/shots/boblet-hire.webp",
+    "width": 1440,
+    "height": 900,
+    "lqip": "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAADQAQCdASoQAAoAAUAmJaQAAugnegVeIAD+/i3vfz8DhDCcxfkVm0vZQT/NGLNF8aPozi+/IkwAzpiDowdMWHoTQndSr18hVEXXP/9QXcT//DX8wTN/1m7XbjzykyOVf9JULfl7dcQ+nmbU5/f/+lcm5HcpRp4Wg/3tOsAA"
+  },
+  "msgains-msclean": {
+    "src": "/shots/msgains-msclean.webp",
+    "width": 1440,
+    "height": 900,
+    "lqip": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAABQAgCdASoQAAoAAUAmJZQCdH8AFBXqi1BZLfAA/v6nVwrrdx9zBAJ7CUZ5E4qTcucg//w0QLAsyg40Ah/2OXfulnTOE+0fezXpt4JUfta/rsjm04b9AgyQToS77OS+DLkS6uyXLAAAAA=="
+  },
+  "msgains-dj": {
+    "src": "/shots/msgains-dj.webp",
+    "width": 1440,
+    "height": 900,
+    "lqip": "data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAACQAgCdASoQAAoAAUAmJZwCw+BACIyJ+Y4ksGchAAD+/brXbvUzl/wswJ2Cb/t1RnDERLne+/nMGdoZUs5crCwP+agUy0lmZyDRcXZpsxwBzzFC3ij4WmEgL3FqmvWTJV8StEDBLWjZI8pVokyyYm7e6KSMo9xDOfwnpkWDaORWACAA"
+  },
+  "msgains-pt": {
+    "src": "/shots/msgains-pt.webp",
+    "width": 1440,
+    "height": 900,
+    "lqip": "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAAAwAgCdASoQAAoAAUAmJZQCdAYsFv7tYf2RQAD++6GT0Ti1D5OdYz3tmZvwOKVhCMkUOXBm1e6rf+//f49j6YhiWhv+rAZdzKwkBCFSm3dMy3Xjv4fn8psaI5TPetYYocOT7tKWT81Aqc/0PtEAAA=="
+  },
+  "aftermath-events-stage": {
+    "src": "/shots/aftermath-events-stage.webp",
+    "width": 1440,
+    "height": 900,
+    "lqip": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAAAQAgCdASoQAAoAAUAmJYgCdAYtpSLw/7wAAP7+UV8G1hPJKvevSPcKBDhHVzlGx3qLz/Ax+Z9MsvfycM2SuANW+EUa1wK+N9vLhbqeOkOBrKd07R7viBuVMwbj/o7UBfI7K0eWHL3KBBaPrDJY15N7d/NjO1IAAAA="
+  },
+  "aftermath-events-game": {
+    "src": "/shots/aftermath-events-game.webp",
+    "width": 1440,
+    "height": 900,
+    "lqip": "data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAAAwAgCdASoQAAoAAUAmJYwC7AELT82c/5+JTAD+/fbbFST734ccWyeEhA56KukG/CaAFog78Kf/I8UWrJgl3/5ZY0P5o+Tt367/vk0cTaCJvP/XloIjzXDvYq5rQNDdavJLndcJLKulUavLfbxbgAAA"
+  },
+  "aftermath-events-lineup": {
+    "src": "/shots/aftermath-events-lineup.webp",
+    "width": 1440,
+    "height": 900,
+    "lqip": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAADwAQCdASoQAAoAAUAmJZQC7AD2PLCSewAA/v8db+s2mOU42lSylmTp+yByVbgLTC7oD841jmkpEWeeFm9zHbxPq5Ut+ZmGe1UHzc4DTqlfcYr1YoAAAA=="
+  },
+  "xert-fitness-fitness": {
+    "src": "/shots/xert-fitness-fitness.webp",
+    "width": 1440,
+    "height": 900,
+    "lqip": "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAABQAgCdASoQAAoAAUAmJZwCdAUYA3Hc324pmAAA/vucKVSjrD0jBJ0R0ZJl6DatBAo5q8jFPj8iOca8ScVHx9utfS45wOHLCkIAe/SnozkRH9XlF3WkGRkz3LibRAlZTXag+cSwA3pZ7m2nCIwAAA=="
+  },
+  "xert-fitness-classes": {
+    "src": "/shots/xert-fitness-classes.webp",
+    "width": 1440,
+    "height": 900,
+    "lqip": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAADwAQCdASoQAAoAAUAmJZwCdAD0dBjCozgA/v4t2exk0gTz4V6XEmslMoZm20yFaxROOlysA5vLmQxq+nlF7/ssG9W/Q9rKkX/DF+goQBFfrZv//t6WS2xNoxH9r/hmkx+F7ne0akU3B9fEfKyd6Wg+K+AAAA=="
+  },
+  "chookshed-studios-studio": {
+    "src": "/shots/chookshed-studios-studio.webp",
+    "width": 1440,
+    "height": 900,
+    "lqip": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAAAwAgCdASoQAAoAAUAmJZQCdAYvXo/nRK/xwAD+/acnY20+7svpeaozRBu2IdRRkkLf123ThAVSwT7go2g3TGkPjKtSMptXdln4+0Xx8d74/uGvzcGAlEQLcBvp2t3X+UT3/6NyNkyn86Y1nkCsz1cpxpSM2ZgAAAA="
+  },
+  "chookshed-studios-booking": {
+    "src": "/shots/chookshed-studios-booking.webp",
+    "width": 1440,
+    "height": 900,
+    "lqip": "data:image/webp;base64,UklGRj4AAABXRUJQVlA4IDIAAADQAQCdASoQAAoAAUAmJYwCdAEQ/aVQAAD+/am/Z8UuHEHts2dpOStx+iJcCKjgUAAAAA=="
+  },
+  "caniscan-scan": {
+    "src": "/shots/caniscan-scan.webp",
+    "width": 1440,
+    "height": 900,
+    "lqip": "data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAABwAQCdASoQAAoAAUAmJaQAAluKwAD+/h3r/j+d1d8tq38vz1/7bdGblV4husf+LCYrTHi6AAA="
+  },
+  "caniscan-ios-scan": {
+    "src": "/shots/caniscan-ios-scan.webp",
+    "width": 900,
+    "height": 1955,
+    "lqip": "data:image/webp;base64,UklGRroAAABXRUJQVlA4IK4AAACwBACdASoQACMAPmUmj0WkIiEapABABkSgC7OYz1f4tf+EqaOFL6tSJ39DBXUAAP79bW2CfzXtSkiHinN0QJxA/A9TmtvBADVE9tvWujXHbEyrocKVlhlWjMHrFm0N3+j3i+DiVwgdIn2p66bse/8mBM8QMhrTh0f65lQ/8ZFF9JNAcMbwva+dehGmtn+hGMdWIh5PkdSYdaIJrUv+5ZP+ptlF/7KK/1GcEFZgAAA="
+  },
+  "thalia-makeup-th": {
+    "src": "/shots/thalia-makeup-th.webp",
+    "width": 1440,
+    "height": 900,
+    "lqip": "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAAAQAgCdASoQAAoAAUAmJYgC7AEP1XTDbUNAAP7+7e+riX+Cv41b2Z9/RXu0nO1YUbHF6P5DKr8YM92DdiEG8uQT8muz5K61Wh68r3o4+V9X5VOhDJMoGtwy5x/NJkK9yHumF4d+PygjpDwHPAAAAA=="
+  },
+  "thalia-makeup-photos": {
+    "src": "/shots/thalia-makeup-photos.webp",
+    "width": 1440,
+    "height": 900,
+    "lqip": "data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAAAwAgCdASoQAAoAAUAmJYgCdAYvXkx6d6grgAD+/p4u4muEVPrP32I16HMVigro3/MuJzZM4svSklHuOsrlUGkCvKwA0KI2Z/29g3hLsDLl9m4tt6wwZYSjCNT6s/90/s5PmP41DqvMjbnzmg9xL0m+v7nBvUXNxOkjh1fJv8m3MAAA"
+  },
+  "thalia-makeup-services": {
+    "src": "/shots/thalia-makeup-services.webp",
+    "width": 1440,
+    "height": 900,
+    "lqip": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAADwAQCdASoQAAoAAUAmJZQCdAERHb8m+VAA/v7cnKY8q++0qTAA+6XfSs95xXYWP/uQJ9y/fyI5uH0iab5P34KgOBjZFe8KsDnf7Gl9uAy/THHPAd8RhfAA"
+  },
+  "rugby-league-takeover-rlt": {
+    "src": "/shots/rugby-league-takeover-rlt.webp",
+    "width": 1440,
+    "height": 900,
+    "lqip": "data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAAAwAgCdASoQAAoAAUAmJZQCdAYwT2+Yr3tDgAD+0OdDcKyi4yMqY2We7sNm5jgSvr4H7OvnIx6hEMrDYHUIh5GZpVU8sehFbLtmOn6Diy8RbLW86wYk+WWmUntHajuwLfVPDd9viOrpWx/GxsU6AAAA"
+  },
+  "rugby-league-takeover-shop": {
+    "src": "/shots/rugby-league-takeover-shop.webp",
+    "width": 1440,
+    "height": 900,
+    "lqip": "data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAABwAgCdASoQAAoAAUAmJZQCdAYsPqwXaVxK5RPAAP6puxmiX1pXoAcXy01eTKxxzd0O1jpfRn19h2juRLq+Bu+t5PRTazHR02rT6j+x3/urJx/pvoZrHKOB2+CoyDWv2y54P3nX+14fbC39GOYX9/+LJz5GxsrA0PxZ0RdWdkJxMiGebpA3vuojSjyScAAA"
+  }
 }

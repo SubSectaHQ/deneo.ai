@@ -4,6 +4,7 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "trailingSlash": false,
+  "cleanUrls": true,
   "rewrites": [
     {
       "source": "/((?!assets/|shots/|fonts/|.*\\.(?:webp|png|jpg|jpeg|gif|svg|ico|woff2|woff|ttf|otf|json|xml|txt|webmanifest|map)$).*)",

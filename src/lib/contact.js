@@ -8,7 +8,7 @@
 export const CONTACT_EMAIL = 'deneop24@gmail.com';
 
 /** `mailto:` with the subject and body pre-filled, so a fallback costs no retyping. */
-export function mailtoHref({ subject, body } = {}) {
+export function mailtoHref({ subject = undefined, body = undefined } = {}) {
   const parts = [];
   if (subject) parts.push(`subject=${encodeURIComponent(subject)}`);
   // mailto URLs are length-limited in several mail clients, and a truncated draft

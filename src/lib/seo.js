@@ -72,6 +72,9 @@ export function useSeo({ title, description, path, image, type = 'website', json
     setMeta('meta[property="og:url"]', 'content', url);
     setMeta('meta[property="og:type"]', 'content', type);
     setMeta('meta[property="og:image"]', 'content', og);
+    setMeta('meta[property="og:image:alt"]', 'content', fullTitle);
+    setMeta('meta[property="og:image:width"]', 'content', image ? '1440' : '1200');
+    setMeta('meta[property="og:image:height"]', 'content', image ? '900' : '630');
 
     setMeta('meta[name="twitter:card"]', 'content', 'summary_large_image');
     setMeta('meta[name="twitter:title"]', 'content', fullTitle);
@@ -86,9 +89,9 @@ export function useSeo({ title, description, path, image, type = 'website', json
 export const personJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Person',
-  name: 'Deneo',
+  name: 'Dene',
   url: SITE_URL,
-  jobTitle: 'Software Systems Builder',
+  jobTitle: 'Independent software developer',
   description:
     'Builds event platforms, ticketing systems, QR access control and business automation tooling end to end.',
   knowsAbout: ['React', 'TypeScript', 'Node.js', 'PostgreSQL', 'Event ticketing', 'Business automation'],
@@ -102,5 +105,5 @@ export const projectJsonLd = (project) => ({
   applicationCategory: 'BusinessApplication',
   description: project.shortDesc ?? project.summary ?? undefined,
   url: project.url ?? `${SITE_URL}/systems/${project.slug}`,
-  author: { '@type': 'Person', name: 'Deneo', url: SITE_URL },
+  author: { '@type': 'Person', name: 'Dene', url: SITE_URL },
 });
