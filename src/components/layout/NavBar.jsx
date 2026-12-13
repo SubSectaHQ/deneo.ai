@@ -1,18 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, Search } from 'lucide-react';
-
-/**
- * The masthead rule.
- *
- * Previously a glass bar with a blurred translucent background that slid over
- * content on scroll, so mid-page the nav sat on top of half-legible text. Now it
- * is opaque with a single hairline under it: it is a rule across the top of the
- * page, and content passes under an opaque surface rather than a frosted one.
- *
- * The focus-trap, Escape-to-close, scroll-lock and focus-restoration behaviour of
- * the mobile drawer is unchanged — it was already correct.
- */
+import { Menu, X, Search, ArrowUpRight } from 'lucide-react';
 
 const navLinks = [
   { label: 'Work', href: '/systems' },
@@ -98,7 +86,7 @@ export default function NavBar({ onOpenCommand }) {
           {onOpenCommand && <button onClick={onOpenCommand} aria-label="Search projects" className="open-search">
             <Search size={18} aria-hidden="true"/><kbd>{isApple ? '⌘' : 'Ctrl'} K</kbd>
           </button>}
-          <Link to="/contact" className="cta small">Start a project <span aria-hidden="true">↗</span></Link>
+          <Link to="/contact" className="cta small">Start a project <ArrowUpRight size={16} aria-hidden="true"/></Link>
           <button
             ref={menuButtonRef}
             type="button"

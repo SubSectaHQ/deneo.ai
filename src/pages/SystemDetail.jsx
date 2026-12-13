@@ -33,7 +33,7 @@ export default function SystemDetail() {
   </div></GlobalLayout>;
 
   return <GlobalLayout>
-    <article className="shell study">
+    <article className="shell study" key={slug}>
       <Link className="plain-link" to="/systems"><ArrowLeft/> All projects</Link>
       <div className="study-lead">
         <div>

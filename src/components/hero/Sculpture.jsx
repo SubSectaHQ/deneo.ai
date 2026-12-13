@@ -1,39 +1,96 @@
-import { memo } from 'react';
+import { memo, useContext, useLayoutEffect, useRef } from 'react';
+import { MotionButton, MotionContext } from '@/components/layout/Motion';
+import { drawSculpture, WIDTH, HEIGHT, PERIOD } from './ringGeometry.js';
 
-// Project elliptical cross-sections of a twisted ring from back to front.
-// A static SVG keeps the first frame sharp at any scale and needs no animation loop.
 function Sculpture() {
-  const lines = [];
-  const turn = 2 * Math.PI;
-  for (let i = 0; i < 164; i++) {
-    const t = i * turn / 164;
-    const twist = t * 1.5 + 0.35;
-    const depth = Math.sin(t);
-    const points = [];
-    for (let j = 0; j < 80; j++) {
-      const u = j * turn / 80;
-      const a = Math.sin(u) * 116;
-      const b = Math.cos(u) * 48;
-      const radius = 193 + a * Math.cos(twist) - b * Math.sin(twist);
-      const height = a * Math.sin(twist) + b * Math.cos(twist) + 48 * Math.sin(3*t + 0.2);
-      const x = radius * Math.cos(t);
-      const y = radius * depth * 0.71 + height * 0.704;
-      points.push((320 + 0.91*x + 0.415*y).toFixed(1) + ',' + (272 - 0.415*x + 0.91*y).toFixed(1));
+  const canvas = useRef(null);
+  const time = useRef(0);
+  const { moving } = useContext(MotionContext);
+
+  useLayoutEffect(() => {
+    const node = canvas.current;
+    const ctx = node.getContext('2d');
+    if (!ctx) return;
+    let frame = 0;
+    let previous = 0;
+    let visible = true;
+    let targetX = 0, targetY = 0, x = 0, y = 0;
+    let scroll = 0, offset = 0;
+    const hero = node.closest('.hero-section');
+
+    const paint = () => {
+      ctx.setTransform(node.width / WIDTH, 0, 0, node.height / HEIGHT, 0, 0);
+      ctx.clearRect(0, 0, WIDTH, HEIGHT);
+      ctx.translate(WIDTH/2 + x * 10, HEIGHT/2 + y * 9);
+      ctx.rotate(x * 0.085 + offset * 0.15);
+      ctx.scale(1 - offset * 0.08, 1 - offset * 0.08 - y * 0.025);
+      ctx.translate(-WIDTH/2, -HEIGHT/2);
+      drawSculpture(ctx, time.current + offset * 1300 + x * 390 - y * 180);
+    };
+    const resize = () => {
+      const ratio = Math.min(2, window.devicePixelRatio || 1);
+      node.width = Math.round(node.clientWidth * ratio);
+      node.height = Math.round(node.clientHeight * ratio);
+      paint();
+    };
+    const tick = now => {
+      const dt = previous ? Math.min(now - previous, 64) : 0;
+      // Cap rendering on 120 Hz displays while keeping time independent of refresh rate.
+      if (!previous || dt >= 15) {
+        const ease = 1 - Math.exp(-dt / 160);
+        x += (targetX - x) * ease;
+        y += (targetY - y) * ease;
+        offset += (scroll - offset) * ease;
+        time.current = (time.current + dt) % PERIOD;
+        paint();
+        previous = now;
+      }
+      frame = requestAnimationFrame(tick);
+    };
+    const sync = () => {
+      cancelAnimationFrame(frame);
+      previous = 0;
+      if (moving && visible && !document.hidden) frame = requestAnimationFrame(tick);
+    };
+    const point = e => {
+      if (e.pointerType !== 'mouse') return;
+      const rect = hero.getBoundingClientRect();
+      targetX = 2 * (e.clientX - rect.left) / rect.width - 1;
+      targetY = 2 * (e.clientY - rect.top) / rect.height - 1;
+    };
+    const reset = () => { targetX = targetY = 0; };
+    const onScroll = () => { scroll = Math.min(1, Math.max(0, window.scrollY / hero.offsetHeight)); };
+    const size = new ResizeObserver(resize);
+    size.observe(node);
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      sync();
+    });
+    observer.observe(node);
+    resize();
+    if (moving) {
+      onScroll();
+      sync();
+      hero.addEventListener('pointermove', point);
+      hero.addEventListener('pointerleave', reset);
+      window.addEventListener('scroll', onScroll, { passive: true });
+      document.addEventListener('visibilitychange', sync);
     }
-    lines.push({depth, d: 'M' + points.join('L') + 'Z'});
-  }
-  lines.sort((a,b) => a.depth - b.depth);
-  return <svg className="sculpture" viewBox="-14 -44 680 634" aria-hidden="true" focusable="false">
-    <defs>
-      <linearGradient id="copper" x2="0.76" y2="1">
-        <stop stopColor="#ffba82" />
-        <stop offset=".36" stopColor="#ff6023" />
-        <stop offset=".74" stopColor="#ff4305" />
-        <stop offset="1" stopColor="#a32404" />
-      </linearGradient>
-    </defs>
-    {lines.map(({d, depth},i) => <path key={i} d={d} fill="#0a0a09" stroke="url(#copper)" strokeWidth="1.95" strokeOpacity={0.76+0.24*depth}/>)}
-  </svg>;
+    return () => {
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+      size.disconnect();
+      hero.removeEventListener('pointermove', point);
+      hero.removeEventListener('pointerleave', reset);
+      window.removeEventListener('scroll', onScroll);
+      document.removeEventListener('visibilitychange', sync);
+    };
+  }, [moving]);
+
+  return <div className="sculpture">
+    <canvas ref={canvas} width={WIDTH} height={HEIGHT} aria-hidden="true" />
+    <MotionButton compact />
+  </div>;
 }
 
 export default memo(Sculpture);

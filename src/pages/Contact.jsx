@@ -1,3 +1,4 @@
+import { ArrowUpRight } from 'lucide-react';
 import { useEffect } from 'react';
 import GlobalLayout from '@/components/layout/GlobalLayout';
 import PremiumContactForm from '@/components/contact/PremiumContactForm';
@@ -14,7 +15,7 @@ export default function Contact() {
         <p className="eyebrow">Contact</p>
         <h1>Start a <br/>project<span>.</span></h1>
         <p className="lede-copy">Tell me what you’re working on and what you’d like to change. I’ll read your brief and reply by email.</p>
-        <a className="plain-link" href={'mailto:' + CONTACT_EMAIL}>{CONTACT_EMAIL} ↗</a>
+        <a className="plain-link" href={'mailto:' + CONTACT_EMAIL}>{CONTACT_EMAIL} <ArrowUpRight className="inline" size={16} aria-hidden="true"/></a>
       </div>
       <PremiumContactForm />
     </div>

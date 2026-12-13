@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react';
+import { MotionContext } from '../layout/Motion';
+import { useContext, useEffect, useState } from 'react';
 import { ArrowUp } from 'lucide-react';
 
 /**
@@ -18,6 +19,7 @@ import { ArrowUp } from 'lucide-react';
  *   focus on a detached element.
  */
 export default function BackToTop() {
+  const { moving } = useContext(MotionContext);
   const [show, setShow] = useState(false);
 
   useEffect(() => {
@@ -31,7 +33,7 @@ export default function BackToTop() {
   }, []);
 
   const toTop = () => {
-    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    const reduce = !moving || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
     window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
     document.getElementById('main-content')?.focus({ preventScroll: true });
   };

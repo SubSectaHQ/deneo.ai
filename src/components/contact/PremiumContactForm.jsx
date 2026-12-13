@@ -412,7 +412,7 @@ export default function PremiumContactForm() {
                 type="submit"
                 disabled={submitting}
                 aria-busy={submitting || undefined}
-                className="bg-signal px-8 py-4 font-mono text-[0.6875rem] font-bold uppercase tracking-[0.18em] text-[color:var(--ink-on-signal)] transition-colors duration-200 ease-register hover:bg-signal-hi disabled:cursor-not-allowed disabled:bg-ink-3"
+                className="cta disabled:cursor-not-allowed disabled:bg-ink-3"
               >
                 {submitting ? 'Sending' : failure ? 'Try again' : 'Send the brief'}
               </button>

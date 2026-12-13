@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react';
+import { MotionContext } from './layout/Motion';
+import { useContext, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, ArrowRight } from 'lucide-react';
 import { seedProjects, fetchProjects, trackPageView } from '@/lib/content';
@@ -19,10 +20,22 @@ export function usePortfolio(page) {
 }
 
 export function ProjectCard({ project, eager = false }) {
+  const { moving } = useContext(MotionContext);
+  const tilt = event => {
+    if (!moving || event.pointerType !== 'mouse') return;
+    const card = event.currentTarget;
+    const rect = card.getBoundingClientRect();
+    const u = (event.clientX - rect.left) / rect.width;
+    const v = (event.clientY - rect.top) / rect.height;
+    card.style.setProperty('--rx', (0.5-v)*7 + 'deg');
+    card.style.setProperty('--ry', (u-0.5)*9 + 'deg');
+    card.style.setProperty('--mx', 100*u + '%');
+    card.style.setProperty('--my', 100*v + '%');
+  };
   const cover = heroShot(project.slug);
   const app = PROJECT_SHOTS[project.slug]?.find(s => s.kind === 'iPhone');
   return <Link to={'/systems/' + project.slug} className="project-link">
-    <div className={'cover cover-' + project.slug}>
+    <div onPointerMove={tilt} className={'cover cover-' + project.slug}>
       {cover && <Shot name={cover.name} alt={cover.caption} eager={eager} className="site-shot" />}
       {app && <Shot name={app.name} alt={app.caption} eager={eager} className="phone-shot" />}
     </div>

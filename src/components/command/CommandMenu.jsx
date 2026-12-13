@@ -1,3 +1,4 @@
+import { ArrowUpRight } from 'lucide-react';
 import { useState, useEffect, useMemo, useRef, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { seedProjects, fetchProjects } from '@/lib/content';
@@ -103,7 +104,7 @@ export default function CommandMenu({ open, onOpenChange }) {
         group: 'Live sites',
         label: liveHost(p),
         meta: p.title,
-        hint: '↗',
+        hint: true,
         terms: `${p.title} ${p.slug} ${p.url} open visit external live site`,
         closeOnRun: false,
         run: () => {
@@ -375,7 +376,7 @@ export default function CommandMenu({ open, onOpenChange }) {
                     >
                       {cmd.label}
                     </span>
-                    {'hint' in cmd && Boolean(cmd.hint) && <span className="folio shrink-0" aria-hidden="true">{String(cmd.hint)}</span>}
+                    {'hint' in cmd && Boolean(cmd.hint) && <span className="folio shrink-0" aria-hidden="true"><ArrowUpRight size={16}/></span>}
                     {cmd.meta && (
                       <span className={`folio shrink-0 ${isActive ? 'folio-signal' : ''}`}>{cmd.meta}</span>
                     )}

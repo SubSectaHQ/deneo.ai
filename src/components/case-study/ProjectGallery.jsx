@@ -1,11 +1,15 @@
-import { useRef, useState } from 'react';
+import { MotionContext, pulse } from '@/components/layout/Motion';
+import { useSearchParams } from 'react-router-dom';
+import { useContext, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, Maximize2, X } from 'lucide-react';
 import Shot from '@/components/ui/Shot';
 import { PROJECT_SHOTS } from '@/lib/projectShots';
 
 export default function ProjectGallery({ project }) {
   const shots = PROJECT_SHOTS[project.slug] ?? [];
-  const [index, setIndex] = useState(0);
+  const [params] = useSearchParams();
+  const { tactile } = useContext(MotionContext);
+  const [index, setIndex] = useState(() => Math.max(0, shots.findIndex(s => s.name === params.get('screen'))));
   const dialog = useRef(null);
   const start = useRef(null);
   if (!shots.length) return null;
@@ -21,7 +25,10 @@ export default function ProjectGallery({ project }) {
       if (!start.current) return;
       const dx = start.current.clientX - e.changedTouches[0].clientX;
       const dy = start.current.clientY - e.changedTouches[0].clientY;
-      if (Math.abs(dx) > Math.max(55, Math.abs(dy)*1.5)) move(Math.sign(dx));
+      if (Math.abs(dx) > Math.max(55, Math.abs(dy)*1.5)) {
+        move(Math.sign(dx));
+        if (tactile) pulse();
+      }
       start.current = null;
     },
   };
@@ -35,7 +42,7 @@ export default function ProjectGallery({ project }) {
     </div>}
   </div>;
   return <section className="gallery" aria-label={project.title + ' gallery'} onKeyDown={keys}>
-    <button className="preview" aria-label={'Enlarge ' + current.caption} onClick={() => dialog.current.showModal()} {...gestures}>
+    <button className="preview" data-kind={current.kind} aria-label={'Enlarge ' + current.caption} onClick={() => dialog.current.showModal()} {...gestures}>
       <Shot key={current.name} name={current.name} alt={current.caption} eager objectPosition="center"/>
       <Maximize2/>
     </button>
