@@ -204,6 +204,38 @@ export const PROJECT_SHOTS = {
       "caption": "The supporter merchandise store.",
       "kind": "Web"
     }
+  ],
+  "emma-beyond-borders": [
+    {
+      "name": "emma-beyond-borders-home",
+      "caption": "A view over the Andes opens the homepage, with a choice to book a consultation or send an enquiry.",
+      "kind": "Web"
+    },
+    {
+      "name": "emma-beyond-borders-guides",
+      "caption": "Emma’s Mount Fuji photograph introduces the destination guides.",
+      "kind": "Web"
+    },
+    {
+      "name": "emma-beyond-borders-overview",
+      "caption": "The Command Centre brings the editorial desk, release calendar and publication atlas together.",
+      "kind": "Studio"
+    },
+    {
+      "name": "emma-beyond-borders-desk",
+      "caption": "The homepage editor shows the saved draft alongside the version visitors can see.",
+      "kind": "Studio"
+    },
+    {
+      "name": "emma-beyond-borders-layout",
+      "caption": "The team can reorder nine homepage sections, then compare the result with the live page.",
+      "kind": "Studio"
+    },
+    {
+      "name": "emma-beyond-borders-tablet",
+      "caption": "A tablet preview shows how the same homepage adapts before publication.",
+      "kind": "Studio"
+    }
   ]
 };
 

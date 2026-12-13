@@ -214,5 +214,41 @@
     "width": 1440,
     "height": 900,
     "lqip": "data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAABwAgCdASoQAAoAAUAmJZQCdAYsPqwXaVxK5RPAAP6puxmiX1pXoAcXy01eTKxxzd0O1jpfRn19h2juRLq+Bu+t5PRTazHR02rT6j+x3/urJx/pvoZrHKOB2+CoyDWv2y54P3nX+14fbC39GOYX9/+LJz5GxsrA0PxZ0RdWdkJxMiGebpA3vuojSjyScAAA"
+  },
+  "emma-beyond-borders-home": {
+    "src": "/shots/emma-beyond-borders-home.webp",
+    "width": 1348,
+    "height": 926,
+    "lqip": "data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAACQAgCdASoQAAsAAUAmJYwCdAabhnm79TBAxW9qLAD+6Ir4Kyk0x2Tgp31O+MRnuQN1exJycDCzr+x2TKIJmqKSSzfUFkP5zyygF4NYHVf1n/5tcxh04lNu6+R31dk7WLRkcS4suFbTwaZwdhzmjf9y1bf/JLjkRKv6Qz8ucLdJOUk8i+AAAA=="
+  },
+  "emma-beyond-borders-guides": {
+    "src": "/shots/emma-beyond-borders-guides.webp",
+    "width": 1348,
+    "height": 926,
+    "lqip": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAADQAgCdASoQAAsAAUAmJQBOjXAW/+LW038/qb2NFZAAAP5b/+wkj/VRnNKaNuE9Dbf+GY53n9RbVOhNJkfqtKldcWyevM2AjQVNzavU2r1YdB1Tgs8SFKz/v+y8MkXhXjXD+KdcHjW8WjtJ90HQCewM6LcgPs+WV7qjyu538AA="
+  },
+  "emma-beyond-borders-overview": {
+    "src": "/shots/emma-beyond-borders-overview.webp",
+    "width": 1348,
+    "height": 624,
+    "lqip": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAAAwAgCdASoQAAcAAUAmJZQCdAYqrvt999BLMAD+9v/d4r/PPTc1y4XLZnUKvVf0fzF9BeRFBMqCl/NCZrcxn6aXHWK4L4GrxJdkVlC/DTE00z15H0M0sWtAFSq0sAAA"
+  },
+  "emma-beyond-borders-desk": {
+    "src": "/shots/emma-beyond-borders-desk.webp",
+    "width": 1348,
+    "height": 620,
+    "lqip": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAAAwAgCdASoQAAcAAUAmJZQCdAYt9lbs2zMwmAD+9+Hui9H5l+OnksI//lqvPF+/4nluJkc6JHr+HkdIhe58+uZuGB0nYQR3+q/poAqlJUffsUtQ7jcPriebI6MRDYGkRquDF56cxwH1AAAA"
+  },
+  "emma-beyond-borders-layout": {
+    "src": "/shots/emma-beyond-borders-layout.webp",
+    "width": 1084,
+    "height": 752,
+    "lqip": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAADQAQCdASoQAAsAAUAmJZQCsAEN4h5PYAD+/pbvPTmHKSe0N+d34/gp6dqs/iWtVGOISCuQaGI+57IApa4FaBJAJ1UuFA+5HFswkAAA"
+  },
+  "emma-beyond-borders-tablet": {
+    "src": "/shots/emma-beyond-borders-tablet.webp",
+    "width": 1084,
+    "height": 870,
+    "lqip": "data:image/webp;base64,UklGRqIAAABXRUJQVlA4IJYAAACwAgCdASoQAA0AAUAmJYwCdH8G6AFPcYAX+CHHHoAA/vVif81Wnm3K/9tdviwNdWhdVbnngo1znL3+4oihHlibrSdkd2NMPhI9dqU2VRb3K15+ZBv9zYxUl3/E6qlfZ1JhteeMZH2Ow2OX2yZUgJuFas39+Xn+NNTiJv6zlTU+CZATLI/kIdWlZ8OAt+LeP5Fkk3sbQAA="
   }
 }

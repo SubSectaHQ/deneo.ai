@@ -7,9 +7,9 @@ const { PROJECT_SHOTS } = await import('../src/lib/projectShots.js');
 
 test('every public case study has a stable route, copy and a gallery', () => {
   const slugs = new Set(SEED_PROJECTS.map(p => p.slug));
-  assert.equal(SEED_PROJECTS.length, 12);
+  assert.equal(SEED_PROJECTS.length, 13);
   assert.equal(slugs.size, SEED_PROJECTS.length);
-  assert.equal(SEED_PROJECTS.filter(p => p.url).length, 11);
+  assert.equal(SEED_PROJECTS.filter(p => p.url).length, 12);
   for (const p of SEED_PROJECTS) {
     assert.match(p.slug, /^[a-z0-9-]+$/);
     if (p.url) assert.equal(new URL(p.url).protocol, 'https:');
@@ -58,4 +58,15 @@ test('every project slug in the shot map exists in the project data', () => {
   for (const slug of Object.keys(PROJECT_SHOTS)) {
     assert.ok(slugs.has(slug), `PROJECT_SHOTS has unknown slug: ${slug}`);
   }
+});
+
+test('Emma Beyond Borders pairs a public travel site with local Studio captures', () => {
+  const project = SEED_PROJECTS.find(p => p.slug === 'emma-beyond-borders');
+  assert.equal(project.url, 'https://ebbtravel.com.au/');
+  assert.ok(project.tags.includes('Websites') && project.tags.includes('Business software'));
+  const shots = PROJECT_SHOTS[project.slug];
+  assert.equal(shots[0].kind, 'Web');
+  assert.equal(shots.filter(s => s.kind === 'Studio').length, 4);
+  assert.equal(new Set(shots.map(s => s.name)).size, shots.length);
+  assert.doesNotMatch(JSON.stringify({project, shots}), /@|\/admin/);
 });

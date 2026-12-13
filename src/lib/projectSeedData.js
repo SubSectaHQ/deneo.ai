@@ -30,6 +30,20 @@ export const SEED_PROJECTS = [
     techStack: ['Next.js', 'TypeScript', 'PostgreSQL', 'Stripe Connect', 'SwiftUI', 'tvOS'],
   },
   {
+    slug: 'emma-beyond-borders', title: 'Emma Beyond Borders', category: 'Travel & publishing',
+    url: 'https://ebbtravel.com.au/', tags: ['Websites', 'Business software'],
+    shortDesc: 'A travel website for Emma’s clients and a publishing studio for the advisers who plan their trips.',
+    problem: 'A cruise offer can change while a traveller is still deciding where to go. Emma’s team needs to update packages quickly, check what visitors will see and keep unfinished edits private.',
+    solution: 'Travellers browse destination guides, holiday packages and cruise deals, then book a consultation or send an enquiry. The same team that advises them can manage the site through EBBT Studio.',
+    features: [
+      ['Plan a trip', 'A traveller can start with a destination or a travel style, then choose an in-person, phone or video consultation.'],
+      ['Build the page', 'Editors arrange sections for photos, offers, travel styles and adviser profiles. They can reuse a section on another page.'],
+      ['Check the release', 'The team can preview a draft on phone, tablet and desktop, then compare it with the live page before the owner publishes.'],
+    ],
+    architecture: 'The Studio keeps a working draft separate from the published page. Its Command Centre connects the editorial desk, photo library and release calendar, so advisers can move from writing a guide to checking when it goes live.',
+    techStack: ['EBBT Studio', 'Content management', 'Version history', 'Responsive previews', 'Calendly'],
+  },
+  {
     slug: 'ticketing-os', title: 'canitick.it', category: 'Ticketing',
     url: 'https://canitick.it/', tags: ['Events', 'Business software', 'Mobile apps'],
     shortDesc: 'Ticket sales, promoter tracking and door operations for independent events.',

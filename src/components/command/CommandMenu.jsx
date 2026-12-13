@@ -91,7 +91,7 @@ export default function CommandMenu({ open, onOpenChange }) {
       group: 'Projects',
       label: p.title,
       meta: p.category,
-      terms: `${p.title} ${p.slug} ${p.category ?? ''} ${(p.tags ?? []).join(' ')} ${(p.techStack ?? []).join(' ')} case study`,
+      terms: `${p.title} ${p.slug} ${p.url ?? ''} ${p.category ?? ''} ${(p.tags ?? []).join(' ')} ${(p.techStack ?? []).join(' ')} case study`,
       run: go(`/systems/${p.slug}`),
     }));
 
