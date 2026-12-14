@@ -1,0 +1,86 @@
+export const stages=['Research','Enquiry','Discovery','Proposal','Won','Delivered','Lost'];
+export const outcomes=['No contact','Replied','Booked','Unsubscribed','Declined','Hard bounce','Complaint'];
+export const stopReasons=outcomes.slice(3);
+export const channels=['Website','Referral','Event','AV hire','Gym','Research','Other'];
+export const today=()=>new Date(Date.now()+36000000).toISOString().slice(0,10);
+export const normal=s=>String(s||'').trim().toLowerCase();
+export const newDeal=()=>({id:crypto.randomUUID(),created:today(),name:'',organisation:'',email:'',brief:'',source:'Referral',stage:'Enquiry',outcome:outcomes[0],next:'',due:'',notes:'',proof:'',consentDate:'',purpose:'',events:[],tasks:[]});
+export function validSource(value) {
+  try {
+    const u=new URL(value);
+    return u.protocol==='https:' && !u.username && !u.password && u.host.includes('.') && !u.search && !u.hash;
+  } catch {return false;}
+}
+const domain=s=>validSource(s)?new URL(s).hostname.replace(/^www\./,''):'';
+export function research(list,existing){
+  if(!Array.isArray(list)||list.length>50||!list.length)throw Error('Import between 1 and 50 research records.');
+  const known=new Set(existing.flatMap(d=>[domain(d.url),normal(d.organisation)]).filter(Boolean));
+  const rows=[];
+  for(const r of list){
+    const fields=['name','location','fact','hypothesis','question','role','checked'];
+    if(!r||fields.some(f=>typeof r[f]!=='string'||!r[f].trim()||r[f].length>1000)||!validSource(r.url)||
+       !Array.isArray(r.scores)||r.scores.length!==5||!r.scores.every(v=>[0,1,2].includes(v))||
+       !/^\d{4}-\d{2}-\d{2}$/.test(r.checked)||r.checked>today()||!Number.isFinite(Date.parse(r.checked))||
+       fields.some(f=>r[f].includes('@')))throw Error('Check the research fields, dates, scores and public HTTPS links. Omit personal contacts.');
+    const host=domain(r.url);
+    if(known.has(host)||known.has(normal(r.name)))continue;
+    known.add(host); known.add(normal(r.name));
+    rows.push({...newDeal(),organisation:r.name,url:r.url,stage:'Research',source:'Research',next:'Verify the workflow and relationship',research:{
+      location:r.location,fact:r.fact,hypothesis:r.hypothesis,question:r.question,role:r.role,checked:r.checked,scores:r.scores}});
+  }
+  return rows;
+}
+export function gate(deal,{deals,stops},date=today()) {
+  const email=normal(deal.email);
+  if(stopReasons.includes(deal.outcome)||stops.some(s=>s.email===email))return 'Stopped across this workspace';
+  if(deal.outcome!==outcomes[0]||deal.appointment||['Lost','Won','Delivered'].includes(deal.stage))return 'Handle personally. Follow-ups paused';
+  if(deal.stage==='Research')return 'Research only';
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||!deal.name?.trim())return 'Add a verified contact';
+  if(deals.some(d=>d.id!==deal.id && normal(d.email)===email))return 'Resolve duplicate contact first';
+  if(!deal.proof?.trim()||!deal.consentDate||deal.consentDate>date||!Number.isFinite(Date.parse(deal.consentDate))||
+     !deal.purpose?.trim()||!deal.emailOptIn||normal(deal.consentFor)!==email)return 'Record express email permission and scope';
+  if(!deal.observation?.trim())return 'Add the agreed topic';
+  return '';
+}
+export function saveDeal(data,d){
+  if(!d.name.trim()&&!d.organisation.trim()) throw Error('Enter a name or organisation.');
+  const email=normal(d.email);
+  if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))throw Error('Check the email address.');
+  if(d.monthly && (!/^\d{1,8}(\.\d{1,2})?$/.test(d.monthly)))throw Error('Check the monthly amount.');
+  if(d.url && !validSource(d.url))throw Error('Use a public HTTPS page without query parameters.');
+  const other=data.deals.filter(x=>x.id!==d.id);
+  const numbers=(d.invoices||[]).map(i=>normal(i.number));
+  if(other.some(x=>x.invoices?.some(i=>numbers.includes(normal(i.number)))))throw Error('Another client has this invoice number.');
+  if(d.appointment && other.some(x=>x.appointment && Math.abs(Date.parse(x.appointment+'+10:00')-Date.parse(d.appointment+'+10:00'))<900000))throw Error('Another 15-minute consultation overlaps that time.');
+  const old=data.deals.find(x=>x.id===d.id);
+  const stops=[...data.stops];
+  if(stopReasons.includes(d.outcome)){
+    if(!email)throw Error('Enter the address to suppress before recording this outcome.');
+    if(!stops.some(s=>s.email===email))stops.push({email,date:today(),reason:d.outcome});
+  }
+  const events=d.events.length<(old?.events.length||0)?[...old.events]:[...d.events];
+  if(!old||d.stage!==old.stage||d.outcome!==old.outcome)events.push({date:today(),text:d.stage+' · '+d.outcome});
+  return {...data,deals:[{...d,email,events,updated:today()},...other],stops};
+}
+export function report(deals,finance) {
+  const n=stage=>deals.filter(d=>d.stage===stage).length;
+  const total={research:n('Research'),qualified:0,proposals:0,won:n('Won')+n('Delivered'),pipeline:0,paid:0,outstanding:0,recurring:0};
+  for(const d of deals){
+    const m=finance(d);
+    if(d.held)total.qualified++;
+    if(d.events?.some(e=>e.text.startsWith('Proposal · ')))total.proposals++;
+    if(d.stage==='Proposal')total.pipeline+=m.quoted;
+    if(['Won','Delivered'].includes(d.stage))total.recurring+=Number(d.monthly)||0;
+    total.paid+=m.paid;total.outstanding+=m.outstanding;
+  }
+  return total;
+}
+// Allow-list only the client-approved parts. Internal notes and commercial working never leave the desk.
+export function snapshot(d){
+  return {project:d.publicName||d.organisation||d.name,updated:today(),status:d.publicUpdate||'',decision:d.decision||'',milestones:(d.tasks||[]).filter(t=>t.shared).map(t=>({name:t.name,done:t.done===true})),resources:(d.resources||[]).filter(t=>validSource(t.url)).map(({name,url})=>({name,url}))};
+}
+export function calendar(d){
+  const start=Date.parse(d.appointment+'+10:00');
+  const stamp=n=>new Date(n).toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
+  return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Deneo.AI//Consultation//EN','BEGIN:VEVENT','UID:'+d.id+'@deneo.ai','DTSTAMP:'+stamp(Date.now()),'DTSTART:'+stamp(start),'DTEND:'+stamp(start+900000),'SUMMARY:Deneo.AI project review','END:VEVENT','END:VCALENDAR',''].join('\r\n');
+}

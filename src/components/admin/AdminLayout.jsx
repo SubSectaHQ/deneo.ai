@@ -21,6 +21,7 @@ import {
 
 const NAV_ITEMS = [
   { label: 'Dashboard', to: '/admin', icon: Home, desc: 'Command center' },
+  { label: 'Business desk', to: '/admin/desk', icon: Command, desc: 'Pipeline and delivery' },
   { label: 'Inquiries', to: '/admin/inquiries', icon: MessageSquare, desc: 'Project intake' },
   { label: 'Invoices', to: '/admin/invoices', icon: FileText, desc: 'Billing workflow' },
   { label: 'Clients', to: '/admin/clients', icon: Users, desc: 'Relationship base' },

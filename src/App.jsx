@@ -18,6 +18,8 @@ import Contact from './pages/Contact';
 
 // The gated back office is a different application that happens to share a
 // domain. No public visitor should download it.
+const Desk = lazy(() => import('./desk/Desk.jsx'));
+const Client = lazy(() => import('./desk/Client.jsx'));
 const AdminProtectedRoute = lazy(() => import('./components/AdminProtectedRoute'));
 const AdminDashboard = lazy(() => import('./pages/admin/AdminDashboard'));
 const AdminInquiries = lazy(() => import('./pages/admin/AdminInquiries'));
@@ -65,6 +67,8 @@ function App({ Router = BrowserRouter, url = undefined }) {
               <Route path="/systems/:slug" element={<SystemDetail />} />
               <Route path="/about" element={<About />} />
               <Route path="/contact" element={<Contact />} />
+              <Route path="/admin/desk" element={<Desk />} />
+              <Route path="/client" element={<Client />} />
               <Route element={<AdminProtectedRoute />}>
                 <Route path="/admin" element={<AdminDashboard />} />
                 <Route path="/admin/inquiries" element={<AdminInquiries />} />

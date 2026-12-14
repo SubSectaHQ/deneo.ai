@@ -1,0 +1,78 @@
+.desk{--dc:#36edf4;--dl:#2a383e;--dm:#abbcc3;color-scheme:dark;min-height:100svh;background:radial-gradient(ellipse at 72% -10%,#0c343c80,transparent 52%),#070b0e;color:#f0f6fa;font:400 16px/1.55 Archivo,system-ui,sans-serif;overflow-wrap:anywhere}
+.desk *{box-sizing:border-box;min-width:0}
+.desk-shell{max-width:1180px;margin:auto;padding:0 clamp(16px,4vw,48px) 92px}
+.desk h1,.desk h2,.desk h3{line-height:1.05;font-weight:650;letter-spacing:-.04em;color:inherit}
+.desk h1{font-size:clamp(36px,5vw,64px)}
+.desk h2{font-size:clamp(24px,2.2vw,34px)}
+.desk :is(p,.muted){color:var(--dm);font-size:14px;line-height:1.55}
+.desk .eyebrow,.desk-tiles span{font:500 11px/1.55 'JetBrains Mono',monospace;text-transform:uppercase;color:var(--dc);letter-spacing:.095em}
+.desk a{color:var(--dc);display:inline-flex;gap:6px;align-items:center}
+.desk .desk-top,.desk-heading,.desk-tools,.desk .row-actions,.desk-tabs{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}
+.desk-top{border-bottom:1px solid var(--dl);padding:20px 0}
+.desk .row-actions{gap:9px;justify-content:flex-start}
+.desk-heading{margin:clamp(24px,5vw,58px) 0 30px;outline:0}
+.desk-heading h1{margin:9px 0 0}
+.desk-body,.desk .desk-card,.desk form{display:grid;gap:16px;align-content:start;grid-template-columns:minmax(0,1fr)}
+.desk-body{margin:0 0 20px;padding:0;border:none}
+.desk-access{min-height:100svh;display:grid;align-items:center;gap:8%;margin:auto;max-width:1060px;grid-template-columns:1fr 1fr;padding:40px clamp(20px,4vw,64px)}
+.desk-access h1{font-size:clamp(54px,7vw,100px);margin:38px 0 24px;line-height:.94;letter-spacing:-.065em}
+.desk-access>div>p{font-size:19px;max-width:32ch}
+.desk .desk-card{padding:clamp(18px,3vw,32px);border-radius:18px;background:#0d151a;border:1px solid var(--dl)}
+.desk .desk-section,.desk-event{padding:14px 0;display:grid;gap:10px;border-top:1px solid var(--dl)}
+.desk-event{white-space:pre-wrap;grid-template-columns:auto 1fr}
+.desk-event time{color:var(--dc)}
+.desk :is(button,select){cursor:pointer}
+.desk button{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:11px 16px;min-height:44px;background:var(--dc);border-radius:10px;font-size:14px;line-height:1.4;font-weight:650;color:#03161c;border:1px solid transparent;transition:background .15s,border-color .15s}
+.desk button.secondary,.desk .desk-tabs button{color:#e4eff5;background:#131f26;border-color:#33464f}
+.desk button:hover:not(:disabled){background:white;color:#081418}
+.desk button:disabled{opacity:.52;cursor:default}
+.desk button.desk-back{color:#b6dce7;background:none;padding:0;min-height:32px}
+.desk button.desk-back:hover:not(:disabled){color:var(--dc);background:none}
+.desk :is(input,textarea,select){display:block;padding:11px 12px;min-height:46px;box-shadow:none;line-height:1.45;border:1px solid #334750;background:#060c10;color:#f6fbfc;border-radius:9px;font-size:16px;width:100%;max-width:100%;font-weight:400}
+.desk textarea{resize:vertical}
+.desk label{color:#cfdee5;display:grid;gap:7px;font-size:14px}
+.desk label.check{display:flex;align-items:center;cursor:pointer}
+.desk .check input{width:18px;height:18px;flex:none;min-height:0;accent-color:var(--dc)}
+.desk :is(input,textarea,select,button,a,summary):focus-visible{outline:2px solid var(--dc);outline-offset:3px}
+.desk .desk-grid,.desk-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.desk .wide{grid-column:1/-1}
+.desk-tiles{grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid var(--dl);padding:26px 0;margin:0 0 10px}
+.desk-tiles>div{border-left:2px solid var(--dl);padding-left:18px}
+.desk-tiles>div:first-child{border-color:var(--dc)}
+.desk-tiles span{color:#abc1ca;letter-spacing:.035em}
+.desk-tiles strong{display:block;font-size:clamp(24px,3vw,37px);line-height:1.15;margin-top:7px;font-weight:580;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.desk .desk-scroll{overflow:auto}
+.desk details.desk-card{display:block;padding:17px 20px}
+.desk details[open]>*+*{margin-top:12px}
+.desk summary{cursor:pointer;font-size:15px}
+.desk table{width:100%;border-collapse:collapse;font-size:14px}
+.desk th,.desk td{padding:12px;text-align:right;border-bottom:1px solid var(--dl)}
+.desk :is(th,td):first-child{text-align:left}
+.desk-tools{margin-top:18px}
+.desk-tools .row-actions{display:grid;grid-template-columns:1.5fr 1fr}
+.desk .desk-search{position:relative}
+.desk .desk-search svg{position:absolute;top:15px;left:12px}
+.desk .desk-search input{padding-left:36px}
+.desk button.desk-item{display:grid;grid-template-columns:1.5fr .7fr 1.4fr .7fr 18px;justify-items:start;text-align:left;color:#e7f2f5;background:#111b21;padding:20px;font-weight:450;gap:16px}
+.desk button.desk-item:hover:not(:disabled){background:#142933;border-color:#277784;color:white}
+.desk-item strong{font-size:17px}
+.desk-item small{display:block;margin-top:5px;font:400 13px/1.4 Archivo,sans-serif;color:var(--dm)}
+.desk-item .urgent,.desk [role=alert]{color:#ffbb9e}
+.desk [role=alert],.desk [role=status]{padding:14px;border-left:2px solid currentColor;margin:8px 0 14px;background:#13191e}
+.desk [role=status]{color:var(--dc)}
+.desk-tabs{justify-content:flex-start;gap:8px;margin:0 0 8px}
+.desk .desk-tabs [aria-pressed=true]{border-color:var(--dc);color:var(--dc);background:#0d2a30}
+@media(max-width:760px){
+.desk-access,.desk .desk-grid{grid-template-columns:minmax(0,1fr);gap:18px}
+.desk-access{align-content:center}.desk-access h1{margin:22px 0 12px}.desk-access h1 br{display:none}.desk-access h1 br+*{margin-left:.2em}
+.desk-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 10px}
+.desk-tiles>div{padding-left:10px}
+.desk .desk-top{gap:10px}.desk-top img{width:102px}
+.desk .desk-top button,.desk .desk-tabs button{font-size:13px;padding:9px 11px}
+.desk-tabs{display:grid;grid-template-columns:1fr 1fr}
+.desk button.desk-item{grid-template-columns:1.4fr 1fr;gap:12px;padding:15px}.desk-item svg{display:none}
+.desk .desk-body{gap:12px}
+.desk .desk-tools{display:grid;grid-template-columns:1fr}
+.desk .desk-tools .row-actions{grid-template-columns:minmax(0,1fr) 116px}
+.desk .desk-event{grid-template-columns:1fr}
+}

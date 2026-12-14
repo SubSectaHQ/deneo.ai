@@ -1,0 +1,28 @@
+.dq {display:grid;gap:16px;grid-template-columns:minmax(0,1fr);overflow-wrap:anywhere}
+.dq .desk-card,.dq .desk-field,.dq .desk-grid>* {min-width:0}
+.dq .desk-field {display:grid;gap:6px}
+.dq .desk-field :is(input,textarea,select){box-sizing:border-box;width:100%;min-width:0}
+.dq .desk-grid,.dq .row-actions {margin-block:12px}
+.dq :is(.desk-card,.dq-internal) h3 {font-size:18px;letter-spacing:-.02em}
+.dq .dq-line {display:grid;grid-template-columns:minmax(0,3fr) minmax(78px,1fr) minmax(88px,1fr) auto;align-items:end;gap:9px;margin:14px 0}
+.dq .dq-line button {margin:0}
+.dq .dq-check {display:flex;align-items:flex-start;gap:10px;line-height:1.5;cursor:pointer;margin:8px 0}
+.dq .dq-check input[type="checkbox"] {margin:3px 0 0;flex:0 0 17px;min-height:0;width:17px;height:17px;accent-color:#16edf2}
+.dq .dq-summary {display:flex;justify-content:flex-end;gap:20px;flex-wrap:wrap;margin:16px 0;font-size:13px;font-variant-numeric:tabular-nums}
+.dq .dq-summary b {display:block;font-size:17px}
+.dq .dq-summary span:last-child b {color:#39e6e8}
+.dq .dq-internal {margin:10px 0}
+.dq .dq-internal summary {cursor:pointer;padding:8px 0;color:#a9ebef}
+.dq .dq-internal p {font-size:14px;margin:8px 0}
+.dq [role="alert"] {color:#ffb6a8}
+.dq button:disabled {opacity:.55;cursor:not-allowed}
+dialog.dq-modal[open] {position:fixed;inset:0;margin:auto;display:flex;flex-direction:column;gap:8px;padding:12px;width:min(840px,96vw);height:92dvh;max-height:96vh;border-radius:12px;border:1px solid #2c4551;background:#0d171f;color:#fff;box-sizing:border-box}
+dialog.dq-modal::backdrop {background:rgba(2,6,10,.83)}
+dialog.dq-modal .row-actions {display:flex;gap:8px;justify-content:space-between;margin:0}
+dialog.dq-modal iframe {width:100%;flex:1;border:none;background:white;border-radius:6px}
+@media(max-width:850px){
+ .dq .dq-line {grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .dq .dq-line label:first-child {grid-column:1/-1}
+ .dq .dq-line button {justify-self:start}
+ .dq .dq-summary {gap:12px;justify-content:flex-start}
+}
