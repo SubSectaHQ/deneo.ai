@@ -70,3 +70,13 @@ test('reject impossible research dates and non-string source fields',()=>{
  assert.throws(()=>research([item],[]));
  assert.throws(()=>research([{...item,checked:'2025-02-01',url:[item.url]}],[]));
 });
+import {readFileSync} from 'node:fs';
+test('desk emails use private single-use fragments on the Deneo origin',()=>{
+  for(const name of ['magic-link','signup-confirmation']){
+    const body=readFileSync(new URL('../supabase/templates/'+name+'.html',import.meta.url),'utf8');
+    assert.match(body,/alt="Deneo.AI"/);
+    const urls=[...body.matchAll(/href="([^"]*\{\{[^"]+)"/g)].map(m=>m[1]);
+    assert.deepEqual(urls,Array(2).fill('https://www.deneo.ai/admin/desk#desk_signin={{ .TokenHash }}'));
+    assert.doesNotMatch(body,/supabase|redirect_to|<script|<form/i);
+  }
+});

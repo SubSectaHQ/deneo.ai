@@ -7,7 +7,7 @@ import {derive,download,persist,unseal,vaultKey} from './vault';
 import {channels,stages,today,newDeal,saveDeal,research,report,normal} from './pipeline';
 import {Outreach,Delivery,Field,Choice,ImportPanel} from './Tools';
 import './desk.css';
-import {available,callback,signIn,connect,backup,signOut} from './cloud';
+import {available,callback,signIn,redeem,connect,backup,signOut} from './cloud';
 import Inbox from './Inbox';
 
 const money=n=>new Intl.NumberFormat('en-AU',{style:'currency',currency:'AUD',minimumFractionDigits:0}).format(n);
@@ -15,7 +15,7 @@ const label=d=>d.organisation||d.name||'New opportunity';
 const due=d=>d.due&&d.due<=today()&&!['Lost','Delivered'].includes(d.stage);
 const Brand=()=> <a href="/" aria-label="Deneo home"><img width="137" alt="Deneo.AI" src="/deneo-wordmark.webp"/></a>;
 
-function Unlock({open,cloud,checking,alert}){
+function Unlock({open,cloud,checking,alert,pending,confirmLink,cancelLink}){
   const [sent,setSent]=useState(false);
   const [useRemote,setUseBackup]=useState(false);
   async function emailLink(e){
@@ -53,14 +53,19 @@ function Unlock({open,cloud,checking,alert}){
     <div><Brand/><h1>Business <br/>desk</h1><p>Enquiries, quotes and project delivery in one private workspace.</p></div>
     <div className="desk-body">
     {alert&&<p role="alert">{alert}</p>}
-    {checking?<p>Verifying owner access…</p>:!cloud && available?<form className="desk-card" onSubmit={emailLink}>
+    {checking?<p>Verifying owner access…</p>:pending?<section className="desk-card">
+      <h2>Confirm sign-in</h2>
+      <p>Continue if you requested this Deneo.AI email on a device you trust. Your private records will stay locked until you enter your passphrase.</p>
+      <button onClick={confirmLink}>Continue to Business Desk <ChevronRight size={17}/></button>
+      <button className="secondary" onClick={cancelLink}>Cancel sign-in</button>
+    </section>:!cloud && available?<form className="desk-card" onSubmit={emailLink}>
       <h2>Connect website enquiries</h2>
       <p>Sign in first for the owner inbox, billing profile and encrypted online backup. This does not unlock your records.</p>
-      {sent?<p role="status">Check your inbox. Open the sign-in link on this device.</p>:<>
+      {sent?<p role="status">Check your inbox for a message from Deneo.AI. Open the link on this device and confirm sign-in.</p>:<>
         <label>Owner email<input type="email" required name="email" autoComplete="email"/></label>
         <button disabled={busy}>Email a sign-in link</button></>}
     </form>:null}
-    {!checking&&<form onSubmit={start} className="desk-card">
+    {!checking&&!pending&&<form onSubmit={start} className="desk-card">
       {cloud&&<p role="status">Owner connected · {cloud.box?'Online backup v'+cloud.revision:'No online backup yet'}</p>}
       {cloud?.box&&cloud.box!==saved&&<>
         <label className="check"><input type="checkbox" checked={useRemote} onChange={e=>setUseBackup(e.target.checked)}/> Restore online backup instead</label>
@@ -221,16 +226,26 @@ export default function Desk(){
   const [login]=useState(callback);
   const [cloud,attach]=useState(null);
   const [checking,check]=useState(!!login.token);
+  const [pending,setPending]=useState(!!login.ticket&&!login.token&&!login.expired);
+  const cancelLink=()=>{login.ticket=null;setPending(false)};
+  async function confirmLink(){
+    if(!login.ticket||checking)return;
+    const ticket=login.ticket;
+    cancelLink();check(true);warn('');
+    try{attach(await connect(await redeem(ticket)))}
+    catch(err){warn(err.message)}
+    finally{check(false)}
+  }
   const [alert,warn]=useState(login.expired?'This link expired. Request a new one.':'');
   useEffect(()=>{
     let alive=true;
     if(login.token)connect(login.token).then(c=>{if(alive)attach(c)})
       .catch(err=>{if(alive)warn(err.message)}).finally(()=>{if(alive)check(false);login.token=null});
-    const clear=()=>{open(null);attach(null)};
+    const clear=()=>{login.ticket=null;setPending(false);open(null);attach(null)};
     window.addEventListener('pagehide',clear);
     return ()=>{alive=false;window.removeEventListener('pagehide',clear)};
   },[login]);
   function lock(){signOut(cloud?.token);open(null);attach(null)}
   useSeo('/admin/desk');
-  return <main className="desk">{state?<Workspace state={state} lock={lock}/>:<Unlock {...{open,cloud,checking,alert}}/>}</main>;
+  return <main className="desk">{state?<Workspace state={state} lock={lock}/>:<Unlock {...{open,cloud,checking,alert,pending,confirmLink,cancelLink}}/>}</main>;
 }
