@@ -48,8 +48,9 @@ export function research(list,existing){
     const host=domain(r.url);
     if(known.has(host)||known.has(normal(r.name)))continue;
     known.add(host); known.add(normal(r.name));
-    rows.push({...newDeal(),organisation:r.name,url:r.url,stage:'Research',source:'Research',next:'Verify the workflow and relationship',research:{
-      location:r.location,fact:r.fact,hypothesis:r.hypothesis,question:r.question,role:r.role,checked:r.checked,scores:r.scores,...proposed}});
+    const deal={...newDeal(),organisation:r.name,url:r.url,stage:'Research',source:'Research',next:'Verify the workflow and relationship',research:{
+      location:r.location,fact:r.fact,hypothesis:r.hypothesis,question:r.question,role:r.role,checked:r.checked,scores:r.scores,...proposed}};
+    deal.research.basis=researchBasis(deal);rows.push(deal);
   }
   return rows;
 }
@@ -69,13 +70,23 @@ export function draftContext(d,data){
   return JSON.stringify([d.id,d.name,d.organisation,normal(d.email),d.url,d.research,d.observation,d.source,d.stage,
     d.outcome,d.proof,d.consentDate,d.purpose,!!d.emailOptIn,d.consentFor,d.appointment,gate(d,data)]);
 }
+function researchBasis(d){
+  const r=d.research;
+  return JSON.stringify([normal(d.organisation),String(d.url||'').trim(),r?.location,r?.fact,r?.hypothesis,r?.question,
+    r?.role,r?.checked,r?.scores,r?.improvement,r?.subject,r?.body]);
+}
+export const researchNeedsReview=d=>!!d.research && d.research.basis!==researchBasis(d);
+const singleLine=value=>String(value||'').replace(/[\x00-\x1f\x7f-\x9f\u2028\u2029\u202a-\u202e\u2066-\u2069]+/g,' ').replace(/\s+/g,' ').trim();
 export function privateDraft(d){
-  const r=d.research, greeting=d.name?.trim().split(/\s+/)[0]||(d.organisation?.trim()?d.organisation.trim()+' team':'there');
-  const subject=r?.subject||d.observation?.trim()||'A website idea for '+(d.organisation?.trim()||'your business');
-  const body=r?.body||'Hi '+greeting+',\n\n'+(r?.fact||'I have an idea about '+(d.observation?.trim()||'your website and business tools')+'.')+
+  const review=researchNeedsReview(d),r=review?null:d.research;
+  const organisation=singleLine(d.organisation),name=review?'':singleLine(d.name),observation=review?'':singleLine(d.observation);
+  const greeting=name.split(/\s+/)[0]||(organisation?organisation+' team':'there');
+  const subject=singleLine(r?.subject||observation||'A website idea for '+(organisation||'your business')).slice(0,159)||'A website idea';
+  const intro=review?'I’m Dene, a Brisbane developer working remotely with businesses across Australia.':'I have an idea about '+(observation||'your website and business tools')+'.';
+  const body=r?.body||'Hi '+greeting+',\n\n'+(r?.fact||intro)+
     '\n\n'+(r?.improvement||'Would a short online review be useful? I can use a fictional example to explore which steps your existing tools already cover.')+
     '\n\n'+(r?.question||'If useful, request a time for a free 15-minute review and I’ll confirm what fits.');
-  return {subject:subject.slice(0,159),body:body+'\n\nDene Palmer\nDeneo.AI · dene@deneo.ai · 0401 359 153\nTo stop marketing emails, reply unsubscribe.'};
+  return {subject,body:body+'\n\nDene Palmer\nDeneo.AI · dene@deneo.ai · 0401 359 153\nTo stop marketing emails, reply unsubscribe.'};
 }
 export function saveDeal(data,d){
   if(!d.name.trim()&&!d.organisation.trim()) throw Error('Enter a name or organisation.');

@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {derive,seal,unseal} from '../src/desk/vault.js';
-import {saveDeal,newDeal,gate,snapshot,calendar,research,report,privateDraft,draftContext} from '../src/desk/pipeline.js';
+import {saveDeal,newDeal,gate,snapshot,calendar,research,report,privateDraft,draftContext,researchNeedsReview} from '../src/desk/pipeline.js';
 import {finance} from '../src/desk/quotes.js';
 const empty={deals:[],stops:[]};
 const create=()=>({...newDeal(),name:'Sample',organisation:'Demo',email:'test@example.com'});
@@ -75,6 +75,35 @@ test('legacy private drafts use evidence without inventing an inbound request',(
   assert.doesNotMatch(message.body,/you asked|you requested/i);assert.doesNotMatch(message.subject,/undefined/);
   const enquiry=privateDraft({...create(),observation:'equipment changes'});
   assert.equal(enquiry.subject,'equipment changes');assert.doesNotMatch(enquiry.body,/you asked|you requested/i);
+});
+test('every generated subject removes legacy line breaks and control characters',()=>{
+  const [d]=research([{...researchItem(),name:'Acme\r\nBcc: hidden'}],[]);
+  const draft=privateDraft(d);
+  assert.equal(draft.subject,'A website idea for Acme Bcc: hidden');
+  assert.doesNotMatch(draft.subject,/[\x00-\x1f\x7f-\x9f\u2028\u2029\u202a-\u202e\u2066-\u2069]/);
+  assert.doesNotMatch(draft.body,/\nBcc:/);
+  for(const observation of ['one\r\ntwo','one\u0000two','one\u0085two','one\u2028two','one\u2029two','one\u202etwo'])
+    assert.equal(privateDraft({...create(),observation}).subject,'one two');
+});
+test('changed or unbound research cannot repopulate a draft with old personalisation',()=>{
+  const item={...researchItem(),improvement:'Carry the selected quantity into the kit request.',subject:'Your kit-selection page',body:'Hi Example team,\n\nThe receiver shortcut could carry your selected quantity.'};
+  const [d]=research([item],[]);
+  assert.equal(researchNeedsReview(d),false);assert.ok(privateDraft(d).body.startsWith(item.body));
+  const changes=[{organisation:'Different Hire'},{url:'https://different.example.org/'},
+    {research:{...d.research,fact:'A new factual observation'}},{research:{...d.research,hypothesis:'A different hypothesis'}},
+    {research:{...d.research,question:'A new question?'}},{research:{...d.research,improvement:'Another recommendation'}},
+    {research:{...d.research,basis:undefined}}];
+  for(const patch of changes){
+    const changed={...d,name:'Old Person',observation:'Old agreed topic',...patch},draft=privateDraft(changed);
+    assert.equal(researchNeedsReview(changed),true);
+    for(const old of [item.fact,item.improvement,item.question,item.body,'Old Person','Old agreed topic'])
+      assert.ok(!draft.body.includes(old));
+    assert.notEqual(draft.subject,item.subject);assert.doesNotMatch(draft.subject,/Old agreed topic/);
+    assert.match(draft.body,/request a time for a free 15-minute review/);
+    assert.equal(gate(changed,empty),'Research only');
+  }
+  const renamed=privateDraft({...d,organisation:'Different Hire'});
+  assert.match(renamed.body,/^Hi Different Hire team,/);assert.doesNotMatch(renamed.body,/Example team/);
 });
 test('draft review context changes with the prospect, evidence, permission and stop state',()=>{
   const [d]=research([researchItem()],[]),before=draftContext(d,empty);
