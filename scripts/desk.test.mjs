@@ -51,3 +51,10 @@ test('track actual outcomes separately from draft prices',()=>{
   const data=saveDeal(saveDeal(empty,d),{...d,stage:'Won'});
   assert.deepEqual(report(data.deals,finance),{research:0,qualified:1,proposals:1,won:1,paid:0,outstanding:0,recurring:100,pipeline:0});
 });
+import {fromInquiry} from '../src/desk/pipeline.js';
+test('review requests are unconfirmed, deduplicated and never treated as permission',()=>{
+ const r={id:'submission',email:'test@example.com',name:'Visitor',brief:'[Review: hire]\nRequested: 2027-02-01 10:00 Brisbane (AEST, UTC+10)'};
+ const draft=fromInquiry(r);
+ assert.equal(draft.source,'AV hire');assert.ok(!draft.appointment);assert.ok(gate(draft,empty));
+ assert.throws(()=>saveDeal(saveDeal(empty,draft),fromInquiry(r)));
+});

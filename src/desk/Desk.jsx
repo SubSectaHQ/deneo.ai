@@ -3,20 +3,30 @@ import { ArrowUpRight, ArrowLeft, Plus, Lock, Download, Search, ChevronRight, Ch
 import { useSeo } from '@/lib/seo';
 import Quotes from './Quotes.jsx';
 import {finance} from './quotes.js';
-import {derive,download,persist,seal,unseal,vaultKey} from './vault';
+import {derive,download,persist,unseal,vaultKey} from './vault';
 import {channels,stages,today,newDeal,saveDeal,research,report,normal} from './pipeline';
 import {Outreach,Delivery,Field,Choice,ImportPanel} from './Tools';
 import './desk.css';
+import {available,callback,signIn,connect,backup,signOut} from './cloud';
+import Inbox from './Inbox';
 
 const money=n=>new Intl.NumberFormat('en-AU',{style:'currency',currency:'AUD',minimumFractionDigits:0}).format(n);
 const label=d=>d.organisation||d.name||'New opportunity';
 const due=d=>d.due&&d.due<=today()&&!['Lost','Delivered'].includes(d.stage);
 const Brand=()=> <a href="/" aria-label="Deneo home"><img width="137" alt="Deneo.AI" src="/deneo-wordmark.webp"/></a>;
 
-function Unlock({open}){
+function Unlock({open,cloud,checking,alert}){
+  const [sent,setSent]=useState(false);
+  const [useRemote,useBackup]=useState(false);
+  async function emailLink(e){
+    e.preventDefault();setBusy(true);setMessage('');
+    try{await signIn(String(new FormData(e.currentTarget).get('email')));setSent(true)}
+    catch(err){setMessage(err.message)}finally{setBusy(false)}
+  }
   const [file,setFile]=useState(null),[busy,setBusy]=useState(false),[message,setMessage]=useState('');
   const [saved]=useState(()=>{try{return localStorage.getItem(vaultKey)}catch{return null}});
-  const create=!saved&&!file;
+  const remote=useRemote&&cloud?.box;
+  const create=!saved&&!file&&!remote;
   async function start(e){
     e.preventDefault();
     const fields=new FormData(e.currentTarget),pass=String(fields.get('pass'));
@@ -24,24 +34,48 @@ function Unlock({open}){
     try{
       if(create&&pass!==fields.get('again'))throw Error('The passphrases do not match.');
       if(file&&file.size>8000000)throw Error('That file is too large.');
-      const state=create?{session:await derive(pass),data:{deals:[],stops:[]}}:await unseal(pass,file?await file.text():saved);
+      const state=create?{session:await derive(pass),data:{deals:[],stops:[]}}:await unseal(pass,remote||(file?await file.text():saved));
       state.session.previous=saved;
+      if(remote && saved!==remote && saved){
+        if(!window.confirm('Restore this backup over your local records? Download your current copy first if it contains unsaved work.'))return;
+      }
+      if(remote && saved!==remote){
+        if(localStorage.getItem(vaultKey)!==saved)throw Error('Your local data changed. Reload and try again.');
+        localStorage.setItem(vaultKey,remote);
+        state.session.previous=remote;
+      }
       if(create||file)await persist(state.session,state.data);
+      state.cloud=cloud;
       open(state);
     }catch(err){setMessage(err.message)}finally{setBusy(false)}
   }
   return <div className="desk-access">
     <div><Brand/><h1>Business <br/>desk</h1><p>Enquiries, quotes and project delivery in one private workspace.</p></div>
-    <form onSubmit={start} className="desk-card">
-      <Lock size={20}/><h2>{file?'Restore backup':create?'Start on this device':'Unlock your records'}</h2>
+    <div className="desk-body">
+    {alert&&<p role="alert">{alert}</p>}
+    {checking?<p>Verifying owner access…</p>:!cloud && available?<form className="desk-card" onSubmit={emailLink}>
+      <h2>Connect website enquiries</h2>
+      <p>Sign in first for the owner inbox, billing profile and encrypted online backup. This does not unlock your records.</p>
+      {sent?<p role="status">Check your inbox. Open the sign-in link on this device.</p>:<>
+        <label>Owner email<input type="email" required name="email" autoComplete="email"/></label>
+        <button disabled={busy}>Email a sign-in link</button></>}
+    </form>:null}
+    {!checking&&<form onSubmit={start} className="desk-card">
+      {cloud&&<p role="status">Owner connected · {cloud.box?'Online backup v'+cloud.revision:'No online backup yet'}</p>}
+      {cloud?.box&&cloud.box!==saved&&<>
+        <label className="check"><input type="checkbox" checked={useRemote} onChange={e=>useBackup(e.target.checked)}/> Restore online backup instead</label>
+        {saved&&<button type="button" className="secondary" onClick={()=>download(saved,'Deneo-local-'+today()+'.json')}>Download current local copy</button>}
+      </>}
+      <Lock size={20}/><h2>{file||remote?'Restore backup':create?'Start on this device':'Unlock your records'}</h2>
       <p>Encrypted in this browser. No automatic sync. Keep the passphrase and download a backup before clearing site data or switching devices. Lost passphrases cannot be reset.</p>
       <label>{create?'Choose a passphrase':'Passphrase'}<input required name="pass" minLength={14} type="password" autoComplete={create?'new-password':'current-password'} placeholder="At least 14 characters"/></label>
       {create&&<label>Repeat passphrase<input name="again" required type="password" autoComplete="new-password"/></label>}
-      {!saved&&<label>Or restore an encrypted desk backup<input type="file" accept=".json" onChange={e=>setFile(e.target.files?.[0])}/></label>}
+      {!saved&&!remote&&<label>Or restore an encrypted desk backup<input type="file" accept=".json" onChange={e=>setFile(e.target.files?.[0])}/></label>}
       {message&&<div role="alert">{message}</div>}
-      <button disabled={busy}>{busy?'Opening…':file?'Restore and open':create?'Create workspace':'Unlock'} <ChevronRight size={17}/></button>
+      <button disabled={busy}>{busy?'Opening…':file||remote?'Restore and open':create?'Create workspace':'Unlock'} <ChevronRight size={17}/></button>
       <a href="/admin" className="muted">Original admin <ArrowUpRight size={14}/></a>
-    </form>
+    </form>}
+    </div>
   </div>;
 }
 
@@ -65,7 +99,7 @@ function Overview({deals}){
   </>;
 }
 
-function Record({deal:d,update,tab,setTab,data}){
+function Record({deal:d,update,tab,setTab,data,supplier}){
   const [note,setNote]=useState('');
   const tabs=['Details','Follow-up','Quote & invoice','Delivery'];
   const field=(key,title,type='text',extras={})=><Field label={title} value={d[key]} onChange={v=>update({[key]:v})} type={type} {...extras}/>;
@@ -93,7 +127,7 @@ function Record({deal:d,update,tab,setTab,data}){
       </section>
     </>}
     {tab==='Follow-up'&&<Outreach {...{d,data,update,field}}/>}
-    {tab==='Quote & invoice'&&<Quotes deal={d} update={update}/>}
+    {tab==='Quote & invoice'&&<Quotes deal={d} update={update} supplier={supplier}/>}
     {tab==='Delivery'&&<Delivery {...{d,field,update}}/>}
   </>;
 }
@@ -104,6 +138,13 @@ function Workspace({state,lock}){
   const [status,setStatus]=useState(''),[error,setError]=useState(''),[saving,setSaving]=useState(false);
   const [changed,setChanged]=useState(false);
   const top=useRef(null);
+  async function upload(){
+    const cloud=state.cloud;setSaving(true);setStatus('');setError('');
+    try{
+      if(cloud.box&&!window.confirm('Replace the online backup with all saved records on this device? This does not merge the two copies.'))return;
+      await backup(cloud,state.session.previous);setStatus('Encrypted backup saved online · version '+cloud.revision);
+    }catch(err){setError(err.message)}finally{setSaving(false)}
+  }
   useEffect(()=>{
     const leave=e=>{if(changed){e.preventDefault();e.returnValue=true}};
     window.addEventListener('beforeunload',leave);
@@ -137,7 +178,8 @@ function Workspace({state,lock}){
     normal([d.name,d.email,d.organisation,d.brief,d.next].join(' ')).includes(normal(q))).sort((a,b)=>Number(!!due(b))-Number(!!due(a))||(a.due||'z').localeCompare(b.due||'z'));
   return <div className="desk-shell">
     <header className="desk-top"><Brand/><div className="row-actions">
-      <button className="secondary" disabled={saving||changed} onClick={()=>download(state.session.previous,'Deneo-desk-'+today()+'.json')}><Download size={16}/> Backup</button>
+      {state.cloud&&<button className="secondary" disabled={saving||changed} onClick={upload}>Back up online</button>}
+      <button className="secondary" disabled={saving||changed} onClick={()=>download(state.session.previous,'Deneo-desk-'+today()+'.json')}><Download size={16}/> Local copy</button>
       <button className="secondary" disabled={saving} onClick={()=>safeLeave(lock)}><Lock size={15}/> Lock</button>
     </div></header>
     <div className="desk-heading" tabIndex={-1} ref={top}>
@@ -154,6 +196,7 @@ function Workspace({state,lock}){
     <fieldset disabled={saving} className="desk-body">
       {!draft?<>{panel&&<ImportPanel add={add}/>}
         <Overview deals={data.deals}/>
+        {state.cloud&&<Inbox cloud={state.cloud} deals={data.deals} edit={edit}/>}
         <div className="desk-tools"><h2>Pipeline</h2><div className="row-actions"><label className="desk-search"><Search size={16}/><input type="search" placeholder="Search records" aria-label="Search records" value={q} onChange={e=>setQ(e.target.value)}/></label>
         <select aria-label="Filter by stage" value={filter} onChange={e=>setFilter(e.target.value)}>{['All','Due',...stages].map(x=><option key={x}>{x}</option>)}</select></div></div>
         {!list.length&&<section className="desk-card"><h2>{data.deals.length?'No matches':'Add your first opportunity'}</h2>
@@ -163,7 +206,7 @@ function Workspace({state,lock}){
           <span>{d.next||'Set next step'}<small className={due(d)?'urgent':''}>{d.due||'No due date'}</small></span>
           <span>{money(finance(d).quoted)}<small>Quote</small></span><ChevronRight size={17}/></button>)}
         <p className="muted">{data.stops.length} suppressed · No automatic sends · Dates in Brisbane time</p>
-      </>:<Record key={draft.id} deal={draft} data={data} tab={tab} setTab={setTab} update={patch=>{setChanged(true);setStatus('');setError('');setDraft(v=>{
+      </>:<Record key={draft.id} deal={draft} data={data} supplier={state.cloud?.supplier} tab={tab} setTab={setTab} update={patch=>{setChanged(true);setStatus('');setError('');setDraft(v=>{
       const stage=patch.quote?.status==='issued' && v.quote?.status!=='issued'?'Proposal':
         patch.quote?.status==='accepted' && v.quote?.status!=='accepted'?'Won':v.stage;
       return {...v,stage,...patch};
@@ -174,11 +217,19 @@ function Workspace({state,lock}){
 }
 export default function Desk(){
   const [state,open]=useState(null);
+  const [login]=useState(callback);
+  const [cloud,attach]=useState(null);
+  const [checking,check]=useState(!!login.token);
+  const [alert,warn]=useState(login.expired?'This link expired. Request a new one.':'');
   useEffect(()=>{
-    const lock=()=>open(null);
-    window.addEventListener('pagehide',lock);
-    return ()=>window.removeEventListener('pagehide',lock);
-  },[]);
+    let alive=true;
+    if(login.token)connect(login.token).then(c=>{if(alive)attach(c)})
+      .catch(err=>{if(alive)warn(err.message)}).finally(()=>{if(alive)check(false);login.token=null});
+    const clear=()=>{open(null);attach(null)};
+    window.addEventListener('pagehide',clear);
+    return ()=>{alive=false;window.removeEventListener('pagehide',clear)};
+  },[login]);
+  function lock(){signOut(cloud?.token);open(null);attach(null)}
   useSeo('/admin/desk');
-  return <main className="desk">{state?<Workspace state={state} lock={()=>open(null)}/>:<Unlock open={open}/>}</main>;
+  return <main className="desk">{state?<Workspace state={state} lock={lock}/>:<Unlock {...{open,cloud,checking,alert}}/>}</main>;
 }

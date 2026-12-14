@@ -15,6 +15,8 @@ import Systems from './pages/Systems';
 import SystemDetail from './pages/SystemDetail';
 import About from './pages/About';
 import Contact from './pages/Contact';
+import Industry from './pages/Industry';
+import Privacy from './pages/Privacy';
 
 // The gated back office is a different application that happens to share a
 // domain. No public visitor should download it.
@@ -67,6 +69,9 @@ function App({ Router = BrowserRouter, url = undefined }) {
               <Route path="/systems/:slug" element={<SystemDetail />} />
               <Route path="/about" element={<About />} />
               <Route path="/contact" element={<Contact />} />
+              <Route path="/av-hire-software" element={<Industry kind="hire"/>} />
+              <Route path="/gym-management-software" element={<Industry kind="gym"/>} />
+              <Route path="/privacy" element={<Privacy/>} />
               <Route path="/admin/desk" element={<Desk />} />
               <Route path="/client" element={<Client />} />
               <Route element={<AdminProtectedRoute />}>

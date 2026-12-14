@@ -3,29 +3,7 @@ import { Link } from 'react-router-dom';
 import { submitInquiry, trackContactStart, trackContactSubmit } from '@/lib/content';
 import { facts } from '@/lib/derive';
 import { CONTACT_EMAIL } from '@/lib/contact';
-
-/**
- * THE ENQUIRY DOCKET.
- *
- * What was here: a five-step conversational wizard inside a fake macOS terminal
- * window — traffic-light dots, a `$` prompt, `transmit_inquiry.sh`, emoji-labelled
- * project types, and a glassy cyan panel. One question at a time meant a visitor
- * could not see what they had already answered, could not go back without losing
- * the field they were on, and could not paste a brief and leave. This is the form
- * that gets the owner work; costume was the wrong trade.
- *
- * It is now one ruled docket: five numbered rows, every field visible and
- * editable at once, validated on submit and re-validated live afterwards so a
- * corrected field stops complaining as you fix it.
- *
- * The submit path is unchanged and deliberately so: submitInquiry() throws rather
- * than resolving on failure, so a rejected write can never render as a success.
- * When it does throw, the answers stay in the form and the same text is offered
- * as a pre-filled mailto — nobody is ever left holding a brief with nowhere to
- * put it.
- */
-
-
+import { CalendarDays, FileText } from 'lucide-react';
 
 /**
  * The four values are pinned by a CHECK constraint on inquiries.project_type, and
@@ -46,18 +24,44 @@ const MIN_BRIEF = 20;
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-const EMPTY = { name: '', email: '', organisation: '', projectType: '', brief: '' };
+const EMPTY = { name: '', email: '', organisation: '', projectType: '', requestedAt: '', brief: '' };
 
 /** Fields in the order they are asked, which is also the order errors are focused in. */
-const ORDER = ['name', 'email', 'projectType', 'brief'];
+const ORDER = ['name', 'email', 'requestedAt', 'projectType', 'brief'];
 
-function validate(v) {
+// A datetime-local value contains no offset. Queensland uses UTC+10 year-round.
+const brisbaneTime = ms => new Date(ms + 10 * 3600000).toISOString().slice(0, 16);
+function instant(value) {
+  if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(value)) return NaN;
+  const ms = Date.parse(value + ':00+10:00');
+  return Number.isFinite(ms) && brisbaneTime(ms) === value ? ms : NaN;
+}
+function localTime(value) {
+  const ms = instant(value);
+  if (!Number.isFinite(ms)) return '';
+  const local = new Intl.DateTimeFormat('en-AU', {
+    weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit', timeZoneName: 'short',
+  });
+  return local.resolvedOptions().timeZone === 'Australia/Brisbane' ? '' : local.format(ms);
+}
+function prefix(review, value) {
+  return review ? `[Review: ${review}]\nRequested: ${value.replace('T', ' ')} Brisbane (AEST, UTC+10)\n\n` : '';
+}
+const briefLimit = review => MAX_BRIEF - prefix(review, '2000-01-01T00:00').length;
+
+function validate(v, review) {
   const e = {};
   if (!v.name.trim()) e.name = 'Please enter your name.';
   if (!v.email.trim()) e.email = 'Please enter an email address.';
   else if (!EMAIL_RE.test(v.email.trim())) e.email = 'That address is missing an @ or a domain after it.';
-  if (!v.projectType) e.projectType = 'Choose the closest project type.';
-  if (!v.brief.trim()) e.brief = 'Tell me what you’d like to build.';
+  if (review && !Number.isFinite(instant(v.requestedAt))) {
+    e.requestedAt = 'Choose your preferred date and time in Brisbane.';
+  } else if (review && instant(v.requestedAt) <= Date.now()) {
+    e.requestedAt = 'Please choose a future time in Brisbane.';
+  }
+  if (!review && !v.projectType) e.projectType = 'Choose the closest project type.';
+  if (!v.brief.trim()) e.brief = review ? 'Tell me what you’d like to review.' : 'Tell me what you’d like to build.';
+  else if (v.brief.length > briefLimit(review)) e.brief = 'Please shorten your message to leave room for the requested time.';
   else if (v.brief.trim().length < MIN_BRIEF) {
     e.brief = `Please add a few details (at least ${MIN_BRIEF} characters).`;
   }
@@ -72,11 +76,11 @@ function validate(v) {
 function failureCopy(err) {
   switch (err?.message) {
     case 'contact-not-configured':
-      return 'This build has no enquiry store attached, so nothing was written and retrying will not help.';
+      return 'The form is currently unavailable. You can email me directly.';
     case 'invalid-inquiry':
       return 'The server rejected the brief before saving it.';
     default:
-      return 'The enquiry did not save. Nothing was sent.';
+      return 'I couldn’t confirm that your request was saved.';
   }
 }
 
@@ -101,7 +105,7 @@ const LABEL = 'folio transition-colors duration-200 ease-register group-focus-wi
 
 const ERROR = 'mt-3 block text-[0.8125rem] leading-snug text-signal';
 
-export default function PremiumContactForm() {
+export default function PremiumContactForm({ review, changeMode }) {
   const uid = useId();
   const f = facts();
 
@@ -109,7 +113,11 @@ export default function PremiumContactForm() {
   const [errors, setErrors] = useState(/** @type {Partial<ReturnType<typeof validate>>} */ ({}));
   const [submitting, setSubmitting] = useState(false);
   const [failure, setFailure] = useState(null);
-  const [done, setDone] = useState(false);
+  const [done, setDone] = useState(null);
+  const timeLabel = review && localTime(values.requestedAt);
+  const maxBrief = briefLimit(review);
+  const request = prefix(review, values.requestedAt);
+  const projectType = review ? 'other' : values.projectType;
 
   // Validation is silent until the first submit, then live: a field that is being
   // corrected should stop complaining while you correct it, not after you leave it.
@@ -119,20 +127,30 @@ export default function PremiumContactForm() {
   const refs = {
     name: useRef(null),
     email: useRef(null),
+    requestedAt: useRef(null),
     projectType: useRef(null),
     brief: useRef(null),
   };
   const doneRef = useRef(null);
   const failureRef = useRef(null);
 
+  const switchForm = (wantsReview) => {
+    if (wantsReview === Boolean(review) || submitting) return;
+    submitted.current = false;
+    setErrors({});
+    setFailure(null);
+    changeMode(wantsReview);
+  };
+
   const set = (field) => (event) => {
+    if (submitting) return;
     const next = { ...values, [field]: event.target.value };
     setValues(next);
     if (!started.current) {
       started.current = true;
       trackContactStart();
     }
-    if (submitted.current) setErrors(validate(next));
+    if (submitted.current) setErrors(validate(next, review));
   };
 
   /**
@@ -143,22 +161,25 @@ export default function PremiumContactForm() {
    */
   const mailtoHref = useMemo(() => {
     const lines = [
+      request.trim() || undefined,
       values.name && `Name: ${values.name}`,
+      values.email && `Email: ${values.email}`,
       values.organisation && `Organisation: ${values.organisation}`,
-      values.projectType && `Type: ${PROJECT_TYPES.find((t) => t.value === values.projectType)?.label}`,
+      !review && values.projectType ? `Type: ${PROJECT_TYPES.find((t) => t.value === values.projectType)?.label}` : undefined,
       '',
       values.brief,
     ].filter((l) => l !== undefined && l !== null);
-    const subject = values.name ? `Project brief — ${values.name}` : 'Project brief';
-    const body = lines.join('\n').slice(0, 1500);
+    const subject = review ? '15-minute review request' : 'Project quote request';
+    const body = lines.join('\n').slice(0, 1500).replace(/[\uD800-\uDFFF]/gu, '');
     return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-  }, [values]);
+  }, [values, review, request]);
 
   const onSubmit = async (event) => {
     event.preventDefault();
+    if (submitting) return;
     submitted.current = true;
 
-    const found = validate(values);
+    const found = validate(values, review);
     setErrors(found);
     if (Object.keys(found).length > 0) {
       // Send the caret to the first thing that is wrong, in reading order.
@@ -175,13 +196,12 @@ export default function PremiumContactForm() {
         name: values.name,
         email: values.email,
         organisation: values.organisation,
-        projectType: values.projectType,
-        brief: values.brief,
+        projectType,
+        brief: request + values.brief.trim(),
       });
       trackContactSubmit();
-      setDone(true);
+      setDone({ review, time: values.requestedAt.replace('T', ' '), email: values.email.trim() });
     } catch (err) {
-      console.error('Inquiry submission failed', err);
       setFailure(err);
     } finally {
       setSubmitting(false);
@@ -210,18 +230,19 @@ export default function PremiumContactForm() {
         <div role="status" ref={doneRef} tabIndex={-1} className="rule-t rule-b py-12">
           <p className="folio folio-signal">Received</p>
           <h2 id="enquiry-heading" className="display-sub mt-5 break-words">
-            Your brief is saved under {values.email}.
+            {done.review ? 'Review requested.' : 'Quote request received.'}
           </h2>
-          <p className="mt-5 max-w-[52ch] text-[1.0625rem] leading-relaxed text-ink-2">
-            I read every one of these myself — there is no triage queue and nobody else has the
-            inbox. If you want to add to it, reply to{' '}
+          <p className="mt-5 max-w-[52ch] text-[1.0625rem] leading-relaxed text-ink-2 break-words">
+            {done.review
+              ? `You requested ${done.time} Brisbane time (UTC+10). The call is pending until I confirm it by email at ${done.email}.`
+              : `I’ll review your brief and reply to ${done.email}.`}{' '}
+            To add anything, email{' '}
             <a
               href={`mailto:${CONTACT_EMAIL}`}
               className="rule-in text-ink transition-colors duration-200 hover:text-signal"
             >
               {CONTACT_EMAIL}
-            </a>{' '}
-            and it reaches the same place.
+            </a>.
           </p>
           <p className="mt-8">
             <Link
@@ -238,12 +259,17 @@ export default function PremiumContactForm() {
 
   return (
     <section aria-labelledby="enquiry-heading">
-      <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
-        <h2 id="enquiry-heading" className="display-sub max-w-[22ch]">
-          Your brief
-        </h2>
-
+      <div role="group" aria-label="Enquiry type" className="review-modes">
+        <button type="button" disabled={submitting} aria-pressed={!review} onClick={() => switchForm(false)}>
+          <FileText size={17} aria-hidden="true"/> Get a quote
+        </button>
+        <button type="button" disabled={submitting} aria-pressed={Boolean(review)} onClick={() => switchForm(true)}>
+          <CalendarDays size={17} aria-hidden="true"/> Free 15-min review
+        </button>
       </div>
+      <h2 id="enquiry-heading" className="display-sub max-w-[22ch]">
+        {review === 'hire' ? 'AV hire review' : review === 'gym' ? 'Gym systems review' : review ? 'Request a time' : 'Your brief'}
+      </h2>
 
       <form method="post" onSubmit={onSubmit} noValidate className="brief-form">
         <DocketRow n="01">
@@ -309,10 +335,27 @@ export default function PremiumContactForm() {
         </DocketRow>
 
         <DocketRow n="04">
-          {/* A fieldset rather than a div with role=radiogroup: native radios give
-              arrow-key roving and a single tab stop for free, and the legend is the
-              group's accessible name without any wiring. */}
-          <fieldset
+          {review ? <div className="group">
+            <label htmlFor={`${uid}-time`} className={LABEL}>Preferred time · Brisbane (UTC+10)</label>
+            <input
+              id={`${uid}-time`}
+              ref={refs.requestedAt}
+              type="datetime-local"
+              name="requestedAt"
+              min={brisbaneTime(Date.now() + 60000)}
+              value={values.requestedAt}
+              onChange={set('requestedAt')}
+              aria-required="true"
+              aria-invalid={errors.requestedAt ? 'true' : undefined}
+              aria-describedby={errors.requestedAt ? `${uid}-time-hint ${uid}-time-err` : `${uid}-time-hint`}
+              className={FIELD}
+            />
+            <p id={`${uid}-time-hint`} className="small-print">
+              The time is provisional until I confirm by email.
+              <span className="review-local" aria-live="polite">{timeLabel && `Your local time · ${timeLabel}`}</span>
+            </p>
+            {errors.requestedAt && <span id={`${uid}-time-err`} className={ERROR}>{errors.requestedAt}</span>}
+          </div> : <fieldset
             className="group min-w-0"
             aria-invalid={errors.projectType ? 'true' : undefined}
             aria-describedby={errors.projectType ? `${uid}-type-err` : undefined}
@@ -347,22 +390,25 @@ export default function PremiumContactForm() {
             {errors.projectType && (
               <span id={`${uid}-type-err`} className={ERROR}>{errors.projectType}</span>
             )}
-          </fieldset>
+          </fieldset>}
         </DocketRow>
 
         <DocketRow n="05">
           <div className="group">
-            <label htmlFor={`${uid}-brief`} className={LABEL}>The brief</label>
+            <label htmlFor={`${uid}-brief`} className={LABEL}>{review ? 'What should we review?' : 'The brief'}</label>
             <p id={`${uid}-brief-hint`} className="small-print mt-3 max-w-[58ch]">
-              Who will use it? What do you want them to be able to do?
+              {review === 'hire' ? 'What happens when someone changes an order after packing starts?'
+                : review === 'gym' ? 'What happens when a booking changes just before a class?'
+                : review ? 'Which task takes up too much of your team’s time?'
+                : 'Who will use it? What do you want them to be able to do?'}
             </p>
             <textarea
               id={`${uid}-brief`}
               ref={refs.brief}
               name="brief"
               rows={4}
-              placeholder="I’d like to build…"
-              maxLength={MAX_BRIEF}
+              placeholder={review ? 'One example is…' : 'I’d like to build…'}
+              maxLength={maxBrief}
               value={values.brief}
               onChange={set('brief')}
               aria-required="true"
@@ -373,7 +419,7 @@ export default function PremiumContactForm() {
               className={`${FIELD} resize-y leading-relaxed`}
             />
             <span className="folio mt-3 block text-right" aria-hidden="true">
-              {values.brief.length} / {MAX_BRIEF}
+              {values.brief.length} / {maxBrief}
             </span>
             {errors.brief && <span id={`${uid}-brief-err`} className={ERROR}>{errors.brief}</span>}
           </div>
@@ -389,23 +435,27 @@ export default function PremiumContactForm() {
                 tabIndex={-1}
                 className="mb-7 border-l-2 border-signal pl-5"
               >
-                <p className="folio folio-signal">Not saved</p>
+                <p className="folio folio-signal">Please check your request</p>
                 <p className="mt-3 max-w-[54ch] text-[0.9375rem] leading-relaxed text-ink">
                   {failureCopy(failure)} Your answers are still here.
                 </p>
                 <p className="mt-3 max-w-[54ch] text-[0.9375rem] leading-relaxed text-ink-2">
-                  Try again, or{' '}
+                  You can{' '}
                   <a
                     href={mailtoHref}
                     className="rule-in text-ink transition-colors duration-200 hover:text-signal"
                   >
-                    send the same text to {CONTACT_EMAIL}
+                    open an email draft to {CONTACT_EMAIL}
                   </a>{' '}
-                  — the draft is already filled in for you.
+                  — check the details before sending, especially for longer messages.
                 </p>
               </div>
             )}
 
+            <p className="review-privacy">
+              I’ll use your details to respond to this request. Leave out passwords and private customer details.{' '}
+              <Link to="/privacy" target="_blank" rel="noopener noreferrer">Privacy notice</Link>
+            </p>
             {/* Never disabled on incomplete input: a dead button explains nothing.
                 It submits, validation runs, and the caret lands on what is wrong. */}
             <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
@@ -415,7 +465,7 @@ export default function PremiumContactForm() {
                 aria-busy={submitting || undefined}
                 className="cta disabled:cursor-not-allowed disabled:bg-ink-3"
               >
-                {submitting ? 'Sending' : failure ? 'Try again' : 'Send the brief'}
+                {submitting ? 'Sending' : failure ? 'Try again' : review ? 'Request a time' : 'Request a quote'}
               </button>
 
               <p className="small-print">

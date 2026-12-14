@@ -4,9 +4,9 @@ import App from '@/App.jsx'
 import '@/index.css'
 
 const root = document.getElementById('root');
-// Filter and gallery links can open with a different first screen.
+// Filter, gallery and review links can open with a different first screen.
 const params = new URLSearchParams(location.search);
-const customView = ['type','view','screen'].some(key => params.has(key));
+const customView = ['type','view','screen','review'].some(key => params.has(key));
 if (root.hasChildNodes() && root.dataset.path === location.pathname && !customView) {
   ReactDOM.hydrateRoot(root, <App />);
 } else {

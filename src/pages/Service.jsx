@@ -14,7 +14,10 @@ export function ServiceLinks({ except = '', project = '' }) {
     <div>{choices.map(s => <Link key={s.path} to={s.path}>
       <strong>{s.name} <ArrowUpRight aria-hidden="true"/></strong>
       <span>{s.pitch}</span>
-    </Link>)}</div>
+    </Link>)}
+      {(!project||project==='boblet')&&<Link to="/av-hire-software"><strong>AV hire software <ArrowUpRight aria-hidden="true"/></strong><span>Try a late order change and see how it affects packing.</span></Link>}
+      {(!project||project==='xertos')&&<Link to="/gym-management-software"><strong>Gym management software <ArrowUpRight aria-hidden="true"/></strong><span>Follow a cancellation from the front desk to the next member.</span></Link>}
+    </div>
   </section>;
 }
 
@@ -29,7 +32,7 @@ export default function Service({ service: s }) {
           <p className="eyebrow">Services <i/> Brisbane, Australia</p>
           <h1>{s.name} <em>in Brisbane</em></h1>
           <p className="lede-copy">{s.intro}</p>
-          <Link to="/contact" className="cta">Start a project <ArrowUpRight/></Link>
+          <Link to="/contact" className="cta">Request a quote <ArrowUpRight/></Link>
         </div>
         <ProjectCard project={examples[0]} eager/>
       </div>

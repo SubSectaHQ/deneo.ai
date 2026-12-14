@@ -49,6 +49,7 @@ export function saveDeal(data,d){
   if(d.monthly && (!/^\d{1,8}(\.\d{1,2})?$/.test(d.monthly)))throw Error('Check the monthly amount.');
   if(d.url && !validSource(d.url))throw Error('Use a public HTTPS page without query parameters.');
   const other=data.deals.filter(x=>x.id!==d.id);
+  if(d.inquiryId&&other.some(x=>x.inquiryId===d.inquiryId))throw Error("This submission is already in your pipeline.");
   const numbers=(d.invoices||[]).map(i=>normal(i.number));
   if(other.some(x=>x.invoices?.some(i=>numbers.includes(normal(i.number)))))throw Error('Another client has this invoice number.');
   if(d.appointment && other.some(x=>x.appointment && Math.abs(Date.parse(x.appointment+'+10:00')-Date.parse(d.appointment+'+10:00'))<900000))throw Error('Another 15-minute consultation overlaps that time.');
@@ -83,4 +84,11 @@ export function calendar(d){
   const start=Date.parse(d.appointment+'+10:00');
   const stamp=n=>new Date(n).toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
   return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Deneo.AI//Consultation//EN','BEGIN:VEVENT','UID:'+d.id+'@deneo.ai','DTSTAMP:'+stamp(Date.now()),'DTSTART:'+stamp(start),'DTEND:'+stamp(start+900000),'SUMMARY:Deneo.AI project review','END:VEVENT','END:VCALENDAR',''].join('\r\n');
+}
+
+export function fromInquiry(r){
+  const review=r.brief?.match(/^\[Review: (hire|gym|general)\]/)?.[1];
+  return {...newDeal(),inquiryId:r.id,name:r.name,email:r.email,organisation:r.organisation||'',brief:r.brief,
+    source:review==='hire'?'AV hire':review==='gym'?'Gym':'Website',
+    next:review?'Check the requested time and reply personally':'Review brief and reply personally',due:today()};
 }

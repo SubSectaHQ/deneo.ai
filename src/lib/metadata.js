@@ -22,6 +22,9 @@ const titles = {
   'thalia-makeup': 'Melbourne Makeup Artist Website',
 };
 const pages = {
+  '/av-hire-software': ['Custom AV Hire Software | Quotes, Stock & Dispatch','See how Dene connects hire quotes with warehouse scans and stock checks. Try a late change, explore Boblet and request a free 15-minute review.','WebPage'],
+  '/gym-management-software': ['Custom Gym Management Software | Bookings & Apps','Explore XertOS and see how Dene connects bookings, member apps and gym displays. Try a class waitlist example and request a free 15-minute review.','WebPage'],
+  '/privacy': ['Privacy notice | Website enquiries','How Deneo.AI handles enquiries, appointment requests, project information and website activity, and how to request access or a correction.','WebPage'],
   '/': ['Brisbane Web & App Developer | Custom Software', 'I’m Dene, a Brisbane developer building websites, apps, custom software, SMS and email automation and AI integrations for businesses across Australia.', 'WebPage'],
   '/about': ['About Dene | Brisbane Software Developer', 'Meet Dene Palmer, the Brisbane developer who created SubSecta and Aftermath Raves, and builds websites, apps and software for businesses.', 'AboutPage'],
   '/contact': ['Contact Dene | Brisbane Web & App Development', 'Talk directly to Dene about your website, mobile app or business software. Send a project brief or email me in Brisbane, Australia.', 'ContactPage'],
@@ -43,7 +46,7 @@ export function metadata(path, project = SEED_PROJECTS.find(p=>'/systems/'+p.slu
   const title = label+' — '+SITE_NAME;
   if (!type) return {title, description, robots:'noindex, follow'};
   const url = SITE_URL+path;
-  const cover = heroShot(project?.slug ?? service?.projects[0]);
+  const cover = heroShot(project?.slug ?? service?.projects[0] ?? ({'/av-hire-software':'boblet','/gym-management-software':'xertos'})[path]);
   const image = cover ? SITE_URL+'/shots/'+cover.name+'.webp' : SITE_URL+'/og.png?v=icon20261214';
   const page = {
     '@type':type, '@id':url+'#page', name:title, url, description, inLanguage:'en-AU',

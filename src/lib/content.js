@@ -113,7 +113,7 @@ export async function submitInquiry({ name, email, organisation, projectType, br
   // unconfigured, slow or down must never turn a stored enquiry into a visible
   // failure, and must never make the visitor wait.
   try {
-    void fetch('/api/notify-inquiry', {
+    const notify = () => fetch('/api/notify-inquiry', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -124,7 +124,8 @@ export async function submitInquiry({ name, email, organisation, projectType, br
         brief: clean.brief,
       }),
       keepalive: true,
-    }).catch(() => {});
+    });
+    void notify().then(r=>{if(r.status>=500)return notify()}).catch(()=>notify()).catch(()=>{});
   } catch {
     /* notification is best-effort */
   }
@@ -142,7 +143,7 @@ export function track(eventType, page, { projectSlug = undefined, target = undef
   beacon('analytics_events', {
     event_type: eventType,
     page,
-    referrer: typeof document !== 'undefined' ? document.referrer || null : null,
+    referrer: typeof document !== 'undefined' && /^https?:/.test(document.referrer) ? new URL(document.referrer).origin : null,
     project_slug: projectSlug ? String(projectSlug).slice(0, 120) : null,
     target: target ? String(target).slice(0, 128) : null,
   });

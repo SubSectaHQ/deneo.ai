@@ -1,19 +1,16 @@
-/**
- * Email a new enquiry to the owner.
- *
- * The form's record of truth is the row in Supabase — that write happens first and
- * is what the UI reports success on. This endpoint is the notification on top, so
- * an enquiry does not sit unread in a table nobody opens.
- *
- * Deliberately fail-soft: if the mail provider is not configured, or the send
- * fails, this returns a non-error status and the enquiry is still safely stored.
- * A visitor must never be told their brief failed because a notification did.
- *
- * To turn delivery on, set RESEND_API_KEY in the Vercel project. Optionally set
- * CONTACT_FROM to a verified sender on your own domain; without it Resend's shared
- * onboarding sender is used, which works immediately but is more likely to be
- * filtered by the receiving inbox.
- */
+import {createHash} from 'node:crypto';
+
+// The stored enquiry remains available in the owner's inbox if the alert fails.
+// Back off bursts per runtime, with a hard cap on the number of in-memory entries.
+const recent = new Map();
+function limited(req){
+  const ip=req.headers?.['x-real-ip'] || req.socket?.remoteAddress || 'unknown';
+  const now=Date.now();
+  const bucket=recent.get(ip);
+  if(bucket && now-bucket.start<60000) return ++bucket.n>6;
+  if(recent.size>=2000)recent.delete(recent.keys().next().value);
+  recent.set(ip,{start:now,n:1});return false;
+}
 
 const TO = process.env.CONTACT_TO || 'deneop24@gmail.com';
 const FROM = process.env.CONTACT_FROM || 'DENEO.AI <onboarding@resend.dev>';
@@ -37,6 +34,9 @@ export default async function handler(req, res) {
     return res.status(405).json({ ok: false, reason: 'method-not-allowed' });
   }
 
+  if (!/^application\/json(?:;|$)/i.test(req.headers?.['content-type']||''))return res.status(415).json({ok:false});
+  if (req.headers?.origin && !['https://www.deneo.ai','https://deneo.ai'].includes(req.headers.origin))return res.status(403).json({ok:false});
+  if (limited(req))return res.status(429).json({ok:false});
   if (!process.env.RESEND_API_KEY) {
     // Not an error: the enquiry is already stored. Say so plainly so the cause is
     // obvious in the logs rather than looking like a silent failure.
@@ -44,7 +44,11 @@ export default async function handler(req, res) {
   }
 
   const { name, email, organisation, projectType, brief } = req.body ?? {};
-  if (!name || !email || !brief) {
+  if (![name,email,brief].every(v=>typeof v==='string'&&v.trim()) ||
+      name.length>120 || email.length>200 || brief.length>5000 ||
+      (organisation!=null && (typeof organisation!=='string'||organisation.length>200)) ||
+      /[\r\n]/.test(name+(organisation||'')) || !/^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(email) ||
+      typeof projectType!=='string'||!Object.hasOwn(TYPE_LABELS,projectType)) {
     return res.status(400).json({ ok: false, reason: 'missing-fields' });
   }
 
@@ -61,7 +65,9 @@ export default async function handler(req, res) {
   try {
     const r = await fetch('https://api.resend.com/emails', {
       method: 'POST',
+      signal: AbortSignal.timeout(6500),
       headers: {
+        'Idempotency-Key': 'inquiry/'+createHash('sha256').update(JSON.stringify([name,email,organisation||'',projectType,brief])).digest('hex'),
         Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
         'Content-Type': 'application/json',
       },
@@ -85,20 +91,12 @@ export default async function handler(req, res) {
     });
 
     if (!r.ok) {
-      const detail = await r.text();
-      console.error('resend send failed', r.status, detail.slice(0, 300));
-      // The provider's own message is returned so a misconfiguration is
-      // diagnosable from the response instead of only from the function logs. It
-      // is an error string, never the key — Resend reports things like an
-      // unverified sending domain or a restricted recipient here, and those two
-      // need completely different fixes.
-      let message;
-      try { message = JSON.parse(detail)?.message; } catch { message = detail.slice(0, 200); }
-      return res.status(200).json({ ok: false, reason: 'send-failed', status: r.status, message });
+      console.error('Owner notification failed',r.status);
+      return res.status(r.status===429||r.status>=500?503:200).json({ok:false});
     }
-    return res.status(200).json({ ok: true });
-  } catch (err) {
-    console.error('resend request threw', err);
-    return res.status(200).json({ ok: false, reason: 'send-threw' });
+    return res.status(200).json({ok:true});
+  } catch {
+    console.error('Owner notification unavailable');
+    return res.status(503).json({ok:false});
   }
 }

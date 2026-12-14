@@ -206,13 +206,13 @@ function Invoice({invoice, open, change}) {
   </div>;
 }
 
-export default function Quotes({deal,update}) {
+export default function Quotes({deal,update,supplier}) {
   const q=deal.quote;
   const [preview,show]=useState(null);
   const [when,setWhen]=useState(today),[approval,setApproval]=useState(''),[error,warn]=useState('');
   if(!q) return <div className="desk-card">
     <h3>Quote this project</h3><p>Set a scope and price for this client. Your internal costs stay private.</p>
-    <Action onClick={()=>update({quote:newQuote(deal)})}>Start a quote</Action>
+    <Action onClick={()=>update({quote:{...newQuote(deal),...supplier}})}>Start a quote</Action>
   </div>;
   const patch=fields=>update({quote:{...q,...fields}});
   const draft=q.status==='draft';
