@@ -42,7 +42,7 @@ export function metadata(path, project = SEED_PROJECTS.find(p=>'/systems/'+p.slu
   const [label,description,type] = pages[path] ?? (service
     ? [service.title,service.description,'WebPage']
     : project ? [[project.title,titles[project.slug]].filter(Boolean).join(' | '),project.shortDesc,'WebPage']
-      : [path==='/client' ? 'Project update' : path==='/admin/desk' ? 'Business desk' : path.startsWith('/admin') ? 'Admin' : 'Page not found','Visit DENEO.AI to browse projects or contact Dene.',null]);
+      : [path==='/client' ? 'Project update' : path==='/admin/desk' ? 'Command centre' : path.startsWith('/admin') ? 'Admin' : 'Page not found','Visit DENEO.AI to browse projects or contact Dene.',null]);
   const title = label+' — '+SITE_NAME;
   if (!type) return {title, description, robots:'noindex, follow'};
   const url = SITE_URL+path;

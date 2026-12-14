@@ -140,6 +140,27 @@ test('review requests are unconfirmed, deduplicated and never treated as permiss
  assert.equal(draft.source,'AV hire');assert.ok(!draft.appointment);assert.ok(gate(draft,empty));
  assert.throws(()=>saveDeal(saveDeal(empty,draft),fromInquiry(r)));
 });
+test('enquiry IDs retain their type and numeric zero cannot be imported twice',()=>{
+ for(const id of [0,42,Number.MAX_SAFE_INTEGER,'0','submission']){
+  const row={id,email:'visitor@example.com',name:'Visitor',organisation:'Example',brief:'[Review: hire]\nA request for a remote review'};
+  const draft=fromInquiry(row);
+  assert.equal(draft.inquiryId,id);assert.equal(typeof draft.inquiryId,typeof id);
+  assert.ok(!draft.appointment);assert.ok(!draft.emailOptIn);assert.ok(gate(draft,empty));
+  const saved=saveDeal(empty,draft);
+  assert.equal(saved.deals[0].inquiryId,id);
+  assert.throws(()=>saveDeal(saved,fromInquiry(row)),/already in your pipeline/);
+  const updated=saveDeal(saved,{...saved.deals[0],brief:'Reviewed the scope'});
+  assert.equal(updated.deals.length,1);assert.equal(updated.deals[0].inquiryId,id);
+ }
+});
+test('opportunities without enquiry IDs do not collide with each other or enquiry zero',()=>{
+ const imported=saveDeal(empty,fromInquiry({id:0,email:'visitor@example.com',name:'Visitor',brief:'Project enquiry'}));
+ for(const inquiryId of [undefined,null,'']){
+  const first=saveDeal(imported,{...create(),inquiryId});
+  const second=saveDeal(first,{...create(),inquiryId});
+  assert.equal(second.deals.length,3);
+ }
+});
 import {parseResearch} from '../src/desk/pipeline.js';
 test('review raw or fenced Duet JSON without executing surrounding prose',()=>{
  const raw='[{"name":"Example"}]';

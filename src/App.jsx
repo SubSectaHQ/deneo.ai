@@ -1,7 +1,7 @@
 import { Suspense, lazy, useEffect } from 'react';
 import { QueryClientProvider } from '@tanstack/react-query'
 import { queryClientInstance } from '@/lib/query-client'
-import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import PageNotFound from './lib/PageNotFound';
 import PWAUpdatePrompt from '@/components/ui/PWAUpdatePrompt';
 import RouteFallback from '@/components/ui/RouteFallback';
@@ -72,10 +72,11 @@ function App({ Router = BrowserRouter, url = undefined }) {
               <Route path="/av-hire-software" element={<Industry kind="hire"/>} />
               <Route path="/gym-management-software" element={<Industry kind="gym"/>} />
               <Route path="/privacy" element={<Privacy/>} />
+              <Route path="/admin" element={<Navigate to="/admin/desk" replace />} />
               <Route path="/admin/desk" element={<Desk />} />
               <Route path="/client" element={<Client />} />
               <Route element={<AdminProtectedRoute />}>
-                <Route path="/admin" element={<AdminDashboard />} />
+                <Route path="/admin/legacy" element={<AdminDashboard />} />
                 <Route path="/admin/inquiries" element={<AdminInquiries />} />
                 <Route path="/admin/invoices" element={<AdminInvoices />} />
                 <Route path="/admin/clients" element={<AdminClients />} />

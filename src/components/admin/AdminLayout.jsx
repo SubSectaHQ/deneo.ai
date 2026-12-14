@@ -20,8 +20,8 @@ import {
 } from 'lucide-react';
 
 const NAV_ITEMS = [
-  { label: 'Dashboard', to: '/admin', icon: Home, desc: 'Command center' },
-  { label: 'Business desk', to: '/admin/desk', icon: Command, desc: 'Pipeline and delivery' },
+  { label: 'Earlier dashboard', to: '/admin/legacy', icon: Home, desc: 'Legacy records' },
+  { label: 'Command centre', to: '/admin/desk', icon: Command, desc: 'Clients, delivery and finance' },
   { label: 'Inquiries', to: '/admin/inquiries', icon: MessageSquare, desc: 'Project intake' },
   { label: 'Invoices', to: '/admin/invoices', icon: FileText, desc: 'Billing workflow' },
   { label: 'Clients', to: '/admin/clients', icon: Users, desc: 'Relationship base' },
@@ -51,7 +51,7 @@ export default function AdminLayout({ children }) {
         } relative z-20 flex flex-col overflow-hidden border-r border-cyan-400/10 bg-[#050A14]/95 transition-all duration-300 backdrop-blur-xl`}
       >
         <div className="border-b border-cyan-400/10 p-5">
-          <Link to="/admin" className="group flex items-center gap-3">
+          <Link to="/admin/desk" className="group flex items-center gap-3">
             <div>
               <Wordmark width={176}/>
               <p className="mt-2 font-mono text-[9px] uppercase tracking-[0.26em] text-cyan-300">Admin Console</p>

@@ -49,5 +49,5 @@ writeFileSync('dist/sitemap.xml', [
 ].join('\n'));
 emit('/404',render('/404'));
 emit('/client','');
-for (const suffix of ['', '/desk', '/analytics', '/clients', '/invoices', '/inquiries']) emit('/admin'+suffix,'');
+for (const suffix of ['', '/desk', '/legacy', '/analytics', '/clients', '/invoices', '/inquiries']) emit('/admin'+suffix,'');
 console.log('Rendered '+entries.length+' public pages and generated sitemap.xml');

@@ -95,7 +95,7 @@ export function saveDeal(data,d){
   if(d.monthly && (!/^\d{1,8}(\.\d{1,2})?$/.test(d.monthly)))throw Error('Check the monthly amount.');
   if(d.url && !validSource(d.url))throw Error('Use a public HTTPS page without query parameters.');
   const other=data.deals.filter(x=>x.id!==d.id);
-  if(d.inquiryId&&other.some(x=>x.inquiryId===d.inquiryId))throw Error("This submission is already in your pipeline.");
+  if(d.inquiryId!=null&&d.inquiryId!==''&&other.some(x=>x.inquiryId===d.inquiryId))throw Error("This submission is already in your pipeline.");
   const numbers=(d.invoices||[]).map(i=>normal(i.number));
   if(other.some(x=>x.invoices?.some(i=>numbers.includes(normal(i.number)))))throw Error('Another client has this invoice number.');
   if(d.appointment && other.some(x=>x.appointment && Math.abs(Date.parse(x.appointment+'+10:00')-Date.parse(d.appointment+'+10:00'))<900000))throw Error('Another 15-minute consultation overlaps that time.');
