@@ -46,7 +46,7 @@ function Unlock({open,cloud,checking,alert,pending,confirmLink,cancelLink}){
     }catch(err){setMessage(err.message)}finally{setBusy(false)}
   }
   return <div className="desk-access">
-    <div><Brand/><p className="cc-kicker">Your private workspace</p><h1>Command<br/>centre</h1><p>Clients, delivery and the work behind Deneo.AI. One clear view of what comes next.</p><div className="cc-access-features"><span>Enquiries & pipeline</span><span>Projects & tasks</span><span>Quotes & cashflow</span></div></div>
+    <div><Brand/><p className="cc-kicker">Your private workspace</p><h1>Command <br/>centre</h1><p>Clients, delivery and the work behind Deneo.AI. One clear view of what comes next.</p><div className="cc-access-features"><span>Enquiries & pipeline</span><span>Projects & tasks</span><span>Quotes & cashflow</span></div></div>
     <div className="desk-body">
     {alert&&<p role="alert">{alert}</p>}
     {checking?<p>Verifying owner access…</p>:pending?<section className="desk-card">
