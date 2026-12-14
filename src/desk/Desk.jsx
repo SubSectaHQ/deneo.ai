@@ -17,7 +17,7 @@ const Brand=()=> <a href="/" aria-label="Deneo home"><img width="137" alt="Deneo
 
 function Unlock({open,cloud,checking,alert}){
   const [sent,setSent]=useState(false);
-  const [useRemote,useBackup]=useState(false);
+  const [useRemote,setUseBackup]=useState(false);
   async function emailLink(e){
     e.preventDefault();setBusy(true);setMessage('');
     try{await signIn(String(new FormData(e.currentTarget).get('email')));setSent(true)}
@@ -63,7 +63,7 @@ function Unlock({open,cloud,checking,alert}){
     {!checking&&<form onSubmit={start} className="desk-card">
       {cloud&&<p role="status">Owner connected · {cloud.box?'Online backup v'+cloud.revision:'No online backup yet'}</p>}
       {cloud?.box&&cloud.box!==saved&&<>
-        <label className="check"><input type="checkbox" checked={useRemote} onChange={e=>useBackup(e.target.checked)}/> Restore online backup instead</label>
+        <label className="check"><input type="checkbox" checked={useRemote} onChange={e=>setUseBackup(e.target.checked)}/> Restore online backup instead</label>
         {saved&&<button type="button" className="secondary" onClick={()=>download(saved,'Deneo-local-'+today()+'.json')}>Download current local copy</button>}
       </>}
       <Lock size={20}/><h2>{file||remote?'Restore backup':create?'Start on this device':'Unlock your records'}</h2>
