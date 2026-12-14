@@ -141,6 +141,7 @@ function Workspace({state,lock}){
   async function upload(){
     const cloud=state.cloud;setSaving(true);setStatus('');setError('');
     try{
+      if(localStorage.getItem(vaultKey)!==state.session.previous)throw Error('Newer local records exist. Lock and reopen before backing up.');
       if(cloud.box&&!window.confirm('Replace the online backup with all saved records on this device? This does not merge the two copies.'))return;
       await backup(cloud,state.session.previous);setStatus('Encrypted backup saved online · version '+cloud.revision);
     }catch(err){setError(err.message)}finally{setSaving(false)}
@@ -194,7 +195,7 @@ function Workspace({state,lock}){
     {error&&<p role="alert">{error}</p>}
     {status&&<p role="status">{status}</p>}
     <fieldset disabled={saving} className="desk-body">
-      {!draft?<>{panel&&<ImportPanel add={add}/>}
+      {!draft?<>{panel&&<ImportPanel add={add} existing={data.deals} channel={state.cloud?.researchChannel}/>}
         <Overview deals={data.deals}/>
         {state.cloud&&<Inbox cloud={state.cloud} deals={data.deals} edit={edit}/>}
         <div className="desk-tools"><h2>Pipeline</h2><div className="row-actions"><label className="desk-search"><Search size={16}/><input type="search" placeholder="Search records" aria-label="Search records" value={q} onChange={e=>setQ(e.target.value)}/></label>

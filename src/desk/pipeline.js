@@ -12,15 +12,24 @@ export function validSource(value) {
   } catch {return false;}
 }
 const domain=s=>validSource(s)?new URL(s).hostname.replace(/^www\./,''):'';
+export function parseResearch(input) {
+  const body=String(input).trim();
+  if(new TextEncoder().encode(body).length>300000)throw Error('Use less than 300 KB of research per batch.');
+  try {
+    const rows=JSON.parse(body.replace(/^\x60{3}(?:json)?\s*\n([\s\S]*?)\n\x60{3}$/i,'$1'));
+    if(!Array.isArray(rows))throw Error();
+    return rows;
+  } catch {throw Error('Paste the JSON list only, starting with [ and ending with ].');}
+}
 export function research(list,existing){
   if(!Array.isArray(list)||list.length>50||!list.length)throw Error('Import between 1 and 50 research records.');
   const known=new Set(existing.flatMap(d=>[domain(d.url),normal(d.organisation)]).filter(Boolean));
   const rows=[];
   for(const r of list){
     const fields=['name','location','fact','hypothesis','question','role','checked'];
-    if(!r||fields.some(f=>typeof r[f]!=='string'||!r[f].trim()||r[f].length>1000)||!validSource(r.url)||
+    if(!r||fields.some(f=>typeof r[f]!=='string'||!r[f].trim()||r[f].length>1000)||typeof r.url!=='string'||!validSource(r.url)||
        !Array.isArray(r.scores)||r.scores.length!==5||!r.scores.every(v=>[0,1,2].includes(v))||
-       !/^\d{4}-\d{2}-\d{2}$/.test(r.checked)||r.checked>today()||!Number.isFinite(Date.parse(r.checked))||
+       !/^\d{4}-\d{2}-\d{2}$/.test(r.checked)||r.checked>today()||!Number.isFinite(Date.parse(r.checked))||new Date(r.checked).toISOString().slice(0,10)!==r.checked||
        fields.some(f=>r[f].includes('@')))throw Error('Check the research fields, dates, scores and public HTTPS links. Omit personal contacts.');
     const host=domain(r.url);
     if(known.has(host)||known.has(normal(r.name)))continue;

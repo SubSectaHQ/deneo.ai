@@ -58,3 +58,15 @@ test('review requests are unconfirmed, deduplicated and never treated as permiss
  assert.equal(draft.source,'AV hire');assert.ok(!draft.appointment);assert.ok(gate(draft,empty));
  assert.throws(()=>saveDeal(saveDeal(empty,draft),fromInquiry(r)));
 });
+import {parseResearch} from '../src/desk/pipeline.js';
+test('review raw or fenced Duet JSON without executing surrounding prose',()=>{
+ const raw='[{"name":"Example"}]';
+ assert.deepEqual(parseResearch(raw),[{name:'Example'}]);
+ assert.deepEqual(parseResearch('\x60\x60\x60json\n'+raw+'\n\x60\x60\x60'),parseResearch(raw));
+ for(const invalid of ['hello '+raw,'{"name":"Example"}','[',JSON.stringify(['x'.repeat(300000)])])assert.throws(()=>parseResearch(invalid));
+});
+test('reject impossible research dates and non-string source fields',()=>{
+ const item={name:'Example',fact:'Public fact',location:'Australia',role:'Staff',checked:'2026-02-30',question:'Useful?',hypothesis:'Possible fit',scores:[2,1,1,2,2],url:'https://example.com/source'};
+ assert.throws(()=>research([item],[]));
+ assert.throws(()=>research([{...item,checked:'2025-02-01',url:[item.url]}],[]));
+});

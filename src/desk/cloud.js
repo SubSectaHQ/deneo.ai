@@ -30,10 +30,10 @@ export async function connect(token){
   if(!user.email_confirmed_at)throw Error('Confirm the owner email first.');
   const [box,profile]=await Promise.all([
     api(token,'/rest/v1/deneo_desk?select=revision,box&limit=1'),
-    api(token,'/rest/v1/deneo_supplier?select=legal_name,abn,gst&limit=1')
+    api(token,'/rest/v1/deneo_supplier?select=legal_name,abn,gst,research_channel&limit=1')
   ]);
   if(!profile[0])throw Error('Only the Deneo owner can open the inbox.');
-  return {token,box:box[0]?.box,revision:box[0]?.revision||0,supplier:{legalName:profile[0].legal_name,abn:profile[0].abn,tax:profile[0].gst?'standard':'none'}};
+  return {token,researchChannel:profile[0].research_channel,box:box[0]?.box,revision:box[0]?.revision||0,supplier:{legalName:profile[0].legal_name,abn:profile[0].abn,tax:profile[0].gst?'standard':'none'}};
 }
 export async function backup(cloud,box){
   const n=cloud.revision;
