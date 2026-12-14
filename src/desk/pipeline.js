@@ -12,6 +12,11 @@ export function validSource(value) {
   } catch {return false;}
 }
 const domain=s=>validSource(s)?new URL(s).hostname.replace(/^www\./,''):'';
+const researchFields=['name','url','location','fact','hypothesis','question','role','scores','checked'];
+const draftFields={improvement:999,subject:159,body:999};
+const plainResearchText=(value,max,multiline=false)=>typeof value==='string' && !!value.trim() && value.length<=max &&
+  !value.includes('@') && !/<\/?[a-z][^>]*>/i.test(value) &&
+  !(multiline?/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f-\x9f\u202a-\u202e\u2066-\u2069]/:/[\x00-\x1f\x7f-\x9f\u2028\u2029\u202a-\u202e\u2066-\u2069]/).test(value);
 export function parseResearch(input) {
   const body=String(input).trim();
   if(new TextEncoder().encode(body).length>300000)throw Error('Use less than 300 KB of research per batch.');
@@ -27,15 +32,24 @@ export function research(list,existing){
   const rows=[];
   for(const r of list){
     const fields=['name','location','fact','hypothesis','question','role','checked'];
-    if(!r||fields.some(f=>typeof r[f]!=='string'||!r[f].trim()||r[f].length>1000)||typeof r.url!=='string'||!validSource(r.url)||
+    if(!r||typeof r!=='object'||Array.isArray(r)||Object.keys(r).some(f=>!researchFields.includes(f)&&!Object.hasOwn(draftFields,f)))
+      throw Error('Use only public research fields. Omit contacts, sender settings and delivery instructions.');
+    if(fields.some(f=>typeof r[f]!=='string'||!r[f].trim()||r[f].length>999)||typeof r.url!=='string'||r.url.length>999||!validSource(r.url)||
        !Array.isArray(r.scores)||r.scores.length!==5||!r.scores.every(v=>[0,1,2].includes(v))||
        !/^\d{4}-\d{2}-\d{2}$/.test(r.checked)||r.checked>today()||!Number.isFinite(Date.parse(r.checked))||new Date(r.checked).toISOString().slice(0,10)!==r.checked||
        fields.some(f=>r[f].includes('@')))throw Error('Check the research fields, dates, scores and public HTTPS links. Omit personal contacts.');
+    const proposed={};
+    for(const [field,max] of Object.entries(draftFields)){
+      if(!Object.hasOwn(r,field))continue;
+      if(!plainResearchText(r[field],max,field==='body')||/^(?:to|cc|bcc|from|reply-to|return-path|subject)\s*:/im.test(r[field]))
+        throw Error('Use plain text for the improvement, subject and body. Keep the subject on one line and omit contacts, email headers and signature.');
+      proposed[field]=r[field].trim();
+    }
     const host=domain(r.url);
     if(known.has(host)||known.has(normal(r.name)))continue;
     known.add(host); known.add(normal(r.name));
     rows.push({...newDeal(),organisation:r.name,url:r.url,stage:'Research',source:'Research',next:'Verify the workflow and relationship',research:{
-      location:r.location,fact:r.fact,hypothesis:r.hypothesis,question:r.question,role:r.role,checked:r.checked,scores:r.scores}});
+      location:r.location,fact:r.fact,hypothesis:r.hypothesis,question:r.question,role:r.role,checked:r.checked,scores:r.scores,...proposed}});
   }
   return rows;
 }
@@ -50,6 +64,18 @@ export function gate(deal,{deals,stops},date=today()) {
      !deal.purpose?.trim()||!deal.emailOptIn||normal(deal.consentFor)!==email)return 'Record express email permission and scope';
   if(!deal.observation?.trim())return 'Add the agreed topic';
   return '';
+}
+export function draftContext(d,data){
+  return JSON.stringify([d.id,d.name,d.organisation,normal(d.email),d.url,d.research,d.observation,d.source,d.stage,
+    d.outcome,d.proof,d.consentDate,d.purpose,!!d.emailOptIn,d.consentFor,d.appointment,gate(d,data)]);
+}
+export function privateDraft(d){
+  const r=d.research, greeting=d.name?.trim().split(/\s+/)[0]||(d.organisation?.trim()?d.organisation.trim()+' team':'there');
+  const subject=r?.subject||d.observation?.trim()||'A website idea for '+(d.organisation?.trim()||'your business');
+  const body=r?.body||'Hi '+greeting+',\n\n'+(r?.fact||'I have an idea about '+(d.observation?.trim()||'your website and business tools')+'.')+
+    '\n\n'+(r?.improvement||'Would a short online review be useful? I can use a fictional example to explore which steps your existing tools already cover.')+
+    '\n\n'+(r?.question||'If useful, request a time for a free 15-minute review and I’ll confirm what fits.');
+  return {subject:subject.slice(0,159),body:body+'\n\nDene Palmer\nDeneo.AI · dene@deneo.ai · 0401 359 153\nTo stop marketing emails, reply unsubscribe.'};
 }
 export function saveDeal(data,d){
   if(!d.name.trim()&&!d.organisation.trim()) throw Error('Enter a name or organisation.');

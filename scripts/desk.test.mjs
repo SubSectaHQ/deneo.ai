@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {derive,seal,unseal} from '../src/desk/vault.js';
-import {saveDeal,newDeal,gate,snapshot,calendar,research,report} from '../src/desk/pipeline.js';
+import {saveDeal,newDeal,gate,snapshot,calendar,research,report,privateDraft,draftContext} from '../src/desk/pipeline.js';
 import {finance} from '../src/desk/quotes.js';
 const empty={deals:[],stops:[]};
 const create=()=>({...newDeal(),name:'Sample',organisation:'Demo',email:'test@example.com'});
@@ -28,11 +28,64 @@ test('empty, researched, unverified, duplicate, replied and booked contacts stay
     assert.ok(gate(d,saveDeal(stopped,d)).startsWith('Stopped'));
   }
 });
-test('source import rejects bad URLs, strips personal fields, deduplicates',()=>{
-  const item={name:'Example',fact:'Public fact',location:'Australia',role:'Staff',checked:'2025-01-01',question:'Is this useful?',hypothesis:'Possible fit',scores:[2,1,1,2,2],url:'https://example.com/source',email:'bad@example.com',stage:'Won',emailOptIn:true};
+const researchItem=()=>({name:'Example',fact:'The site explains that staff check equipment availability.',location:'Australia',role:'Staff',checked:'2025-01-01',question:'Does the booking already carry through the quantity?',hypothesis:'A clearer request could help.',scores:[2,1,1,2,2],url:'https://example.com/source'});
+test('legacy research imports stay on hold and deduplicate by name and source domain',()=>{
+  const item=researchItem();
   const list=research([item,item],[]);
   assert.equal(list.length,1);assert.equal(list[0].email,'');assert.equal(list[0].stage,'Research');assert.ok(!list[0].emailOptIn);
-  assert.equal(research([item],list).length,0);assert.throws(()=>research([{...item,url:'javascript:1'}],[]));
+  assert.equal(research([item],list).length,0);
+  assert.equal(research([{...item,name:'Another name',url:'https://www.example.com/another'}],list).length,0);
+  assert.equal(research([{...item,name:' example ',url:'https://another.example.org/'}],list).length,0);
+  for(const url of ['javascript:1','http://example.com/','https://example.com/?q=x','https://example.com/#x','https://name:password@example.com/'])
+    assert.throws(()=>research([{...item,url}],[]));
+});
+test('optional personalisation survives import without authorising delivery',()=>{
+  const item={...researchItem(),improvement:' Carry the requested quantity into the full-kit form. ',subject:' A simpler kit request ',body:'Hi Example team,\n\nCould a full-kit link carry the selected quantity into the request?'};
+  const [d]=research([item],[]);
+  assert.equal(d.research.improvement,item.improvement.trim());assert.equal(d.research.subject,item.subject.trim());assert.equal(d.research.body,item.body);
+  assert.equal(gate(d,empty),'Research only');assert.equal(d.email,'');assert.equal(d.proof,'');assert.ok(!d.emailOptIn);
+  const before=structuredClone(d),draft=privateDraft(d);
+  assert.equal(draft.subject,item.subject.trim());assert.ok(draft.body.startsWith(item.body));
+  assert.equal((draft.body.match(/dene@deneo\.ai/g)||[]).length,1);assert.match(draft.body,/0401 359 153/);
+  assert.deepEqual(d,before);assert.equal(gate(d,empty),'Research only');
+});
+test('research rejects recipients, sender settings, nested controls and delivery state',()=>{
+  for(const [key,value] of Object.entries({email:'contact@example.com',to:'Operations',cc:[],bcc:[],from:'Dene',replyTo:'Dene',recipient:{name:'Staff'},send:true,stage:'Won',emailOptIn:true,consentFor:'contact@example.com',proof:'claimed',draft:{to:'Operations'}}))
+    assert.throws(()=>research([{...researchItem(),[key]:value}],[]));
+  for(const row of [null,[],3,'Example'])assert.throws(()=>research([row],[]));
+});
+test('personalised import enforces plain text, bounds and single-line subjects',()=>{
+  const base=researchItem();
+  for(const field of ['improvement','subject','body']){
+    for(const value of ['', ' ',null,42,[],{},'email@example.com','<img src=x>','Unsafe\u0000value','From: Operations'])
+      assert.throws(()=>research([{...base,[field]:value}],[]));
+    const limit=field==='subject'?159:999;
+    assert.doesNotThrow(()=>research([{...base,[field]:'x'.repeat(limit)}],[]));
+    assert.throws(()=>research([{...base,[field]:'x'.repeat(limit+1)}],[]));
+  }
+  for(const subject of ['one\ntwo','one\rtwo','one\ttwo','one\u0085two','one\u2028two','one\u2029two','one\u202etwo'])
+    assert.throws(()=>research([{...base,subject}],[]));
+  assert.doesNotThrow(()=>research([{...base,body:'First paragraph.\r\n\r\nSecond paragraph.'}],[]));
+  assert.throws(()=>research([{...base,body:'First paragraph.\nBcc: Operations'}],[]));
+  assert.throws(()=>research([{...base,fact:'x'.repeat(1000)}],[]));
+});
+test('legacy private drafts use evidence without inventing an inbound request',()=>{
+  const [d]=research([researchItem()],[]),message=privateDraft(d);
+  assert.match(message.body,/Hi Example team,/);assert.ok(message.body.includes(d.research.fact));assert.ok(message.body.includes(d.research.question));
+  assert.doesNotMatch(message.body,/you asked|you requested/i);assert.doesNotMatch(message.subject,/undefined/);
+  const enquiry=privateDraft({...create(),observation:'equipment changes'});
+  assert.equal(enquiry.subject,'equipment changes');assert.doesNotMatch(enquiry.body,/you asked|you requested/i);
+});
+test('draft review context changes with the prospect, evidence, permission and stop state',()=>{
+  const [d]=research([researchItem()],[]),before=draftContext(d,empty);
+  for(const patch of [{name:'New person'},{organisation:'New company'},{email:'new@example.com'},{url:'https://example.com/changed'},
+    {research:{...d.research,fact:'Changed evidence'}},{observation:'New topic'},{source:'Referral'},{stage:'Enquiry'},{outcome:'Replied'},
+    {proof:'New proof'},{consentDate:'2025-02-01'},{purpose:'New scope'},{emailOptIn:true},{consentFor:'new@example.com'},{appointment:'2027-02-01T10:00'}])
+    assert.notEqual(draftContext({...d,...patch},empty),before);
+  const contact={...create(),proof:'Recorded permission',consentDate:'2025-01-01',purpose:'Demo',emailOptIn:true,consentFor:'test@example.com',observation:'Kit choices'};
+  const ready=draftContext(contact,empty);
+  assert.notEqual(draftContext(contact,{deals:[],stops:[{email:'test@example.com',reason:'Unsubscribed'}]}),ready);
+  assert.notEqual(draftContext(contact,{deals:[{...create(),id:'another'}],stops:[]}),ready);
 });
 test('client snapshot drops private fields and unsafe links',()=>{
   const d={...create(),notes:'private',brief:'private',quote:{cost:'private'},tasks:[{name:'private'},{name:'Hand over',shared:true}],resources:[{url:'javascript:1',name:'private'}]};
